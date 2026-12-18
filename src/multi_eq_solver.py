@@ -74,6 +74,33 @@ def build_exp5b_game() -> tuple[list[list[list[list[Fraction]]]], dict[str, tupl
     return tensors, eqs
 
 
+def build_exp6a_game(
+    alpha: int | Fraction = 8,
+) -> tuple[list[list[list[list[Fraction]]]], dict[str, tuple[Fraction, Fraction, Fraction]]]:
+    """
+    Exp 6A (alpha in {1, 2, 4, 8}):
+      F1 = alpha * (y - (1/3 + z/4))
+      F2 = 1/3 + z/3 - x
+      F3 = -(x - 4/9)*(y - 1/2)
+    Equilibria (invariant for all alpha > 0):
+      E0 = (1/3, 1/3, 0)      [d=2, boundary, period 2]
+      E1 = (4/9, 5/12, 1/3)   [d=3, interior]
+      E2 = (5/9, 1/2, 2/3)    [d=2, interior, period 6]
+    """
+    a_f = Fraction(alpha)
+    tensors = build_common_scale_tensors([
+        lambda y, z: a_f * (y - (Fraction(1, 3) + z / 4)),
+        lambda x, z: Fraction(1, 3) + z / 3 - x,
+        lambda x, y: -(x - Fraction(4, 9)) * (y - Fraction(1, 2)),
+    ])
+    eqs = {
+        "E0": (Fraction(1, 3), Fraction(1, 3), Fraction(0)),
+        "E1": (Fraction(4, 9), Fraction(5, 12), Fraction(1, 3)),
+        "E2": (Fraction(5, 9), Fraction(1, 2), Fraction(2, 3)),
+    }
+    return tensors, eqs
+
+
 def audit_equilibria_exact(
     tensors: list[list[list[list[Fraction]]]],
     eqs: dict[str, tuple[Fraction, Fraction, Fraction]],

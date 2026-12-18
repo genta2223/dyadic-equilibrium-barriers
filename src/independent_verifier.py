@@ -128,6 +128,11 @@ def independent_sturm_positive_on_half_open(p: list[Fraction], u_hi: Fraction) -
     p = _p_trim(p)
     if p == [Fraction(0)]:
         return False
+    first_k = next((k for k, c in enumerate(p) if c != 0), None)
+    if first_k is None or p[first_k] < 0:
+        return False
+    if all(c >= 0 for c in p[first_k + 1 :]):
+        return True
     if _p_eval(p, u_hi) <= 0:
         return False
     return independent_sturm_count_roots(p, Fraction(0), u_hi) == 0
@@ -631,12 +636,292 @@ def verify_uniform_critical_certificate(cert: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def verify_theorem2_certificate(cert: dict[str, Any]) -> dict[str, Any]:
+    """
+    Zero-shared-code independent verifier for Theorem 2 (theorem2_multi_eq_3p) certificates.
+    Independently verifies:
+      1. 3-box-excluded outer covering (pairwise disjointness, volume sum, leaf lower bounds >= delta_out)
+      2. Local linear lower bounds c_loc & boundary off-support c3
+      3. High-dim elimination & boundary/dyadic locking exact power inequalities at certified B0
+      4. For d*=1 (5A): closed-form E1 winner & dominance; for d*=2 (5B/6A): all 12 phases E0 vs E2 via Sturm
+    """
+    errors: list[str] = []
+    try:
+        d_star = int(cert["d_star"])
+        gs = cert["game_spec"]
+        eqs = {k: [_F(s) for s in v] for k, v in gs["equilibria"].items()}
+        delta_coeffs = [[_F(s) for s in row] for row in gs["delta_coeffs"]]
+
+        # 1. Outer 3-box covering
+        s1 = cert["stage1_outer_3box"]
+        radii = {k: _F(v) for k, v in s1["radii"].items()}
+        delta_out = _F(s1["delta_out"])
+        if delta_out <= 0:
+            errors.append("delta_out <= 0")
+
+        inner_boxes: dict[str, list[tuple[Fraction, Fraction]]] = {}
+        inner_vol = Fraction(0)
+        for nm, pt in eqs.items():
+            r = radii[nm]
+            ib = [(max(Fraction(0), pt[ax] - r), min(Fraction(1), pt[ax] + r)) for ax in range(3)]
+            inner_boxes[nm] = ib
+            v = Fraction(1)
+            for lo, hi in ib:
+                v *= hi - lo
+            inner_vol += v
+
+        # Check inner boxes pairwise disjoint
+        ib_list = list(inner_boxes.values())
+        disj_ib, msg_ib = _check_pairwise_disjoint_boxes(ib_list)
+        if not disj_ib:
+            errors.append(f"Inner equilibrium boxes overlap: {msg_ib}")
+
+        leaves = s1["leaves"]
+        boxes: list[list[tuple[Fraction, Fraction]]] = []
+        vol_sum = Fraction(0)
+        for idx, leaf in enumerate(leaves):
+            b3 = [(_F(pair[0]), _F(pair[1])) for pair in leaf["box"]]
+            vol = Fraction(1)
+            for ax in range(3):
+                lo, hi = b3[ax]
+                if not (Fraction(0) <= lo < hi <= Fraction(1)):
+                    errors.append(f"Leaf {idx} invalid bounds")
+                vol *= hi - lo
+            for nm, ib in inner_boxes.items():
+                if all(b3[ax][1] > ib[ax][0] and b3[ax][0] < ib[ax][1] for ax in range(3)):
+                    errors.append(f"Leaf {idx} overlaps inner box {nm}")
+            recomp_lo = _eval_3p_leaf_lo(delta_coeffs, b3)
+            if recomp_lo < delta_out:
+                errors.append(f"Leaf {idx} recomputed lo {recomp_lo} < delta_out {delta_out}")
+            boxes.append(b3)
+            vol_sum += vol
+
+        expected_vol = Fraction(1) - inner_vol
+        if vol_sum != expected_vol:
+            errors.append(f"3-box outer volume sum {vol_sum} != expected {expected_vol}")
+
+        disj_ok, disj_msg = _check_pairwise_disjoint_boxes(boxes)
+        if not disj_ok:
+            errors.append(disj_msg)
+
+        # 2. Independently recompute c_loc and E0 off-support c3
+        other_pairs = ((1, 2), (0, 2), (0, 1))
+        recomp_c_loc: dict[str, Fraction] = {}
+        recomp_c3 = Fraction(0)
+        for nm, pt in eqs.items():
+            r = radii[nm]
+            if pt[2] == Fraction(0):
+                # Boundary E0: eval F3 corners
+                c0, c1, c2, c3 = delta_coeffs[2]
+                x_lo, x_hi = max(Fraction(0), pt[0] - r), min(Fraction(1), pt[0] + r)
+                y_lo, y_hi = max(Fraction(0), pt[1] - r), min(Fraction(1), pt[1] + r)
+                f3_vals = [
+                    c0 + c1 * xv + c2 * yv + c3 * xv * yv
+                    for xv in (x_lo, x_hi)
+                    for yv in (y_lo, y_hi)
+                ]
+                if max(f3_vals) >= 0:
+                    errors.append(f"Boundary {nm} F3 not strictly negative")
+                gamma = -max(f3_vals)
+                recomp_c3 = gamma
+                m0 = min(pt[0] - r, Fraction(1) - pt[0] - r)
+                m1 = min(pt[1] - r, Fraction(1) - pt[1] - r)
+                inv_c = max(
+                    Fraction(1) / gamma,
+                    Fraction(1) / m0 + Fraction(1, 4) / gamma,
+                    Fraction(1) / m1 + Fraction(1, 3) / gamma,
+                )
+                recomp_c_loc[nm] = Fraction(1) / inv_c
+            else:
+                jac = [[Fraction(0) for _ in range(3)] for _ in range(3)]
+                kq = Fraction(0)
+                for i in range(3):
+                    j, k = other_pairs[i]
+                    _, c1, c2, c3 = delta_coeffs[i]
+                    jac[i][j] = c1 + c3 * pt[k]
+                    jac[i][k] = c2 + c3 * pt[j]
+                    if abs(c3) > kq:
+                        kq = abs(c3)
+                j_inv_inf = max(sum(abs(v) for v in row) for row in _inv_3x3(jac))
+                alpha = j_inv_inf * kq * r
+                m_min = min(min(pt[i] - r, Fraction(1) - pt[i] - r) for i in range(3))
+                if alpha >= 1 or m_min <= 0:
+                    errors.append(f"Invalid contraction at {nm}")
+                recomp_c_loc[nm] = ((Fraction(1) - alpha) * m_min) / j_inv_inf
+
+        # 3. Verify thresholds and elimination inequalities at certified B0
+        s2 = cert["stage2_elimination_and_locking"]
+        s3 = cert["stage3_infinite_budget"]
+        b0 = int(s3["certified_B0"])
+        k_ub = _F(s2["K_ub"])
+
+        if d_star == 1:
+            # 5A checks
+            if s3.get("dominant_equilibrium") != "E1":
+                errors.append("5A dominant_equilibrium must be E1")
+            if k_ub * Fraction(1, 1 << b0) >= delta_out:
+                errors.append(f"B0={b0} fails outer bound")
+            if Fraction(1 << b0) <= Fraction(4) / (recomp_c_loc["E0"] ** 2):
+                errors.append(f"B0={b0} fails E0 high-dim elimination")
+            if Fraction(1 << (2 * b0)) <= Fraction(1000) / (recomp_c_loc["E2"] ** 3):
+                errors.append(f"B0={b0} fails E2 high-dim elimination")
+            if Fraction(1 << b0) <= Fraction(4) / (Fraction(3) * (recomp_c_loc["E1"] ** 2)):
+                errors.append(f"B0={b0} fails E1 dyadic locking")
+            for nm_h, info in s2["high_dim_eliminations"].items():
+                b_el = int(info["B_elim"])
+                if nm_h == "E0" and Fraction(1 << b_el) <= Fraction(4) / (recomp_c_loc["E0"] ** 2):
+                    errors.append(f"Claimed B_elim for E0 ({b_el}) is invalid")
+                if nm_h == "E2" and Fraction(1 << (2 * b_el)) <= Fraction(1000) / (recomp_c_loc["E2"] ** 3):
+                    errors.append(f"Claimed B_elim for E2 ({b_el}) is invalid")
+            if any(v != "E1" for v in s3["all_phases_winner"].values()):
+                errors.append("5A all_phases_winner tampered (not all E1)")
+        else:
+            # d_star == 2 (5B / 6A) checks
+            m0 = b0 // 2
+            u_cert = Fraction(1, 1 << m0)
+            if k_ub * u_cert >= delta_out:
+                errors.append(f"B0={b0} fails outer bound")
+            if Fraction(1 << b0) <= Fraction(8 * 81) * (k_ub ** 6) / ((recomp_c3 ** 2) * (recomp_c_loc["E0"] ** 4)):
+                errors.append(f"B0={b0} fails E0 boundary z=0 locking")
+            if Fraction(1 << b0) <= Fraction(8 * 729) * (k_ub ** 6) / (recomp_c_loc["E2"] ** 6):
+                errors.append(f"B0={b0} fails E2 dyadic y=1/2 locking")
+            b_el_e1 = int(s2["high_dim_eliminations"]["E1"]["B_elim"])
+            if Fraction(1 << b_el_e1) <= Fraction(8 * 6561) * (k_ub ** 6) / (recomp_c_loc["E1"] ** 6):
+                errors.append(f"Claimed B_elim for E1 ({b_el_e1}) is invalid")
+            if b0 < b_el_e1:
+                errors.append(f"B0={b0} < B_elim_E1={b_el_e1}")
+
+            # Verify all 12 phases E0 vs E2 via independent polynomial reconstruction + Sturm
+            p_details = s3["phase_details"]
+            if len(p_details) != 12:
+                errors.append(f"Expected 12 phases, got {len(p_details)}")
+            for s in range(12):
+                prec = p_details[str(s)]
+                # Reconstruct P_E0 and P_E2 from claimed winner c-vectors
+                w_e0 = prec["E0_winners"][0]
+                p_e0_recomp = _dev_polys_3p(delta_coeffs, eqs["E0"], [_F(x) for x in w_e0["c"]])[
+                    (int(w_e0["winning_player"]), int(w_e0["winning_action"]))
+                ]
+                w_e2 = prec["E2_winners"][0]
+                p_e2_recomp = _dev_polys_3p(delta_coeffs, eqs["E2"], [_F(x) for x in w_e2["c"]])[
+                    (int(w_e2["winning_player"]), int(w_e2["winning_action"]))
+                ]
+                claimed_pe0 = _p_trim([_F(x) for x in prec["P_E0"]])
+                claimed_pe2 = _p_trim([_F(x) for x in prec["P_E2"]])
+                if p_e0_recomp != claimed_pe0 or p_e2_recomp != claimed_pe2:
+                    errors.append(f"Phase {s} winner poly mismatch")
+
+                # Verify K_ub * u > P_win(u)
+                claimed_win = prec["winner"]
+                if s3["all_phases_winner"][str(s)] != claimed_win:
+                    errors.append(f"Phase {s} winner label mismatch")
+                if claimed_win == "E0":
+                    diff_wl = _p_sub(p_e2_recomp, p_e0_recomp)
+                    if not independent_sturm_positive_on_half_open(diff_wl, u_cert):
+                        errors.append(f"Phase {s} claimed E0 does not beat E2 on (0, u_cert]")
+                elif claimed_win == "E2":
+                    diff_wl = _p_sub(p_e0_recomp, p_e2_recomp)
+                    if not independent_sturm_positive_on_half_open(diff_wl, u_cert):
+                        errors.append(f"Phase {s} claimed E2 does not beat E0 on (0, u_cert]")
+                elif claimed_win == "Tie":
+                    if _p_sub(p_e0_recomp, p_e2_recomp) != [Fraction(0)]:
+                        errors.append(f"Phase {s} claimed Tie but polys differ")
+                else:
+                    errors.append(f"Phase {s} invalid winner {claimed_win}")
+
+                # Verify local competitors in E0 and E2 via Sturm
+                for eq_nm, p_best, comps in (
+                    ("E0", p_e0_recomp, prec["E0_competitors"]),
+                    ("E2", p_e2_recomp, prec["E2_competitors"]),
+                ):
+                    for cp in comps:
+                        c_v = [_F(x) for x in cp["c"]]
+                        recomp_d = _p_sub(
+                            _dev_polys_3p(delta_coeffs, eqs[eq_nm], c_v)[
+                                (int(cp["witness_player"]), int(cp["witness_action"]))
+                            ],
+                            p_best,
+                        )
+                        if not independent_sturm_positive_on_half_open(recomp_d, u_cert):
+                            errors.append(f"Phase {s} {eq_nm} competitor fails Sturm")
+
+    except Exception as exc:
+        errors.append(f"Exception during Theorem 2 verification: {exc}")
+
+    return {
+        "accepted": len(errors) == 0,
+        "num_errors": len(errors),
+        "errors": errors[:10],
+    }
+
+
+def run_theorem2_mutation_suite(cert: dict[str, Any]) -> dict[str, Any]:
+    """
+    Inject 5 adversarial mutations into a valid Theorem 2 certificate and verify 100% REJECT:
+      T1_drop_leaf: drop 1 outer leaf
+      T2_inflate_delta_out: inflate delta_out above true lower bound
+      T3_tamper_high_dim_elim: lower B_elim for a high-dim equilibrium to 1
+      T4_tamper_winner_label: flip a winning equilibrium label
+      T5_lower_B0: lower certified_B0 to 2
+    """
+    mutations: list[tuple[str, dict[str, Any]]] = []
+
+    c1 = copy.deepcopy(cert)
+    c1["stage1_outer_3box"]["leaves"].pop()
+    mutations.append(("T1_drop_leaf", c1))
+
+    c2 = copy.deepcopy(cert)
+    inf = _F(c2["stage1_outer_3box"]["delta_out"]) + Fraction(1, 1000)
+    c2["stage1_outer_3box"]["delta_out"] = f"{inf.numerator}/{inf.denominator}"
+    mutations.append(("T2_inflate_delta_out", c2))
+
+    c3 = copy.deepcopy(cert)
+    first_hd = next(iter(c3["stage2_elimination_and_locking"]["high_dim_eliminations"].keys()))
+    c3["stage2_elimination_and_locking"]["high_dim_eliminations"][first_hd]["B_elim"] = 1
+    mutations.append(("T3_tamper_high_dim_elim", c3))
+
+    c4 = copy.deepcopy(cert)
+    if int(c4["d_star"]) == 1:
+        c4["stage3_infinite_budget"]["all_phases_winner"]["0"] = "E0"
+    else:
+        cur = c4["stage3_infinite_budget"]["all_phases_winner"]["0"]
+        flipped = "E0" if cur == "E2" else "E2"
+        c4["stage3_infinite_budget"]["all_phases_winner"]["0"] = flipped
+        c4["stage3_infinite_budget"]["phase_details"]["0"]["winner"] = flipped
+    mutations.append(("T4_tamper_winner_label", c4))
+
+    c5 = copy.deepcopy(cert)
+    c5["stage3_infinite_budget"]["certified_B0"] = 2
+    mutations.append(("T5_lower_B0", c5))
+
+    results = []
+    all_rejected = True
+    for m_name, mut_cert in mutations:
+        ver = verify_theorem2_certificate(mut_cert)
+        rejected = not ver["accepted"]
+        if not rejected:
+            all_rejected = False
+        results.append({
+            "mutation": m_name,
+            "rejected": rejected,
+            "first_error": ver["errors"][0] if ver["errors"] else None,
+        })
+
+    return {
+        "all_5_rejected": all_rejected,
+        "false_accepts": sum(1 for r in results if not r["rejected"]),
+        "mutations": results,
+    }
+
+
 def verify_certificate(cert: dict[str, Any]) -> dict[str, Any]:
     ctype = cert.get("certificate_type")
     if ctype == "free_budget_3p":
         return verify_free_budget_certificate(cert)
     if ctype == "uniform_critical_2c_t_1_2":
         return verify_uniform_critical_certificate(cert)
+    if ctype == "theorem2_multi_eq_3p":
+        return verify_theorem2_certificate(cert)
     return {"accepted": False, "num_errors": 1, "errors": [f"Unknown certificate_type: {ctype}"]}
 
 
