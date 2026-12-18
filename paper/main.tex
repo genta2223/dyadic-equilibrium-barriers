@@ -6,6 +6,11 @@
 \usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
 \def\UrlBreaks{\do\/\do\_\do\-}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{2pt}
 
 \newcommand{\Q}{\mathbb{Q}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -136,7 +141,7 @@ Let $\Gamma$ be an $N$-player $2$-action rational game with a unique, non-degene
   \item \textbf{Uncapped free-budget degree drop and periodicity ($d \ge 1$):} Write $B - C = d m + r$ ($0 \le r < d$) and residue phase $\sigma = (m \bmod L, r)$. There exists a finite sufficient threshold $m_0$ such that for all $m \ge m_0$:
   \begin{itemize}
     \item Every dyadic coordinate ($q_i = 1$) locks to $b_i \ge c_i$ with $h_i = x_i - p_i^* = 0$ (excess bits $b_i > c_i$ on dyadic coordinates cannot reduce $h_i = 0$ further).
-    \item $R_B^*$ is an exact rational polynomial of degree \emph{at most $d$} in $u = 2^{-m}$, strictly dropping from $N$ to $d$ whenever $d < N$, with $R_B^* = \Theta(2^{-B/d})$ and same-phase ratio $R_{B + Ld}^* / R_B^* \to 2^{-L}$.
+    \item $R_B^*$ is an exact rational polynomial of degree \emph{at most $d$} in $u = 2^{-m}$ (the degree upper bound drops strictly from $N$ to $d$ whenever $d < N$, while the actual polynomial degree may degenerate further), with $R_B^* = \Theta(2^{-B/d})$ and same-phase ratio $R_{B + Ld}^* / R_B^* \to 2^{-L}$.
     \item The optimal allocation-strategy set can be \emph{set-valued} due to identically zero difference polynomials $D(u) \equiv 0$ between distinct strategies.
   \end{itemize}
 \end{enumerate}
@@ -164,7 +169,7 @@ Combined with a constructive near-equilibrium upper bound $R \le K_{\mathrm{ub}}
 For each fixed phase and each candidate in the finite localized set, every deviation payoff $(1 - p_i^* - c_i u) F_i(p^* + c u)$ or $-(p_i^* + c_i u) F_i(p^* + c u)$ is an exact rational polynomial of degree at most $N$ in $u$ (at most $d$ once all $N-d$ dyadic coordinates lock to $c_i = 0$). Separating identically zero difference polynomials $D(u) \equiv 0$ (which produce permanent set-valued ties) from non-zero differences, each non-zero difference has finitely many positive real roots. Isolating all positive roots away from $0$ yields $u_{\mathrm{crit}} > 0$ on which the winning polynomial and active deviation remain fixed for all $u \in (0, u_{\mathrm{crit}}]$.
 \end{lemma}
 
-Combining Lemmas~\ref{lem:outer}--\ref{lem:sturm} completes the proof of Theorem~\ref{thm:effdim}: for all $m \ge m_0$ (with $2^{-m_0} \le u_{\mathrm{crit}}$ and $K_{\mathrm{ub}} 2^{-m_0} < \delta_{\mathrm{out}}$), any dyadic coordinate $i$ with $h_i \neq 0$ would either exit $B_\infty(p^*, r_0)$ (if $b_i < c_i$) or incur an extra $2^{-b_i}$ penalty, forcing $h_i = 0$ and reducing the multilinear degree of every $F_j$ to at most $d - 1$ and of $R_B^*$ to at most $d$. Since the leading term scales as $A_1^{(\sigma)} 2^{-m}$ and advancing $B$ by $L d$ shifts $m \mapsto m + L$ within the same phase $\sigma$, $R_{B+Ld}^*/R_B^* \to 2^{-L}$.
+Combining Lemmas~\ref{lem:outer}--\ref{lem:sturm} completes the proof of Theorem~\ref{thm:effdim}: for all $m \ge m_0$ (with $2^{-m_0} \le u_{\mathrm{crit}}$ and $K_{\mathrm{ub}} 2^{-m_0} < \delta_{\mathrm{out}}$), any dyadic coordinate $i$ with $h_i \neq 0$ would either exit $B_\infty(p^*, r_0)$ (if $b_i < c_i$) or incur an extra $2^{-b_i}$ penalty, forcing $h_i = 0$. Once all $N-d$ dyadic coordinates are locked, each non-dyadic player $j$'s payoff difference $F_j$ depends only on the remaining $d - 1$ non-dyadic variables (degree $\le d - 1$) and is multiplied by a degree-$1$ probability factor ($x_j$ or $1 - x_j$), giving deviation degree $\le d$; each locked dyadic player $j$'s payoff difference $F_j$ may depend on all $d$ non-dyadic variables (degree $\le d$) but is multiplied by a constant probability factor ($p_j^*$ or $1 - p_j^*$), again giving deviation degree $\le d$. Hence the degree upper bound of $R_B^*$ drops from $N$ to $d$ (while the actual degree may be strictly smaller if leading terms cancel). Since the leading term scales as $A_1^{(\sigma)} 2^{-m}$ and advancing $B$ by $L d$ shifts $m \mapsto m + L$ within the same phase $\sigma$, $R_{B+Ld}^*/R_B^* \to 2^{-L}$.
 \end{proof}
 
 \paragraph{Certified Illustration (Exp~3A / 4B).}
@@ -185,7 +190,7 @@ For every $N \ge 3$, define the $N$-player $2$-action game at $p^* = (\tfrac{1}{
 \[
 F_i(x_{-i}) := s_i h_{i+1} \!\left(1 + \frac{1}{2} \prod_{j \neq i, i+1} h_j\right).
 \]
-Then: (i) $\Gamma$ has zero boundary equilibria, unique interior equilibrium $p^*$, and $|\det J(p^*)| = 1$; (ii) at even isotropic precision $b$ ($u = 2^{-b}$), the candidate $z^* = (\tfrac{2}{3}, -\tfrac{1}{3}, \dots, -\tfrac{1}{3})$ attains the exact degree-$N$ closed form
+Then: (i) $\Gamma$ has zero boundary equilibria, unique interior equilibrium $p^*$, and $|\det J(p^*)| = 1$; (ii) at every even isotropic precision $b \ge 2$ ($u = 2^{-b}$), the candidate $z^* = (\tfrac{2}{3}, -\tfrac{1}{3}, \dots, -\tfrac{1}{3})$ attains the exact degree-$N$ closed form
 \[
 R_b(z^*) = \frac{2u}{9}(1 - u)\!\left[1 + \frac{1}{2}\!\left(-\frac{u}{3}\right)^{N-2}\right], \qquad A_N = \frac{(-1)^{N-1}}{3^N} \neq 0;
 \]
@@ -195,7 +200,7 @@ and (iii) under uncapped free-budget optimization $B = N m$ ($d = N$), every act
 \begin{proof}
 \emph{Part (i):} On $[0,1]^N$, $|h_j| \le \tfrac{2}{3}$, so $1 + \tfrac{1}{2}\prod_{j \neq i,i+1} h_j \ge 1 - \tfrac{1}{2}(\tfrac{2}{3})^{N-2} \ge \tfrac{2}{3} > 0$. Hence $\operatorname{sign}(F_i(x)) = \operatorname{sign}(s_i h_{i+1})$ everywhere on $[0,1]^N$. If any coordinate satisfies $x_k = 0$ ($h_k < 0$), then $s_{k-1} = +1$ forces $F_{k-1} < 0 \Rightarrow x_{k-1} = 0$, propagating backward to $x_0 = 0$; then $s_{N-1} = -1$ forces $F_{N-1} > 0 \Rightarrow x_{N-1} = 1$, which propagates backward via $s_j = +1$ to $x_0 = 1$, a contradiction (symmetrically for $x_k = 1$). Thus zero boundary equilibria exist, $p^*$ is the unique interior equilibrium, and $\det J(p^*) = (-1)^{N-1}\prod_i s_i = (-1)^N$.
 
-\emph{Part (ii) (Common Precision):} For even $b$, $2^b \equiv 1 \pmod 3$, so $z_j = 2^b h_j \in \Z - \tfrac{1}{3}$. At $z^* = (\tfrac{2}{3}, -\tfrac{1}{3}, \dots, -\tfrac{1}{3})$ (i.e., $h_0 = +\tfrac{2}{3}u$ and $h_1 = \dots = h_{N-1} = -\tfrac{1}{3}u$):
+\emph{Part (ii) (Common Precision):} For every even $b \ge 2$, $2^b \equiv 1 \pmod 3$, so $z_j = 2^b h_j \in \Z - \tfrac{1}{3}$ and $u = 2^{-b} \le \tfrac{1}{4}$ (at $b = 0$, $u = 1$ makes $(1-u) = 0$ while the true $b = 0$ regret is $\tfrac{5}{18}$). At $z^* = (\tfrac{2}{3}, -\tfrac{1}{3}, \dots, -\tfrac{1}{3})$ (i.e., $h_0 = +\tfrac{2}{3}u$ and $h_1 = \dots = h_{N-1} = -\tfrac{1}{3}u$):
 \begin{itemize}
   \item \emph{Binding player $i = N - 1$ ($s_{N-1} = -1$):} since $x_{N-1} = \tfrac{1}{3}(1 - u)$, $h_0 = +\tfrac{2}{3}u$, and $h_j = -\tfrac{1}{3}u$ for all $j \in \{1,\dots,N-2\}$, we have $F_{N-1} = -\tfrac{2}{3}u[1 + \tfrac{1}{2}(-\tfrac{u}{3})^{N-2}] < 0$, giving
   \[
@@ -260,7 +265,7 @@ Comparing $R(x)^{d_a d_*}$ against $R_{\mathrm{ub}}(B)^{d_a d_*}$ yields an expl
 
 \begin{lemma}[Same-Dimension $d_*$ Phase-Wise Comparison]
 \label{lem:samedim}
-Assume $d_* \ge 1$. For each phase $s = B \bmod (d_* L_*)$ with $m = \lfloor B / d_* \rfloor$ and $u = 2^{-m}$, Lemma~\ref{lem:lock} locks all boundary and dyadic coordinates of every $E_a \in \mathcal{E}_*$. Retaining \emph{all $N$ original deviation payoff functions} (including those of locked players, avoiding singular reduced Jacobians) on the constrained subspace, Lemma~\ref{lem:loclin} and the two-stage allocation bounds of Lemma~\ref{lem:loc} reduce each $E_a \in \mathcal{E}_*$ to a finite candidate set of exact degree-$\le d_*$ rational polynomials in $u$. Exact Sturm root isolation on $(0, u_{\mathrm{cert}}]$ then determines each $P_{s, E_a}^*(u)$ and fixes the permanent phase-$s$ winner set across $\mathcal{E}_*$ for all $B \ge B_0$.
+Assume $d_* \ge 1$. For each $E_a \in \mathcal{E}_*$, nearest-grid rounding on the minimal-cost representative allocation gives a constructive local upper bound $R_{B, E_a}^* \le K_a 2^{-m}$, yielding both a common comparison bound $K_{\max} := \max_{E_a \in \mathcal{E}_*} K_a$ (to localize every $E_a \in \mathcal{E}_*$ simultaneously) and the global bound $K_{\mathrm{ub}} := \min_{E_a \in \mathcal{E}_*} K_a$. For each phase $s = B \bmod (d_* L_*)$ with $m = \lfloor B / d_* \rfloor$ and $u = 2^{-m}$, Lemma~\ref{lem:lock} locks all boundary and dyadic coordinates of every $E_a \in \mathcal{E}_*$. Retaining \emph{all $N$ original deviation payoff functions} (including those of locked players, avoiding singular reduced Jacobians) on the constrained subspace, Lemma~\ref{lem:loclin} and the two-stage allocation bounds of Lemma~\ref{lem:loc} (with $K_{\max}$) reduce each $E_a \in \mathcal{E}_*$ to a finite candidate set of exact degree-$\le d_*$ rational polynomials in $u$. Exact Sturm root isolation on $(0, u_{\mathrm{cert}}]$ then determines each $P_{s, E_a}^*(u)$ and fixes the permanent phase-$s$ winner set across $\mathcal{E}_*$ for all $B \ge B_0$.
 \end{lemma}
 
 \begin{proof}[Proof of Theorem~\ref{thm:selection}]
@@ -274,7 +279,7 @@ In \textbf{Exp~5B} ($\alpha = 1$), replacing $F_3$ by $-(x - \tfrac{4}{9})(y - \
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.92\textwidth]{figures/fig1_crossover_5B.pdf}
+\includegraphics[width=0.80\textwidth]{figures/fig1_crossover_5B.pdf}
 \caption{Pre-asymptotic crossover and exponential separation in Exp~5B ($\alpha = 1$, $B = 6 \dots 26$). The $d=3$ interior equilibrium $E_1$ leads for $B \le 14$, after which $E_2$ ($d=2$) overtakes it and permanently dominates all $12$ phases (certified for all $B \ge B_0 = 53$ by \texttt{cert\_6B\_5B\_alpha1}).}
 \label{fig:crossover}
 \end{figure}
@@ -331,7 +336,7 @@ Scaling $F_1$ by $\alpha = 8$ preserves the Nash equilibrium set $\{E_0, E_1, E_
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.92\textwidth]{figures/fig2_periodic_switching_6A.pdf}
+\includegraphics[width=0.80\textwidth]{figures/fig2_periodic_switching_6A.pdf}
 \caption{Exact infinite-budget leading coefficient ratio $A_1(E_2)/A_1(E_0)$ across all $12$ residue phases $s = B \bmod 12$ in $\Gamma_{\alpha=8}$ (certified for all $B \ge B_0 = 60$). Phase $s = 9$ (hatched) uniquely crosses $1$ ($5/3 > 1$), giving $E_0$ permanent sole victory while $E_2$ wins the other $11$ phases.}
 \label{fig:switching}
 \end{figure}
@@ -347,7 +352,7 @@ Every infinite-precision and infinite-budget claim in this paper is backed by a 
 \label{prop:soundness}
 Suppose a certificate $\mathcal{C}$ is accepted (\texttt{ACCEPT}) by the independent verifier, confirming all four exact rational conditions:
 \begin{enumerate}
-  \item \textbf{Outer covering:} the listed outer leaves $Q$ are pairwise interior-disjoint, disjoint from the interiors of $B_\infty(E_a, r_a)$, have total volume equal to $1 - \sum_a \operatorname{vol}(B_\infty(E_a, r_a))$, and on each leaf $Q$ the independently recomputed player-wise lower bound $\max_{i} \underline{\reg_i}(Q)$---where $\underline{\reg_i}(Q)$ is derived from the exact multilinear corner range $[\min_{v \in V(Q)} F_i(v), \max_{v \in V(Q)} F_i(v)]$---satisfies $\max_i \underline{\reg_i}(Q) \ge \delta_{\mathrm{out}} > 0$;
+  \item \textbf{Outer covering:} every listed outer leaf satisfies $Q \subseteq [0,1]^N$, all leaves have pairwise disjoint interiors and are disjoint from the interiors of $B_\infty(E_a, r_a)$, the inner boxes $B_\infty(E_a, r_a) \cap [0,1]^N$ have pairwise disjoint interiors, the exact clipped volume sum satisfies $\sum_Q \operatorname{vol}(Q) = 1 - \sum_a \operatorname{vol}(B_\infty(E_a, r_a) \cap [0,1]^N)$, and on each leaf $Q$ the independently recomputed player-wise lower bound $\max_i \underline{\reg_i}(Q)$---where $\underline{\reg_i}(Q)$ is derived from the exact multilinear corner range $[\min_{v \in V(Q)} F_i(v), \max_{v \in V(Q)} F_i(v)]$---satisfies $\max_i \underline{\reg_i}(Q) \ge \delta_{\mathrm{out}} > 0$;
   \item \textbf{Localization and completeness:} all local linear lower bounds $c_{\mathrm{loc}}^{(a)}$, off-support bounds $c_i$, exact integer-power elimination/locking thresholds, and the finite localized candidate set are independently recomputed with zero omitted candidates;
   \item \textbf{Exact tie separation:} every claimed winning tie has difference polynomial identically equal to $0$;
   \item \textbf{Sturm root isolation:} every claimed dominance and competitor difference polynomial is independently reconstructed from the payoff tensors and verified strictly positive on $(0, u_{\mathrm{cert}}]$ via exact rational Sturm sign variations ($V(0) - V(u_{\mathrm{cert}}) = 0$ and $D(u_{\mathrm{cert}}) > 0$).
@@ -378,7 +383,7 @@ Engineering and runtime details are documented in Appendix~\ref{app:env}.
 \section{Sturm Root Isolation and 10-Mutation Adversarial Suite}
 \label{app:sturm}
 For any rational polynomial $p(u) \in \Q[u]$ with $p(u_{\mathrm{hi}}) > 0$, positivity on $(0, u_{\mathrm{hi}}]$ is certified by reducing to the square-free part $p / \gcd(p, p')$, dividing out any root at $u = 0$, and verifying that the exact rational Sturm sign-variation difference $V(0) - V(u_{\mathrm{hi}})$ equals $0$.
-\begin{itemize}\footnotesize\sloppy
+\begin{itemize}\footnotesize\sloppy\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
   \item \textbf{$4$B/$4$C certificates ($30/30$ \texttt{REJECT}):} each certificate is tested against $10$ mutations: \texttt{M1\_\allowbreak drop\_\allowbreak leaf}, \texttt{M2\_\allowbreak inflate\_\allowbreak delta\_\allowbreak out}, \texttt{M3\_\allowbreak drop\_\allowbreak candidate}, \texttt{M4\_\allowbreak flip\_\allowbreak poly\_\allowbreak sign}, \texttt{M5\_\allowbreak lower\_\allowbreak threshold}, \texttt{M6\_\allowbreak shared\_\allowbreak face\_\allowbreak gap}, \texttt{M7\_\allowbreak drop\_\allowbreak identical\_\allowbreak tie}, \texttt{M8\_\allowbreak drop\_\allowbreak residue\_\allowbreak phase}, \texttt{M9\_\allowbreak swap\_\allowbreak active\_\allowbreak branch}, and \texttt{M10\_\allowbreak root\_\allowbreak on\_\allowbreak threshold}.
   \item \textbf{Theorem~2 certificates (\texttt{6B}, $15/15$ \texttt{REJECT}):} each certificate is tested against $5$ targeted mutations: \texttt{T1\_\allowbreak drop\_\allowbreak leaf}, \texttt{T2\_\allowbreak inflate\_\allowbreak delta\_\allowbreak out}, \texttt{T3\_\allowbreak tamper\_\allowbreak high\_\allowbreak dim\_\allowbreak elim}, \texttt{T4\_\allowbreak tamper\_\allowbreak winner\_\allowbreak label}, and \texttt{T5\_\allowbreak lower\_\allowbreak B0}.
 \end{itemize}
@@ -396,8 +401,8 @@ $\sigma=(1,0): \tfrac{2}{3}u - \tfrac{4}{3}u^2$;
 $\sigma=(1,1): \tfrac{1}{3}u - \tfrac{1}{6}u^2$.
 If one instead counts independent $2$-coordinate encoding bits $B' = 2b_1 + 2b_2 = 2B$, the decay exponent rescales trivially to $\tfrac{1}{4}$; we treat $B$ vs.\ $B'$ strictly as an encoding-unit convention rather than an independent theorem.
 
-\section{Below-Threshold Audits, Leaf-Count Differences, and Engineering Environment}
+\section{Below-Threshold Audits, Leaf-Count Differences, and Environment}
 \label{app:env}
-All below-threshold finite precisions ($b \le b_0$, $m \le m_0$) are verified by exact vectorized integer convex binary search (\path{src/exact_convex_solver.py}) and stored separately from infinite-tail certificates. The outer leaf-count difference between finite-$B$ exploration in Exp~6A ($312$--$317$ leaves, \texttt{target\_delta} $= 1/8000$) and the infinite-budget certificates in Exp~6B ($277$ leaves, \texttt{target\_delta} $= 1/20000$) reflects only the stopping tolerance chosen to balance finite-$B$ pruning speed against compact certificate size; both yield sound exact rational lower bounds $\delta_{\mathrm{out}} > 0$. Running \texttt{python verify\_all\_artifacts.py --regenerate} under Python~3.11 executes all $19$ unit tests, regenerates all $6$ certificates with exact equality, runs all $45$ adversarial mutations, and verifies the $29$-file SHA-256 manifest in $42.4$\,s (default verification without regeneration takes $40.0$\,s), with zero \texttt{assert} statements across all $29$ Python files.
+Below-threshold finite precisions ($b \le b_0$, $m \le m_0$) are verified by exact vectorized integer convex binary search (\path{src/exact_convex_solver.py}) and stored separately from infinite-tail certificates. The outer leaf-count difference between finite-$B$ exploration in Exp~6A ($312$--$317$ leaves, \texttt{target\_delta} $= 1/8000$) and the infinite-budget certificates in Exp~6B ($277$ leaves, \texttt{target\_delta} $= 1/20000$) reflects only the stopping tolerance chosen to balance pruning speed against compact certificate size; both yield sound lower bounds $\delta_{\mathrm{out}} > 0$. Running \texttt{python verify\_all\_artifacts.py --regenerate} (Python~3.11) passes all $19$ unit tests, regenerates all $6$ certificates with exact equality, rejects all $45$ adversarial mutations, and verifies the $29$-file SHA-256 manifest in $42.4$\,s (default run: $39.5$\,s), with zero \texttt{assert} statements across all $29$ Python files.
 
 \end{document}

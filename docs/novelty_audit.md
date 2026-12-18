@@ -14,7 +14,7 @@
 ---
 
 ## 2. Limited Randomness in Games
-- **Primary References**: Fortnow–Whang (CoRR 2011, *Games with Limited Randomness*).
+- **Primary References**: Fortnow–Whang (2011, *Repeated Matching Pennies with Limited Randomness*).
 - **What Prior Work Establishes**: Bit-complexity existence bounds for approximating equilibria with limited coin flips ($2^{-b}$-multiples).
 - **Why `C1`, `C3`, `C4`, `C4b` Are NOT Direct Corollaries**:
   - Yields coarse $O(2^{-b})$ existence bounds without exact multilinear higher-order expansions, joint bit-budget allocation $\sum b_i = B$, or multi-equilibrium selection.
@@ -22,7 +22,7 @@
 ---
 
 ## 3. Eventual Quasi-Polynomiality in Parametric Integer Programming (PIP) & Presburger Arithmetic
-- **Primary References**: Eisenbrand–Shmonin (2008, *Mathematics of Operations Research* 33(4):839–850); Bobby Shen (2015, *Parametric Presburger Arithmetic: Logic, Combinatorics, and Quasi-polynomial Behavior*, arXiv:1510.01343).
+- **Primary References**: Eisenbrand–Shmonin (2008, *Mathematics of Operations Research* 33(4):839–850); Bobby Shen (2015, *Parametrizing an Integer Linear Program by an Integer*, arXiv:1510.01343).
 - **What Prior Work Establishes**: Structural and algorithmic results for linear parametric integer programs and parametric Presburger arithmetic (including eventual quasi-polynomiality in integer parameters).
 - **Why `C1`, `C2`, `C5` Are NOT Direct Corollaries**:
   - Normal-form Nash regret $R(x)$ is **piecewise multilinear** (maximum of degree-$N$ multilinear functions), globally non-convex across $[0,1]^N$, minimax, and exponentially scaled ($q = 2^b$), placing it outside linear PIP / Presburger arithmetic.

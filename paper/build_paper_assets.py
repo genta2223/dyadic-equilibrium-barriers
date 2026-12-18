@@ -209,12 +209,11 @@ def build_tables() -> list[Path]:
         "\\centering",
         "\\caption{Certified infinite-budget phase winners across all $12$ residue classes $s = B \\bmod 12$ for $\\alpha=1$ ($B \\ge 53$, \\texttt{cert\\_6B\\_5B\\_alpha1}) and $\\alpha=8$ ($B \\ge 60$, \\texttt{cert\\_6B\\_6A\\_alpha8}), with exact polynomials in $u = 2^{-\\lfloor B/2 \\rfloor}$ and leading linear coefficient ratios $A_1(E_2)/A_1(E_0)$.}",
         "\\label{tab:phases12}",
-        "\\small",
-        "\\setlength{\\tabcolsep}{4.5pt}",
-        "\\resizebox{\\textwidth}{!}{%",
-        "\\begin{tabular}{rcccccc}",
+        "\\scriptsize",
+        "\\setlength{\\tabcolsep}{3.5pt}",
+        "\\begin{tabular}{@{}rcccccc@{}}",
         "\\toprule",
-        "$s$ & $\\alpha=1$ Win & $\\alpha=1$ Ratio & $\\alpha=8$ Win & $\\alpha=8$ $P_{E_0}(u)$ & $\\alpha=8$ $P_{E_2}(u)$ & $\\alpha=8$ $A_1(E_2)/A_1(E_0)$ \\\\",
+        "$s$ & $\\alpha=1$ & $\\alpha=1$ Ratio & $\\alpha=8$ & $\\alpha=8$ $P_{E_0}(u)$ & $\\alpha=8$ $P_{E_2}(u)$ & $\\alpha=8$ $A_1(E_2)/A_1(E_0)$ \\\\",
         "\\midrule",
     ]
     pd_1 = c_5b["stage3_infinite_budget"]["phase_details"]
@@ -230,8 +229,7 @@ def build_tables() -> list[Path]:
         )
     t3_lines.extend([
         "\\bottomrule",
-        "\\end{tabular}%",
-        "}",
+        "\\end{tabular}",
         "\\end{table}",
         "",
     ])

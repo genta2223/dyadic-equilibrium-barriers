@@ -40,8 +40,8 @@ $$F_i(x) = s_i h_{i+1} \left(1 + \frac{1}{2} \prod_{j \ne i, i+1} h_j\right) \qq
 ### Part A: Structural Uniqueness & Zero Boundary Equilibria
 On $[0,1]^N$, $|h_j| \le 2/3$, so the bracket satisfies $1 + \frac{1}{2}\prod_{j \ne i, i+1} h_j \ge 1 - \frac{1}{2}(2/3)^{N-2} \ge \frac{2}{3} > 0$. Thus $\operatorname{sign}(F_i(x)) = \operatorname{sign}(s_i h_{i+1})$ everywhere on $[0,1]^N$. Any boundary coordinate $x_k = 0$ ($h_k < 0$) forces $x_{k-1} = \dots = x_0 = 0$, which via $s_{N-1} = -1$ forces $F_{N-1} > 0 \Rightarrow x_{N-1} = 1$, propagating backward to $x_0 = 1$, a contradiction (symmetrically for $x_k = 1$). Hence zero boundary NE exist, $p^*$ is the unique interior NE, and $|\det J(p^*)| = 1$.
 
-### Part B: Common-Precision Closed Form ($b$ even, $u = 2^{-b}$)
-For even $b$, $q = 2^b \equiv 1 \pmod 3$, so every coordinate satisfies $h_j = z_j u$ with $z_j \in \mathbb{Z} - 1/3$.
+### Part B: Common-Precision Closed Form (even $b \ge 2$, $u = 2^{-b}$)
+For every even $b \ge 2$, $q = 2^b \equiv 1 \pmod 3$, so every coordinate satisfies $h_j = z_j u$ with $z_j \in \mathbb{Z} - 1/3$ (note $b = 0$ is excluded since $u = 1$ makes $(1-u) = 0$ while the true $b=0$ regret is $5/18$).
 At the global optimal candidate $z^* = (\tfrac{2}{3}, -\tfrac{1}{3}, \dots, -\tfrac{1}{3})$ (0-indexed: $h_0 = +\tfrac{2}{3}u$, $h_1 = \dots = h_{N-1} = -\tfrac{1}{3}u$):
 - **Binding player $N-1$** ($s_{N-1} = -1$, $x_{N-1} = \tfrac{1}{3}(1-u)$, next player $0$ has $h_0 = +\tfrac{2}{3}u$, remaining $N-2$ players $j \in \{1,\dots,N-2\}$ have $h_j = -\tfrac{1}{3}u$):
   $$F_{N-1}(z^*) = -\frac{2u}{3}\left[1 + \frac{1}{2}\left(-\frac{u}{3}\right)^{N-2}\right] < 0 \implies \operatorname{regret}_{N-1}(z^*) = \frac{2u}{9}(1 - u)\left[1 + \frac{1}{2}\left(-\frac{u}{3}\right)^{N-2}\right].$$
