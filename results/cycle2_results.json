@@ -1,0 +1,5488 @@
+{
+  "cycle": "Cycle 2 (PURE DISCOVERY)",
+  "elapsed_seconds": 122.337,
+  "exp2b": {
+    "boundary_audit": {
+      "pure_ne": 0,
+      "edge_ne": 0,
+      "total": 0
+    },
+    "even": [
+      {
+        "b": 2,
+        "q": 4,
+        "R_glob": {
+          "frac": "1/40",
+          "float": 0.025
+        },
+        "R_pred": "11/576",
+        "diff": "17/2880",
+        "exact_zero": false,
+        "num_ties": 1,
+        "all_argmin_k": [
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "qh": [
+          [
+            "-1/3",
+            "-1/3",
+            "-1/3"
+          ]
+        ],
+        "active_players": [
+          2
+        ]
+      },
+      {
+        "b": 4,
+        "q": 16,
+        "R_glob": {
+          "frac": "235/36864",
+          "float": 0.006374783
+        },
+        "R_pred": "235/36864",
+        "diff": "0/1",
+        "exact_zero": true,
+        "num_ties": 1,
+        "all_argmin_k": [
+          [
+            5,
+            5,
+            5
+          ]
+        ],
+        "qh": [
+          [
+            "-1/3",
+            "-1/3",
+            "-1/3"
+          ]
+        ],
+        "active_players": [
+          0
+        ]
+      },
+      {
+        "b": 6,
+        "q": 64,
+        "R_glob": {
+          "frac": "1337/786432",
+          "float": 0.0017000834
+        },
+        "R_pred": "1337/786432",
+        "diff": "0/1",
+        "exact_zero": true,
+        "num_ties": 1,
+        "all_argmin_k": [
+          [
+            21,
+            21,
+            21
+          ]
+        ],
+        "qh": [
+          [
+            "-1/3",
+            "-1/3",
+            "-1/3"
+          ]
+        ],
+        "active_players": [
+          0
+        ]
+      },
+      {
+        "b": 8,
+        "q": 256,
+        "R_glob": {
+          "frac": "65195/150994944",
+          "float": 0.0004317694
+        },
+        "R_pred": "65195/150994944",
+        "diff": "0/1",
+        "exact_zero": true,
+        "num_ties": 1,
+        "all_argmin_k": [
+          [
+            85,
+            85,
+            85
+          ]
+        ],
+        "qh": [
+          [
+            "-1/3",
+            "-1/3",
+            "-1/3"
+          ]
+        ],
+        "active_players": [
+          0
+        ]
+      },
+      {
+        "b": 10,
+        "q": 1024,
+        "R_glob": {
+          "frac": "1047211/9663676416",
+          "float": 0.0001083657
+        },
+        "R_pred": "1047211/9663676416",
+        "diff": "0/1",
+        "exact_zero": true,
+        "num_ties": 1,
+        "all_argmin_k": [
+          [
+            341,
+            341,
+            341
+          ]
+        ],
+        "qh": [
+          [
+            "-1/3",
+            "-1/3",
+            "-1/3"
+          ]
+        ],
+        "active_players": [
+          0
+        ]
+      }
+    ],
+    "odd": [
+      {
+        "b": 3,
+        "q": 8,
+        "R_glob": {
+          "frac": "3/128",
+          "float": 0.0234375
+        },
+        "num_ties": 2,
+        "all_argmin_k": [
+          [
+            2,
+            2,
+            3
+          ],
+          [
+            4,
+            3,
+            2
+          ]
+        ],
+        "qh": [
+          [
+            "-2/3",
+            "-2/3",
+            "1/3"
+          ],
+          [
+            "4/3",
+            "1/3",
+            "-2/3"
+          ]
+        ],
+        "active_players": [
+          1
+        ]
+      },
+      {
+        "b": 5,
+        "q": 32,
+        "R_glob": {
+          "frac": "235/36864",
+          "float": 0.006374783
+        },
+        "num_ties": 2,
+        "all_argmin_k": [
+          [
+            10,
+            10,
+            10
+          ],
+          [
+            12,
+            11,
+            10
+          ]
+        ],
+        "qh": [
+          [
+            "-2/3",
+            "-2/3",
+            "-2/3"
+          ],
+          [
+            "4/3",
+            "1/3",
+            "-2/3"
+          ]
+        ],
+        "active_players": [
+          0
+        ]
+      },
+      {
+        "b": 7,
+        "q": 128,
+        "R_glob": {
+          "frac": "1337/786432",
+          "float": 0.0017000834
+        },
+        "num_ties": 2,
+        "all_argmin_k": [
+          [
+            42,
+            42,
+            42
+          ],
+          [
+            44,
+            43,
+            42
+          ]
+        ],
+        "qh": [
+          [
+            "-2/3",
+            "-2/3",
+            "-2/3"
+          ],
+          [
+            "4/3",
+            "1/3",
+            "-2/3"
+          ]
+        ],
+        "active_players": [
+          0
+        ]
+      },
+      {
+        "b": 9,
+        "q": 512,
+        "R_glob": {
+          "frac": "65195/150994944",
+          "float": 0.0004317694
+        },
+        "num_ties": 2,
+        "all_argmin_k": [
+          [
+            170,
+            170,
+            170
+          ],
+          [
+            172,
+            171,
+            170
+          ]
+        ],
+        "qh": [
+          [
+            "-2/3",
+            "-2/3",
+            "-2/3"
+          ],
+          [
+            "4/3",
+            "1/3",
+            "-2/3"
+          ]
+        ],
+        "active_players": [
+          0
+        ]
+      }
+    ],
+    "odd_fit_357": {
+      "A": "289/1296",
+      "B": "-58/81",
+      "C": "280/81",
+      "err_b9": "5/4718592",
+      "exact_zero_b9": false
+    },
+    "odd_fit_579": {
+      "A": "2/9",
+      "B": "-16/27",
+      "C": "8/27",
+      "C_nonzero": true
+    }
+  },
+  "exp2c": [
+    {
+      "t": 0,
+      "boundary_audit": {
+        "pure_ne": 0,
+        "edge_ne": 0,
+        "total": 0
+      },
+      "theo_branch_A_q2": "1/9",
+      "theo_branch_B_q2": "-2/9",
+      "even_b": [
+        {
+          "b": 2,
+          "q": 4,
+          "R_glob": {
+            "frac": "1/16",
+            "float": 0.0625
+          },
+          "num_ties": 2,
+          "all_argmin_k": [
+            [
+              1,
+              2,
+              1
+            ],
+            [
+              1,
+              3,
+              1
+            ]
+          ],
+          "active_players": [
+            0
+          ],
+          "qh": [
+            [
+              "-1/3",
+              "2/3",
+              "-1/3"
+            ],
+            [
+              "-1/3",
+              "5/3",
+              "-1/3"
+            ]
+          ],
+          "branch": "Tie A/B",
+          "q2_delta_from_2_9q": "1/9",
+          "q2_delta_float": 0.11111111,
+          "diff_vs_theo_A": "0/1",
+          "diff_vs_theo_B": "1/3"
+        },
+        {
+          "b": 4,
+          "q": 16,
+          "R_glob": {
+            "frac": "5/384",
+            "float": 0.0130208333
+          },
+          "num_ties": 1,
+          "all_argmin_k": [
+            [
+              5,
+              7,
+              5
+            ]
+          ],
+          "active_players": [
+            0
+          ],
+          "qh": [
+            [
+              "-1/3",
+              "5/3",
+              "-1/3"
+            ]
+          ],
+          "branch": "Branch B",
+          "q2_delta_from_2_9q": "-2/9",
+          "q2_delta_float": -0.22222222,
+          "diff_vs_theo_A": "-1/3",
+          "diff_vs_theo_B": "0/1"
+        },
+        {
+          "b": 6,
+          "q": 64,
+          "R_glob": {
+            "frac": "7/2048",
+            "float": 0.0034179688
+          },
+          "num_ties": 1,
+          "all_argmin_k": [
+            [
+              21,
+              23,
+              21
+            ]
+          ],
+          "active_players": [
+            0
+          ],
+          "qh": [
+            [
+              "-1/3",
+              "5/3",
+              "-1/3"
+            ]
+          ],
+          "branch": "Branch B",
+          "q2_delta_from_2_9q": "-2/9",
+          "q2_delta_float": -0.22222222,
+          "diff_vs_theo_A": "-1/3",
+          "diff_vs_theo_B": "0/1"
+        },
+        {
+          "b": 8,
+          "q": 256,
+          "R_glob": {
+            "frac": "85/98304",
+            "float": 0.0008646647
+          },
+          "num_ties": 1,
+          "all_argmin_k": [
+            [
+              85,
+              87,
+              85
+            ]
+          ],
+          "active_players": [
+            0
+          ],
+          "qh": [
+            [
+              "-1/3",
+              "5/3",
+              "-1/3"
+            ]
+          ],
+          "branch": "Branch B",
+          "q2_delta_from_2_9q": "-2/9",
+          "q2_delta_float": -0.22222222,
+          "diff_vs_theo_A": "-1/3",
+          "diff_vs_theo_B": "0/1"
+        }
+      ],
+      "odd_b": [
+        {
+          "b": 3,
+          "q": 8,
+          "R_glob": {
+            "frac": "1/32",
+            "float": 0.03125
+          },
+          "num_ties": 2,
+          "all_argmin_k": [
+            [
+              2,
+              2,
+              3
+            ],
+            [
+              3,
+              2,
+              3
+            ]
+          ],
+          "qh": [
+            [
+              "-2/3",
+              "-2/3",
+              "1/3"
+            ],
+            [
+              "1/3",
+              "-2/3",
+              "1/3"
+            ]
+          ],
+          "active_players": [
+            1,
+            2
+          ]
+        },
+        {
+          "b": 5,
+          "q": 32,
+          "R_glob": {
+            "frac": "11/1536",
+            "float": 0.0071614583
+          },
+          "num_ties": 2,
+          "all_argmin_k": [
+            [
+              10,
+              10,
+              11
+            ],
+            [
+              11,
+              10,
+              11
+            ]
+          ],
+          "qh": [
+            [
+              "-2/3",
+              "-2/3",
+              "1/3"
+            ],
+            [
+              "1/3",
+              "-2/3",
+              "1/3"
+            ]
+          ],
+          "active_players": [
+            1,
+            2
+          ]
+        },
+        {
+          "b": 7,
+          "q": 128,
+          "R_glob": {
+            "frac": "43/24576",
+            "float": 0.0017496745
+          },
+          "num_ties": 2,
+          "all_argmin_k": [
+            [
+              42,
+              42,
+              43
+            ],
+            [
+              43,
+              42,
+              43
+            ]
+          ],
+          "qh": [
+            [
+              "-2/3",
+              "-2/3",
+              "1/3"
+            ],
+            [
+              "1/3",
+              "-2/3",
+              "1/3"
+            ]
+          ],
+          "active_players": [
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "t": 1,
+      "boundary_audit": {
+        "pure_ne": 0,
+        "edge_ne": 0,
+        "total": 0
+      },
+      "theo_branch_A_q2": "-1/27",
+      "theo_branch_B_q2": "-1/27",
+      "even_b": [
+        {
+          "b": 2,
+          "q": 4,
+          "R_glob": {
+            "frac": "5/96",
+            "float": 0.0520833333
+          },
+          "num_ties": 1,
+          "all_argmin_k": [
+            [
+              1,
+              2,
+              1
+            ]
+          ],
+          "active_players": [
+            0
+          ],
+          "qh": [
+            [
+              "-1/3",
+              "2/3",
+              "-1/3"
+            ]
+          ],
+          "branch": "Branch A",
+          "q2_delta_from_2_9q": "-1/18",
+          "q2_delta_float": -0.05555556,
+          "diff_vs_theo_A": "-1/54",
+          "diff_vs_theo_B": "-1/54"
+        },
+        {
+          "b": 4,
+          "q": 16,
+          "R_glob": {
+            "frac": "505/36864",
+            "float": 0.0136990017
+          },
+          "num_ties": 1,
+          "all_argmin_k": [
+            [
+              5,
+              7,
+              5
+            ]
+          ],
+          "active_players": [
+            0
+          ],
+          "qh": [
+            [
+              "-1/3",
+              "5/3",
+              "-1/3"
+            ]
+          ],
+          "branch": "Branch B",
+          "q2_delta_from_2_9q": "-7/144",
+          "q2_delta_float": -0.04861111,
+          "diff_vs_theo_A": "-5/432",
+          "diff_vs_theo_B": "-5/432"
+        },
+        {
+          "b": 6,
+          "q": 64,
+          "R_glob": {
+            "frac": "2723/786432",
+            "float": 0.0034624736
+          },
+          "num_ties": 1,
+          "all_argmin_k": [
+            [
+              21,
+              23,
+              21
+            ]
+          ],
+          "active_players": [
+            0
+          ],
+          "qh": [
+            [
+              "-1/3",
+              "5/3",
+              "-1/3"
+            ]
+          ],
+          "branch": "Branch B",
+          "q2_delta_from_2_9q": "-23/576",
+          "q2_delta_float": -0.03993056,
+          "diff_vs_theo_A": "-5/1728",
+          "diff_vs_theo_B": "-5/1728"
+        },
+        {
+          "b": 8,
+          "q": 256,
+          "R_glob": {
+            "frac": "130985/150994944",
+            "float": 0.0008674794
+          },
+          "num_ties": 1,
+          "all_argmin_k": [
+            [
+              85,
+              87,
+              85
+            ]
+          ],
+          "active_players": [
+            0
+          ],
+          "qh": [
+            [
+              "-1/3",
+              "5/3",
+              "-1/3"
+            ]
+          ],
+          "branch": "Branch B",
+          "q2_delta_from_2_9q": "-29/768",
+          "q2_delta_float": -0.03776042,
+          "diff_vs_theo_A": "-5/6912",
+          "diff_vs_theo_B": "-5/6912"
+        }
+      ],
+      "odd_b": [
+        {
+          "b": 3,
+          "q": 8,
+          "R_glob": {
+            "frac": "1/32",
+            "float": 0.03125
+          },
+          "num_ties": 2,
+          "all_argmin_k": [
+            [
+              2,
+              2,
+              3
+            ],
+            [
+              3,
+              2,
+              3
+            ]
+          ],
+          "qh": [
+            [
+              "-2/3",
+              "-2/3",
+              "1/3"
+            ],
+            [
+              "1/3",
+              "-2/3",
+              "1/3"
+            ]
+          ],
+          "active_players": [
+            1,
+            2
+          ]
+        },
+        {
+          "b": 5,
+          "q": 32,
+          "R_glob": {
+            "frac": "11/1536",
+            "float": 0.0071614583
+          },
+          "num_ties": 2,
+          "all_argmin_k": [
+            [
+              10,
+              10,
+              11
+            ],
+            [
+              11,
+              10,
+              11
+            ]
+          ],
+          "qh": [
+            [
+              "-2/3",
+              "-2/3",
+              "1/3"
+            ],
+            [
+              "1/3",
+              "-2/3",
+              "1/3"
+            ]
+          ],
+          "active_players": [
+            1,
+            2
+          ]
+        },
+        {
+          "b": 7,
+          "q": 128,
+          "R_glob": {
+            "frac": "43/24576",
+            "float": 0.0017496745
+          },
+          "num_ties": 2,
+          "all_argmin_k": [
+            [
+              42,
+              42,
+              43
+            ],
+            [
+              43,
+              42,
+              43
+            ]
+          ],
+          "qh": [
+            [
+              "-2/3",
+              "-2/3",
+              "1/3"
+            ],
+            [
+              "1/3",
+              "-2/3",
+              "1/3"
+            ]
+          ],
+          "active_players": [
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "t": 2,
+      "boundary_audit": {
+        "pure_ne": 0,
+        "edge_ne": 0,
+        "total": 0
+      },
+      "theo_branch_A_q2": "-5/27",
+      "theo_branch_B_q2": "4/27",
+      "even_b": [
+        {
+          "b": 2,
+          "q": 4,
+          "R_glob": {
+            "frac": "1/24",
+            "float": 0.0416666667
+          },
+          "num_ties": 1,
+          "all_argmin_k": [
+            [
+              1,
+              2,
+              1
+            ]
+          ],
+          "active_players": [
+            0,
+            1
+          ],
+          "qh": [
+            [
+              "-1/3",
+              "2/3",
+              "-1/3"
+            ]
+          ],
+          "branch": "Branch A",
+          "q2_delta_from_2_9q": "-2/9",
+          "q2_delta_float": -0.22222222,
+          "diff_vs_theo_A": "-1/27",
+          "diff_vs_theo_B": "-10/27"
+        },
+        {
+          "b": 4,
+          "q": 16,
+          "R_glob": {
+            "frac": "121/9216",
+            "float": 0.0131293403
+          },
+          "num_ties": 1,
+          "all_argmin_k": [
+            [
+              5,
+              6,
+              5
+            ]
+          ],
+          "active_players": [
+            0
+          ],
+          "qh": [
+            [
+              "-1/3",
+              "2/3",
+              "-1/3"
+            ]
+          ],
+          "branch": "Branch A",
+          "q2_delta_from_2_9q": "-7/36",
+          "q2_delta_float": -0.19444444,
+          "diff_vs_theo_A": "-1/108",
+          "diff_vs_theo_B": "-37/108"
+        },
+        {
+          "b": 6,
+          "q": 64,
+          "R_glob": {
+            "frac": "2021/589824",
+            "float": 0.0034264459
+          },
+          "num_ties": 1,
+          "all_argmin_k": [
+            [
+              21,
+              22,
+              21
+            ]
+          ],
+          "active_players": [
+            0
+          ],
+          "qh": [
+            [
+              "-1/3",
+              "2/3",
+              "-1/3"
+            ]
+          ],
+          "branch": "Branch A",
+          "q2_delta_from_2_9q": "-3/16",
+          "q2_delta_float": -0.1875,
+          "diff_vs_theo_A": "-1/432",
+          "diff_vs_theo_B": "-145/432"
+        },
+        {
+          "b": 8,
+          "q": 256,
+          "R_glob": {
+            "frac": "3629/4194304",
+            "float": 0.000865221
+          },
+          "num_ties": 1,
+          "all_argmin_k": [
+            [
+              85,
+              86,
+              85
+            ]
+          ],
+          "active_players": [
+            0
+          ],
+          "qh": [
+            [
+              "-1/3",
+              "2/3",
+              "-1/3"
+            ]
+          ],
+          "branch": "Branch A",
+          "q2_delta_from_2_9q": "-107/576",
+          "q2_delta_float": -0.18576389,
+          "diff_vs_theo_A": "-1/1728",
+          "diff_vs_theo_B": "-577/1728"
+        }
+      ],
+      "odd_b": [
+        {
+          "b": 3,
+          "q": 8,
+          "R_glob": {
+            "frac": "1/32",
+            "float": 0.03125
+          },
+          "num_ties": 2,
+          "all_argmin_k": [
+            [
+              2,
+              2,
+              3
+            ],
+            [
+              3,
+              2,
+              3
+            ]
+          ],
+          "qh": [
+            [
+              "-2/3",
+              "-2/3",
+              "1/3"
+            ],
+            [
+              "1/3",
+              "-2/3",
+              "1/3"
+            ]
+          ],
+          "active_players": [
+            1,
+            2
+          ]
+        },
+        {
+          "b": 5,
+          "q": 32,
+          "R_glob": {
+            "frac": "11/1536",
+            "float": 0.0071614583
+          },
+          "num_ties": 2,
+          "all_argmin_k": [
+            [
+              10,
+              10,
+              11
+            ],
+            [
+              11,
+              10,
+              11
+            ]
+          ],
+          "qh": [
+            [
+              "-2/3",
+              "-2/3",
+              "1/3"
+            ],
+            [
+              "1/3",
+              "-2/3",
+              "1/3"
+            ]
+          ],
+          "active_players": [
+            1,
+            2
+          ]
+        },
+        {
+          "b": 7,
+          "q": 128,
+          "R_glob": {
+            "frac": "43/24576",
+            "float": 0.0017496745
+          },
+          "num_ties": 2,
+          "all_argmin_k": [
+            [
+              42,
+              42,
+              43
+            ],
+            [
+              43,
+              42,
+              43
+            ]
+          ],
+          "qh": [
+            [
+              "-2/3",
+              "-2/3",
+              "1/3"
+            ],
+            [
+              "1/3",
+              "-2/3",
+              "1/3"
+            ]
+          ],
+          "active_players": [
+            1,
+            2
+          ]
+        }
+      ]
+    }
+  ],
+  "exp2d": {
+    "part1_dimensions": [
+      {
+        "d": 1,
+        "C": 2,
+        "p_star": [
+          "1/3",
+          "1/2",
+          "1/2"
+        ],
+        "boundary_audit": {
+          "pure_ne": 0,
+          "edge_ne": 0,
+          "total": 0
+        },
+        "rows": [
+          {
+            "B": 3,
+            "m": 1,
+            "r": 0,
+            "sigma": [
+              1,
+              0
+            ],
+            "R_B_star": "1/12",
+            "R_B_star_float": 0.083333333333,
+            "scaled_2m_R": "1/6",
+            "scaled_2m_R_float": 0.1666666667,
+            "optimal_allocations": [
+              [
+                1,
+                1,
+                1
+              ]
+            ],
+            "num_opt_allocs": 1,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                1,
+                1,
+                1
+              ]
+            ],
+            "first_opt_active_players": [
+              2
+            ],
+            "ratio_B_over_B_minus_2d_frac": null,
+            "ratio_B_over_B_minus_2d_float": null,
+            "ratio_B_plus_2d_over_B_frac": "1/4",
+            "ratio_B_plus_2d_over_B_float": 0.25
+          },
+          {
+            "B": 4,
+            "m": 2,
+            "r": 0,
+            "sigma": [
+              0,
+              0
+            ],
+            "R_B_star": "1/24",
+            "R_B_star_float": 0.041666666667,
+            "scaled_2m_R": "1/6",
+            "scaled_2m_R_float": 0.1666666667,
+            "optimal_allocations": [
+              [
+                2,
+                1,
+                1
+              ]
+            ],
+            "num_opt_allocs": 1,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                1,
+                1,
+                1
+              ]
+            ],
+            "first_opt_active_players": [
+              2
+            ],
+            "ratio_B_over_B_minus_2d_frac": null,
+            "ratio_B_over_B_minus_2d_float": null,
+            "ratio_B_plus_2d_over_B_frac": "1/4",
+            "ratio_B_plus_2d_over_B_float": 0.25
+          },
+          {
+            "B": 5,
+            "m": 3,
+            "r": 0,
+            "sigma": [
+              1,
+              0
+            ],
+            "R_B_star": "1/48",
+            "R_B_star_float": 0.020833333333,
+            "scaled_2m_R": "1/6",
+            "scaled_2m_R_float": 0.1666666667,
+            "optimal_allocations": [
+              [
+                3,
+                1,
+                1
+              ]
+            ],
+            "num_opt_allocs": 1,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                3,
+                1,
+                1
+              ]
+            ],
+            "first_opt_active_players": [
+              2
+            ],
+            "ratio_B_over_B_minus_2d_frac": "1/4",
+            "ratio_B_over_B_minus_2d_float": 0.25,
+            "ratio_B_plus_2d_over_B_frac": "1/4",
+            "ratio_B_plus_2d_over_B_float": 0.25
+          },
+          {
+            "B": 6,
+            "m": 4,
+            "r": 0,
+            "sigma": [
+              0,
+              0
+            ],
+            "R_B_star": "1/96",
+            "R_B_star_float": 0.010416666667,
+            "scaled_2m_R": "1/6",
+            "scaled_2m_R_float": 0.1666666667,
+            "optimal_allocations": [
+              [
+                4,
+                1,
+                1
+              ]
+            ],
+            "num_opt_allocs": 1,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                5,
+                1,
+                1
+              ]
+            ],
+            "first_opt_active_players": [
+              2
+            ],
+            "ratio_B_over_B_minus_2d_frac": "1/4",
+            "ratio_B_over_B_minus_2d_float": 0.25,
+            "ratio_B_plus_2d_over_B_frac": "1/4",
+            "ratio_B_plus_2d_over_B_float": 0.25
+          },
+          {
+            "B": 7,
+            "m": 5,
+            "r": 0,
+            "sigma": [
+              1,
+              0
+            ],
+            "R_B_star": "1/192",
+            "R_B_star_float": 0.005208333333,
+            "scaled_2m_R": "1/6",
+            "scaled_2m_R_float": 0.1666666667,
+            "optimal_allocations": [
+              [
+                5,
+                1,
+                1
+              ]
+            ],
+            "num_opt_allocs": 1,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                11,
+                1,
+                1
+              ]
+            ],
+            "first_opt_active_players": [
+              2
+            ],
+            "ratio_B_over_B_minus_2d_frac": "1/4",
+            "ratio_B_over_B_minus_2d_float": 0.25,
+            "ratio_B_plus_2d_over_B_frac": "1/4",
+            "ratio_B_plus_2d_over_B_float": 0.25
+          },
+          {
+            "B": 8,
+            "m": 6,
+            "r": 0,
+            "sigma": [
+              0,
+              0
+            ],
+            "R_B_star": "1/384",
+            "R_B_star_float": 0.002604166667,
+            "scaled_2m_R": "1/6",
+            "scaled_2m_R_float": 0.1666666667,
+            "optimal_allocations": [
+              [
+                6,
+                1,
+                1
+              ]
+            ],
+            "num_opt_allocs": 1,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                21,
+                1,
+                1
+              ]
+            ],
+            "first_opt_active_players": [
+              2
+            ],
+            "ratio_B_over_B_minus_2d_frac": "1/4",
+            "ratio_B_over_B_minus_2d_float": 0.25,
+            "ratio_B_plus_2d_over_B_frac": "1/4",
+            "ratio_B_plus_2d_over_B_float": 0.25
+          },
+          {
+            "B": 9,
+            "m": 7,
+            "r": 0,
+            "sigma": [
+              1,
+              0
+            ],
+            "R_B_star": "1/768",
+            "R_B_star_float": 0.001302083333,
+            "scaled_2m_R": "1/6",
+            "scaled_2m_R_float": 0.1666666667,
+            "optimal_allocations": [
+              [
+                7,
+                1,
+                1
+              ]
+            ],
+            "num_opt_allocs": 1,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                43,
+                1,
+                1
+              ]
+            ],
+            "first_opt_active_players": [
+              2
+            ],
+            "ratio_B_over_B_minus_2d_frac": "1/4",
+            "ratio_B_over_B_minus_2d_float": 0.25,
+            "ratio_B_plus_2d_over_B_frac": "1/4",
+            "ratio_B_plus_2d_over_B_float": 0.25
+          },
+          {
+            "B": 10,
+            "m": 8,
+            "r": 0,
+            "sigma": [
+              0,
+              0
+            ],
+            "R_B_star": "1/1536",
+            "R_B_star_float": 0.000651041667,
+            "scaled_2m_R": "1/6",
+            "scaled_2m_R_float": 0.1666666667,
+            "optimal_allocations": [
+              [
+                8,
+                1,
+                1
+              ]
+            ],
+            "num_opt_allocs": 1,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                85,
+                1,
+                1
+              ]
+            ],
+            "first_opt_active_players": [
+              2
+            ],
+            "ratio_B_over_B_minus_2d_frac": "1/4",
+            "ratio_B_over_B_minus_2d_float": 0.25,
+            "ratio_B_plus_2d_over_B_frac": "1/4",
+            "ratio_B_plus_2d_over_B_float": 0.25
+          },
+          {
+            "B": 11,
+            "m": 9,
+            "r": 0,
+            "sigma": [
+              1,
+              0
+            ],
+            "R_B_star": "1/3072",
+            "R_B_star_float": 0.000325520833,
+            "scaled_2m_R": "1/6",
+            "scaled_2m_R_float": 0.1666666667,
+            "optimal_allocations": [
+              [
+                9,
+                1,
+                1
+              ]
+            ],
+            "num_opt_allocs": 1,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                171,
+                1,
+                1
+              ]
+            ],
+            "first_opt_active_players": [
+              2
+            ],
+            "ratio_B_over_B_minus_2d_frac": "1/4",
+            "ratio_B_over_B_minus_2d_float": 0.25,
+            "ratio_B_plus_2d_over_B_frac": "1/4",
+            "ratio_B_plus_2d_over_B_float": 0.25
+          },
+          {
+            "B": 12,
+            "m": 10,
+            "r": 0,
+            "sigma": [
+              0,
+              0
+            ],
+            "R_B_star": "1/6144",
+            "R_B_star_float": 0.000162760417,
+            "scaled_2m_R": "1/6",
+            "scaled_2m_R_float": 0.1666666667,
+            "optimal_allocations": [
+              [
+                10,
+                1,
+                1
+              ]
+            ],
+            "num_opt_allocs": 1,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                341,
+                1,
+                1
+              ]
+            ],
+            "first_opt_active_players": [
+              2
+            ],
+            "ratio_B_over_B_minus_2d_frac": "1/4",
+            "ratio_B_over_B_minus_2d_float": 0.25,
+            "ratio_B_plus_2d_over_B_frac": "1/4",
+            "ratio_B_plus_2d_over_B_float": 0.25
+          },
+          {
+            "B": 13,
+            "m": 11,
+            "r": 0,
+            "sigma": [
+              1,
+              0
+            ],
+            "R_B_star": "1/12288",
+            "R_B_star_float": 8.1380208e-05,
+            "scaled_2m_R": "1/6",
+            "scaled_2m_R_float": 0.1666666667,
+            "optimal_allocations": [
+              [
+                11,
+                1,
+                1
+              ]
+            ],
+            "num_opt_allocs": 1,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                683,
+                1,
+                1
+              ]
+            ],
+            "first_opt_active_players": [
+              2
+            ],
+            "ratio_B_over_B_minus_2d_frac": "1/4",
+            "ratio_B_over_B_minus_2d_float": 0.25,
+            "ratio_B_plus_2d_over_B_frac": "1/4",
+            "ratio_B_plus_2d_over_B_float": 0.25
+          },
+          {
+            "B": 14,
+            "m": 12,
+            "r": 0,
+            "sigma": [
+              0,
+              0
+            ],
+            "R_B_star": "1/24576",
+            "R_B_star_float": 4.0690104e-05,
+            "scaled_2m_R": "1/6",
+            "scaled_2m_R_float": 0.1666666667,
+            "optimal_allocations": [
+              [
+                12,
+                1,
+                1
+              ]
+            ],
+            "num_opt_allocs": 1,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                1365,
+                1,
+                1
+              ]
+            ],
+            "first_opt_active_players": [
+              2
+            ],
+            "ratio_B_over_B_minus_2d_frac": "1/4",
+            "ratio_B_over_B_minus_2d_float": 0.25,
+            "ratio_B_plus_2d_over_B_frac": "1/4",
+            "ratio_B_plus_2d_over_B_float": 0.25
+          },
+          {
+            "B": 15,
+            "m": 13,
+            "r": 0,
+            "sigma": [
+              1,
+              0
+            ],
+            "R_B_star": "1/49152",
+            "R_B_star_float": 2.0345052e-05,
+            "scaled_2m_R": "1/6",
+            "scaled_2m_R_float": 0.1666666667,
+            "optimal_allocations": [
+              [
+                13,
+                1,
+                1
+              ]
+            ],
+            "num_opt_allocs": 1,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                2731,
+                1,
+                1
+              ]
+            ],
+            "first_opt_active_players": [
+              2
+            ],
+            "ratio_B_over_B_minus_2d_frac": "1/4",
+            "ratio_B_over_B_minus_2d_float": 0.25,
+            "ratio_B_plus_2d_over_B_frac": "1/4",
+            "ratio_B_plus_2d_over_B_float": 0.25
+          },
+          {
+            "B": 16,
+            "m": 14,
+            "r": 0,
+            "sigma": [
+              0,
+              0
+            ],
+            "R_B_star": "1/98304",
+            "R_B_star_float": 1.0172526e-05,
+            "scaled_2m_R": "1/6",
+            "scaled_2m_R_float": 0.1666666667,
+            "optimal_allocations": [
+              [
+                14,
+                1,
+                1
+              ]
+            ],
+            "num_opt_allocs": 1,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                5461,
+                1,
+                1
+              ]
+            ],
+            "first_opt_active_players": [
+              2
+            ],
+            "ratio_B_over_B_minus_2d_frac": "1/4",
+            "ratio_B_over_B_minus_2d_float": 0.25,
+            "ratio_B_plus_2d_over_B_frac": "1/4",
+            "ratio_B_plus_2d_over_B_float": 0.25
+          },
+          {
+            "B": 17,
+            "m": 15,
+            "r": 0,
+            "sigma": [
+              1,
+              0
+            ],
+            "R_B_star": "1/196608",
+            "R_B_star_float": 5.086263e-06,
+            "scaled_2m_R": "1/6",
+            "scaled_2m_R_float": 0.1666666667,
+            "optimal_allocations": [
+              [
+                15,
+                1,
+                1
+              ]
+            ],
+            "num_opt_allocs": 1,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                10923,
+                1,
+                1
+              ]
+            ],
+            "first_opt_active_players": [
+              2
+            ],
+            "ratio_B_over_B_minus_2d_frac": "1/4",
+            "ratio_B_over_B_minus_2d_float": 0.25,
+            "ratio_B_plus_2d_over_B_frac": "1/4",
+            "ratio_B_plus_2d_over_B_float": 0.25
+          },
+          {
+            "B": 18,
+            "m": 16,
+            "r": 0,
+            "sigma": [
+              0,
+              0
+            ],
+            "R_B_star": "1/393216",
+            "R_B_star_float": 2.543132e-06,
+            "scaled_2m_R": "1/6",
+            "scaled_2m_R_float": 0.1666666667,
+            "optimal_allocations": [
+              [
+                16,
+                1,
+                1
+              ]
+            ],
+            "num_opt_allocs": 1,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                21845,
+                1,
+                1
+              ]
+            ],
+            "first_opt_active_players": [
+              2
+            ],
+            "ratio_B_over_B_minus_2d_frac": "1/4",
+            "ratio_B_over_B_minus_2d_float": 0.25,
+            "ratio_B_plus_2d_over_B_frac": "1/4",
+            "ratio_B_plus_2d_over_B_float": 0.25
+          },
+          {
+            "B": 19,
+            "m": 17,
+            "r": 0,
+            "sigma": [
+              1,
+              0
+            ],
+            "R_B_star": "1/786432",
+            "R_B_star_float": 1.271566e-06,
+            "scaled_2m_R": "1/6",
+            "scaled_2m_R_float": 0.1666666667,
+            "optimal_allocations": [
+              [
+                17,
+                1,
+                1
+              ]
+            ],
+            "num_opt_allocs": 1,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                43691,
+                1,
+                1
+              ]
+            ],
+            "first_opt_active_players": [
+              2
+            ],
+            "ratio_B_over_B_minus_2d_frac": "1/4",
+            "ratio_B_over_B_minus_2d_float": 0.25,
+            "ratio_B_plus_2d_over_B_frac": "1/4",
+            "ratio_B_plus_2d_over_B_float": 0.25
+          },
+          {
+            "B": 20,
+            "m": 18,
+            "r": 0,
+            "sigma": [
+              0,
+              0
+            ],
+            "R_B_star": "1/1572864",
+            "R_B_star_float": 6.35783e-07,
+            "scaled_2m_R": "1/6",
+            "scaled_2m_R_float": 0.1666666667,
+            "optimal_allocations": [
+              [
+                18,
+                1,
+                1
+              ]
+            ],
+            "num_opt_allocs": 1,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                87381,
+                1,
+                1
+              ]
+            ],
+            "first_opt_active_players": [
+              2
+            ],
+            "ratio_B_over_B_minus_2d_frac": "1/4",
+            "ratio_B_over_B_minus_2d_float": 0.25,
+            "ratio_B_plus_2d_over_B_frac": "1/4",
+            "ratio_B_plus_2d_over_B_float": 0.25
+          },
+          {
+            "B": 21,
+            "m": 19,
+            "r": 0,
+            "sigma": [
+              1,
+              0
+            ],
+            "R_B_star": "1/3145728",
+            "R_B_star_float": 3.17891e-07,
+            "scaled_2m_R": "1/6",
+            "scaled_2m_R_float": 0.1666666667,
+            "optimal_allocations": [
+              [
+                19,
+                1,
+                1
+              ]
+            ],
+            "num_opt_allocs": 1,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                174763,
+                1,
+                1
+              ]
+            ],
+            "first_opt_active_players": [
+              2
+            ],
+            "ratio_B_over_B_minus_2d_frac": "1/4",
+            "ratio_B_over_B_minus_2d_float": 0.25,
+            "ratio_B_plus_2d_over_B_frac": "1/4",
+            "ratio_B_plus_2d_over_B_float": 0.25
+          },
+          {
+            "B": 22,
+            "m": 20,
+            "r": 0,
+            "sigma": [
+              0,
+              0
+            ],
+            "R_B_star": "1/6291456",
+            "R_B_star_float": 1.58946e-07,
+            "scaled_2m_R": "1/6",
+            "scaled_2m_R_float": 0.1666666667,
+            "optimal_allocations": [
+              [
+                20,
+                1,
+                1
+              ]
+            ],
+            "num_opt_allocs": 1,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                349525,
+                1,
+                1
+              ]
+            ],
+            "first_opt_active_players": [
+              2
+            ],
+            "ratio_B_over_B_minus_2d_frac": "1/4",
+            "ratio_B_over_B_minus_2d_float": 0.25,
+            "ratio_B_plus_2d_over_B_frac": "1/4",
+            "ratio_B_plus_2d_over_B_float": 0.25
+          },
+          {
+            "B": 23,
+            "m": 21,
+            "r": 0,
+            "sigma": [
+              1,
+              0
+            ],
+            "R_B_star": "1/12582912",
+            "R_B_star_float": 7.9473e-08,
+            "scaled_2m_R": "1/6",
+            "scaled_2m_R_float": 0.1666666667,
+            "optimal_allocations": [
+              [
+                21,
+                1,
+                1
+              ]
+            ],
+            "num_opt_allocs": 1,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                699051,
+                1,
+                1
+              ]
+            ],
+            "first_opt_active_players": [
+              2
+            ],
+            "ratio_B_over_B_minus_2d_frac": "1/4",
+            "ratio_B_over_B_minus_2d_float": 0.25,
+            "ratio_B_plus_2d_over_B_frac": null,
+            "ratio_B_plus_2d_over_B_float": null
+          },
+          {
+            "B": 24,
+            "m": 22,
+            "r": 0,
+            "sigma": [
+              0,
+              0
+            ],
+            "R_B_star": "1/25165824",
+            "R_B_star_float": 3.9736e-08,
+            "scaled_2m_R": "1/6",
+            "scaled_2m_R_float": 0.1666666667,
+            "optimal_allocations": [
+              [
+                22,
+                1,
+                1
+              ]
+            ],
+            "num_opt_allocs": 1,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                1398101,
+                1,
+                1
+              ]
+            ],
+            "first_opt_active_players": [
+              2
+            ],
+            "ratio_B_over_B_minus_2d_frac": "1/4",
+            "ratio_B_over_B_minus_2d_float": 0.25,
+            "ratio_B_plus_2d_over_B_frac": null,
+            "ratio_B_plus_2d_over_B_float": null
+          }
+        ]
+      },
+      {
+        "d": 2,
+        "C": 1,
+        "p_star": [
+          "1/3",
+          "1/3",
+          "1/2"
+        ],
+        "boundary_audit": {
+          "pure_ne": 0,
+          "edge_ne": 0,
+          "total": 0
+        },
+        "rows": [
+          {
+            "B": 3,
+            "m": 1,
+            "r": 0,
+            "sigma": [
+              1,
+              0
+            ],
+            "R_B_star": "1/12",
+            "R_B_star_float": 0.083333333333,
+            "scaled_2m_R": "1/6",
+            "scaled_2m_R_float": 0.1666666667,
+            "optimal_allocations": [
+              [
+                1,
+                1,
+                1
+              ],
+              [
+                2,
+                0,
+                1
+              ],
+              [
+                2,
+                1,
+                0
+              ],
+              [
+                3,
+                0,
+                0
+              ]
+            ],
+            "num_opt_allocs": 4,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                -1,
+                1
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                2,
+                -1,
+                0
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                1,
+                1,
+                1
+              ]
+            ],
+            "first_opt_active_players": [
+              0,
+              2
+            ],
+            "ratio_B_over_B_minus_2d_frac": null,
+            "ratio_B_over_B_minus_2d_float": null,
+            "ratio_B_plus_2d_over_B_frac": "5/16",
+            "ratio_B_plus_2d_over_B_float": 0.3125
+          },
+          {
+            "B": 4,
+            "m": 1,
+            "r": 1,
+            "sigma": [
+              1,
+              1
+            ],
+            "R_B_star": "1/12",
+            "R_B_star_float": 0.083333333333,
+            "scaled_2m_R": "1/6",
+            "scaled_2m_R_float": 0.1666666667,
+            "optimal_allocations": [
+              [
+                1,
+                1,
+                2
+              ],
+              [
+                1,
+                2,
+                1
+              ],
+              [
+                2,
+                0,
+                2
+              ],
+              [
+                2,
+                1,
+                1
+              ],
+              [
+                2,
+                2,
+                0
+              ],
+              [
+                3,
+                0,
+                1
+              ],
+              [
+                3,
+                1,
+                0
+              ],
+              [
+                4,
+                0,
+                0
+              ]
+            ],
+            "num_opt_allocs": 8,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                0,
+                0,
+                2
+              ],
+              [
+                0,
+                1,
+                1
+              ],
+              [
+                1,
+                -1,
+                2
+              ],
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                1,
+                1,
+                0
+              ],
+              [
+                2,
+                -1,
+                1
+              ],
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                3,
+                -1,
+                0
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                1,
+                1,
+                2
+              ]
+            ],
+            "first_opt_active_players": [
+              0,
+              2
+            ],
+            "ratio_B_over_B_minus_2d_frac": null,
+            "ratio_B_over_B_minus_2d_float": null,
+            "ratio_B_plus_2d_over_B_frac": "1/4",
+            "ratio_B_plus_2d_over_B_float": 0.25
+          },
+          {
+            "B": 5,
+            "m": 2,
+            "r": 0,
+            "sigma": [
+              0,
+              0
+            ],
+            "R_B_star": "1/24",
+            "R_B_star_float": 0.041666666667,
+            "scaled_2m_R": "1/6",
+            "scaled_2m_R_float": 0.1666666667,
+            "optimal_allocations": [
+              [
+                2,
+                2,
+                1
+              ]
+            ],
+            "num_opt_allocs": 1,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                1,
+                1,
+                1
+              ]
+            ],
+            "first_opt_active_players": [
+              2
+            ],
+            "ratio_B_over_B_minus_2d_frac": null,
+            "ratio_B_over_B_minus_2d_float": null,
+            "ratio_B_plus_2d_over_B_frac": "1/4",
+            "ratio_B_plus_2d_over_B_float": 0.25
+          },
+          {
+            "B": 6,
+            "m": 2,
+            "r": 1,
+            "sigma": [
+              0,
+              1
+            ],
+            "R_B_star": "1/32",
+            "R_B_star_float": 0.03125,
+            "scaled_2m_R": "1/8",
+            "scaled_2m_R_float": 0.125,
+            "optimal_allocations": [
+              [
+                3,
+                2,
+                1
+              ]
+            ],
+            "num_opt_allocs": 1,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                1,
+                0,
+                1
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                3,
+                1,
+                1
+              ]
+            ],
+            "first_opt_active_players": [
+              0
+            ],
+            "ratio_B_over_B_minus_2d_frac": null,
+            "ratio_B_over_B_minus_2d_float": null,
+            "ratio_B_plus_2d_over_B_frac": "11/48",
+            "ratio_B_plus_2d_over_B_float": 0.2291666667
+          },
+          {
+            "B": 7,
+            "m": 3,
+            "r": 0,
+            "sigma": [
+              1,
+              0
+            ],
+            "R_B_star": "5/192",
+            "R_B_star_float": 0.026041666667,
+            "scaled_2m_R": "5/24",
+            "scaled_2m_R_float": 0.2083333333,
+            "optimal_allocations": [
+              [
+                3,
+                3,
+                1
+              ],
+              [
+                4,
+                2,
+                1
+              ]
+            ],
+            "num_opt_allocs": 2,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                -1,
+                1
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                3,
+                3,
+                1
+              ]
+            ],
+            "first_opt_active_players": [
+              0
+            ],
+            "ratio_B_over_B_minus_2d_frac": "5/16",
+            "ratio_B_over_B_minus_2d_float": 0.3125,
+            "ratio_B_plus_2d_over_B_frac": "21/80",
+            "ratio_B_plus_2d_over_B_float": 0.2625
+          },
+          {
+            "B": 8,
+            "m": 3,
+            "r": 1,
+            "sigma": [
+              1,
+              1
+            ],
+            "R_B_star": "1/48",
+            "R_B_star_float": 0.020833333333,
+            "scaled_2m_R": "1/6",
+            "scaled_2m_R_float": 0.1666666667,
+            "optimal_allocations": [
+              [
+                3,
+                4,
+                1
+              ]
+            ],
+            "num_opt_allocs": 1,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                3,
+                5,
+                1
+              ]
+            ],
+            "first_opt_active_players": [
+              2
+            ],
+            "ratio_B_over_B_minus_2d_frac": "1/4",
+            "ratio_B_over_B_minus_2d_float": 0.25,
+            "ratio_B_plus_2d_over_B_frac": "1/4",
+            "ratio_B_plus_2d_over_B_float": 0.25
+          },
+          {
+            "B": 9,
+            "m": 4,
+            "r": 0,
+            "sigma": [
+              0,
+              0
+            ],
+            "R_B_star": "1/96",
+            "R_B_star_float": 0.010416666667,
+            "scaled_2m_R": "1/6",
+            "scaled_2m_R_float": 0.1666666667,
+            "optimal_allocations": [
+              [
+                4,
+                4,
+                1
+              ]
+            ],
+            "num_opt_allocs": 1,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                5,
+                5,
+                1
+              ]
+            ],
+            "first_opt_active_players": [
+              2
+            ],
+            "ratio_B_over_B_minus_2d_frac": "1/4",
+            "ratio_B_over_B_minus_2d_float": 0.25,
+            "ratio_B_plus_2d_over_B_frac": "1/4",
+            "ratio_B_plus_2d_over_B_float": 0.25
+          },
+          {
+            "B": 10,
+            "m": 4,
+            "r": 1,
+            "sigma": [
+              0,
+              1
+            ],
+            "R_B_star": "11/1536",
+            "R_B_star_float": 0.007161458333,
+            "scaled_2m_R": "11/96",
+            "scaled_2m_R_float": 0.1145833333,
+            "optimal_allocations": [
+              [
+                5,
+                4,
+                1
+              ]
+            ],
+            "num_opt_allocs": 1,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                1,
+                0,
+                1
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                11,
+                5,
+                1
+              ]
+            ],
+            "first_opt_active_players": [
+              0
+            ],
+            "ratio_B_over_B_minus_2d_frac": "11/48",
+            "ratio_B_over_B_minus_2d_float": 0.2291666667,
+            "ratio_B_plus_2d_over_B_frac": "43/176",
+            "ratio_B_plus_2d_over_B_float": 0.2443181818
+          },
+          {
+            "B": 11,
+            "m": 5,
+            "r": 0,
+            "sigma": [
+              1,
+              0
+            ],
+            "R_B_star": "7/1024",
+            "R_B_star_float": 0.0068359375,
+            "scaled_2m_R": "7/32",
+            "scaled_2m_R_float": 0.21875,
+            "optimal_allocations": [
+              [
+                5,
+                5,
+                1
+              ],
+              [
+                6,
+                4,
+                1
+              ]
+            ],
+            "num_opt_allocs": 2,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                -1,
+                1
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                11,
+                11,
+                1
+              ]
+            ],
+            "first_opt_active_players": [
+              0
+            ],
+            "ratio_B_over_B_minus_2d_frac": "21/80",
+            "ratio_B_over_B_minus_2d_float": 0.2625,
+            "ratio_B_plus_2d_over_B_frac": "85/336",
+            "ratio_B_plus_2d_over_B_float": 0.2529761905
+          },
+          {
+            "B": 12,
+            "m": 5,
+            "r": 1,
+            "sigma": [
+              1,
+              1
+            ],
+            "R_B_star": "1/192",
+            "R_B_star_float": 0.005208333333,
+            "scaled_2m_R": "1/6",
+            "scaled_2m_R_float": 0.1666666667,
+            "optimal_allocations": [
+              [
+                5,
+                6,
+                1
+              ]
+            ],
+            "num_opt_allocs": 1,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                11,
+                21,
+                1
+              ]
+            ],
+            "first_opt_active_players": [
+              2
+            ],
+            "ratio_B_over_B_minus_2d_frac": "1/4",
+            "ratio_B_over_B_minus_2d_float": 0.25,
+            "ratio_B_plus_2d_over_B_frac": "1/4",
+            "ratio_B_plus_2d_over_B_float": 0.25
+          },
+          {
+            "B": 13,
+            "m": 6,
+            "r": 0,
+            "sigma": [
+              0,
+              0
+            ],
+            "R_B_star": "1/384",
+            "R_B_star_float": 0.002604166667,
+            "scaled_2m_R": "1/6",
+            "scaled_2m_R_float": 0.1666666667,
+            "optimal_allocations": [
+              [
+                6,
+                6,
+                1
+              ]
+            ],
+            "num_opt_allocs": 1,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                21,
+                21,
+                1
+              ]
+            ],
+            "first_opt_active_players": [
+              2
+            ],
+            "ratio_B_over_B_minus_2d_frac": "1/4",
+            "ratio_B_over_B_minus_2d_float": 0.25,
+            "ratio_B_plus_2d_over_B_frac": "1/4",
+            "ratio_B_plus_2d_over_B_float": 0.25
+          },
+          {
+            "B": 14,
+            "m": 6,
+            "r": 1,
+            "sigma": [
+              0,
+              1
+            ],
+            "R_B_star": "43/24576",
+            "R_B_star_float": 0.001749674479,
+            "scaled_2m_R": "43/384",
+            "scaled_2m_R_float": 0.1119791667,
+            "optimal_allocations": [
+              [
+                7,
+                6,
+                1
+              ]
+            ],
+            "num_opt_allocs": 1,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                1,
+                0,
+                1
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                43,
+                21,
+                1
+              ]
+            ],
+            "first_opt_active_players": [
+              0
+            ],
+            "ratio_B_over_B_minus_2d_frac": "43/176",
+            "ratio_B_over_B_minus_2d_float": 0.2443181818,
+            "ratio_B_plus_2d_over_B_frac": "171/688",
+            "ratio_B_plus_2d_over_B_float": 0.2485465116
+          },
+          {
+            "B": 15,
+            "m": 7,
+            "r": 0,
+            "sigma": [
+              1,
+              0
+            ],
+            "R_B_star": "85/49152",
+            "R_B_star_float": 0.001729329427,
+            "scaled_2m_R": "85/384",
+            "scaled_2m_R_float": 0.2213541667,
+            "optimal_allocations": [
+              [
+                7,
+                7,
+                1
+              ],
+              [
+                8,
+                6,
+                1
+              ]
+            ],
+            "num_opt_allocs": 2,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                -1,
+                1
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                43,
+                43,
+                1
+              ]
+            ],
+            "first_opt_active_players": [
+              0
+            ],
+            "ratio_B_over_B_minus_2d_frac": "85/336",
+            "ratio_B_over_B_minus_2d_float": 0.2529761905,
+            "ratio_B_plus_2d_over_B_frac": "341/1360",
+            "ratio_B_plus_2d_over_B_float": 0.2507352941
+          },
+          {
+            "B": 16,
+            "m": 7,
+            "r": 1,
+            "sigma": [
+              1,
+              1
+            ],
+            "R_B_star": "1/768",
+            "R_B_star_float": 0.001302083333,
+            "scaled_2m_R": "1/6",
+            "scaled_2m_R_float": 0.1666666667,
+            "optimal_allocations": [
+              [
+                7,
+                8,
+                1
+              ]
+            ],
+            "num_opt_allocs": 1,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                43,
+                85,
+                1
+              ]
+            ],
+            "first_opt_active_players": [
+              2
+            ],
+            "ratio_B_over_B_minus_2d_frac": "1/4",
+            "ratio_B_over_B_minus_2d_float": 0.25,
+            "ratio_B_plus_2d_over_B_frac": "1/4",
+            "ratio_B_plus_2d_over_B_float": 0.25
+          },
+          {
+            "B": 17,
+            "m": 8,
+            "r": 0,
+            "sigma": [
+              0,
+              0
+            ],
+            "R_B_star": "1/1536",
+            "R_B_star_float": 0.000651041667,
+            "scaled_2m_R": "1/6",
+            "scaled_2m_R_float": 0.1666666667,
+            "optimal_allocations": [
+              [
+                8,
+                8,
+                1
+              ]
+            ],
+            "num_opt_allocs": 1,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                85,
+                85,
+                1
+              ]
+            ],
+            "first_opt_active_players": [
+              2
+            ],
+            "ratio_B_over_B_minus_2d_frac": "1/4",
+            "ratio_B_over_B_minus_2d_float": 0.25,
+            "ratio_B_plus_2d_over_B_frac": "1/4",
+            "ratio_B_plus_2d_over_B_float": 0.25
+          },
+          {
+            "B": 18,
+            "m": 8,
+            "r": 1,
+            "sigma": [
+              0,
+              1
+            ],
+            "R_B_star": "57/131072",
+            "R_B_star_float": 0.000434875488,
+            "scaled_2m_R": "57/512",
+            "scaled_2m_R_float": 0.111328125,
+            "optimal_allocations": [
+              [
+                9,
+                8,
+                1
+              ]
+            ],
+            "num_opt_allocs": 1,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                1,
+                0,
+                1
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                171,
+                85,
+                1
+              ]
+            ],
+            "first_opt_active_players": [
+              0
+            ],
+            "ratio_B_over_B_minus_2d_frac": "171/688",
+            "ratio_B_over_B_minus_2d_float": 0.2485465116,
+            "ratio_B_plus_2d_over_B_frac": "683/2736",
+            "ratio_B_plus_2d_over_B_float": 0.2496345029
+          },
+          {
+            "B": 19,
+            "m": 9,
+            "r": 0,
+            "sigma": [
+              1,
+              0
+            ],
+            "R_B_star": "341/786432",
+            "R_B_star_float": 0.000433603923,
+            "scaled_2m_R": "341/1536",
+            "scaled_2m_R_float": 0.2220052083,
+            "optimal_allocations": [
+              [
+                9,
+                9,
+                1
+              ],
+              [
+                10,
+                8,
+                1
+              ]
+            ],
+            "num_opt_allocs": 2,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                -1,
+                1
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                171,
+                171,
+                1
+              ]
+            ],
+            "first_opt_active_players": [
+              0
+            ],
+            "ratio_B_over_B_minus_2d_frac": "341/1360",
+            "ratio_B_over_B_minus_2d_float": 0.2507352941,
+            "ratio_B_plus_2d_over_B_frac": "1365/5456",
+            "ratio_B_plus_2d_over_B_float": 0.2501832845
+          },
+          {
+            "B": 20,
+            "m": 9,
+            "r": 1,
+            "sigma": [
+              1,
+              1
+            ],
+            "R_B_star": "1/3072",
+            "R_B_star_float": 0.000325520833,
+            "scaled_2m_R": "1/6",
+            "scaled_2m_R_float": 0.1666666667,
+            "optimal_allocations": [
+              [
+                9,
+                10,
+                1
+              ]
+            ],
+            "num_opt_allocs": 1,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                171,
+                341,
+                1
+              ]
+            ],
+            "first_opt_active_players": [
+              2
+            ],
+            "ratio_B_over_B_minus_2d_frac": "1/4",
+            "ratio_B_over_B_minus_2d_float": 0.25,
+            "ratio_B_plus_2d_over_B_frac": "1/4",
+            "ratio_B_plus_2d_over_B_float": 0.25
+          },
+          {
+            "B": 21,
+            "m": 10,
+            "r": 0,
+            "sigma": [
+              0,
+              0
+            ],
+            "R_B_star": "1/6144",
+            "R_B_star_float": 0.000162760417,
+            "scaled_2m_R": "1/6",
+            "scaled_2m_R_float": 0.1666666667,
+            "optimal_allocations": [
+              [
+                10,
+                10,
+                1
+              ]
+            ],
+            "num_opt_allocs": 1,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                341,
+                341,
+                1
+              ]
+            ],
+            "first_opt_active_players": [
+              2
+            ],
+            "ratio_B_over_B_minus_2d_frac": "1/4",
+            "ratio_B_over_B_minus_2d_float": 0.25,
+            "ratio_B_plus_2d_over_B_frac": null,
+            "ratio_B_plus_2d_over_B_float": null
+          },
+          {
+            "B": 22,
+            "m": 10,
+            "r": 1,
+            "sigma": [
+              0,
+              1
+            ],
+            "R_B_star": "683/6291456",
+            "R_B_star_float": 0.000108559926,
+            "scaled_2m_R": "683/6144",
+            "scaled_2m_R_float": 0.1111653646,
+            "optimal_allocations": [
+              [
+                11,
+                10,
+                1
+              ]
+            ],
+            "num_opt_allocs": 1,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                1,
+                0,
+                1
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                683,
+                341,
+                1
+              ]
+            ],
+            "first_opt_active_players": [
+              0
+            ],
+            "ratio_B_over_B_minus_2d_frac": "683/2736",
+            "ratio_B_over_B_minus_2d_float": 0.2496345029,
+            "ratio_B_plus_2d_over_B_frac": null,
+            "ratio_B_plus_2d_over_B_float": null
+          },
+          {
+            "B": 23,
+            "m": 11,
+            "r": 0,
+            "sigma": [
+              1,
+              0
+            ],
+            "R_B_star": "455/4194304",
+            "R_B_star_float": 0.000108480453,
+            "scaled_2m_R": "455/2048",
+            "scaled_2m_R_float": 0.2221679688,
+            "optimal_allocations": [
+              [
+                11,
+                11,
+                1
+              ],
+              [
+                12,
+                10,
+                1
+              ]
+            ],
+            "num_opt_allocs": 2,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                -1,
+                1
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                683,
+                683,
+                1
+              ]
+            ],
+            "first_opt_active_players": [
+              0
+            ],
+            "ratio_B_over_B_minus_2d_frac": "1365/5456",
+            "ratio_B_over_B_minus_2d_float": 0.2501832845,
+            "ratio_B_plus_2d_over_B_frac": null,
+            "ratio_B_plus_2d_over_B_float": null
+          },
+          {
+            "B": 24,
+            "m": 11,
+            "r": 1,
+            "sigma": [
+              1,
+              1
+            ],
+            "R_B_star": "1/12288",
+            "R_B_star_float": 8.1380208e-05,
+            "scaled_2m_R": "1/6",
+            "scaled_2m_R_float": 0.1666666667,
+            "optimal_allocations": [
+              [
+                11,
+                12,
+                1
+              ]
+            ],
+            "num_opt_allocs": 1,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                683,
+                1365,
+                1
+              ]
+            ],
+            "first_opt_active_players": [
+              2
+            ],
+            "ratio_B_over_B_minus_2d_frac": "1/4",
+            "ratio_B_over_B_minus_2d_float": 0.25,
+            "ratio_B_plus_2d_over_B_frac": null,
+            "ratio_B_plus_2d_over_B_float": null
+          }
+        ]
+      },
+      {
+        "d": 3,
+        "C": 0,
+        "p_star": [
+          "1/3",
+          "1/3",
+          "1/3"
+        ],
+        "boundary_audit": {
+          "pure_ne": 0,
+          "edge_ne": 0,
+          "total": 0
+        },
+        "rows": [
+          {
+            "B": 3,
+            "m": 1,
+            "r": 0,
+            "sigma": [
+              1,
+              0
+            ],
+            "R_B_star": "1/12",
+            "R_B_star_float": 0.083333333333,
+            "scaled_2m_R": "1/6",
+            "scaled_2m_R_float": 0.1666666667,
+            "optimal_allocations": [
+              [
+                0,
+                2,
+                1
+              ],
+              [
+                0,
+                3,
+                0
+              ],
+              [
+                1,
+                1,
+                1
+              ],
+              [
+                1,
+                2,
+                0
+              ],
+              [
+                2,
+                0,
+                1
+              ],
+              [
+                2,
+                1,
+                0
+              ],
+              [
+                3,
+                0,
+                0
+              ]
+            ],
+            "num_opt_allocs": 7,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                -1,
+                1,
+                0
+              ],
+              [
+                -1,
+                2,
+                -1
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                -1
+              ],
+              [
+                1,
+                -1,
+                0
+              ],
+              [
+                1,
+                0,
+                -1
+              ],
+              [
+                2,
+                -1,
+                -1
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                1,
+                1,
+                0
+              ]
+            ],
+            "first_opt_active_players": [
+              0,
+              1
+            ],
+            "ratio_B_over_B_minus_2d_frac": null,
+            "ratio_B_over_B_minus_2d_float": null,
+            "ratio_B_plus_2d_over_B_frac": "5/16",
+            "ratio_B_plus_2d_over_B_float": 0.3125
+          },
+          {
+            "B": 4,
+            "m": 1,
+            "r": 1,
+            "sigma": [
+              1,
+              1
+            ],
+            "R_B_star": "1/12",
+            "R_B_star_float": 0.083333333333,
+            "scaled_2m_R": "1/6",
+            "scaled_2m_R_float": 0.1666666667,
+            "optimal_allocations": [
+              [
+                0,
+                2,
+                2
+              ],
+              [
+                0,
+                3,
+                1
+              ],
+              [
+                0,
+                4,
+                0
+              ],
+              [
+                1,
+                1,
+                2
+              ],
+              [
+                1,
+                2,
+                1
+              ],
+              [
+                1,
+                3,
+                0
+              ],
+              [
+                2,
+                0,
+                2
+              ],
+              [
+                2,
+                1,
+                1
+              ],
+              [
+                2,
+                2,
+                0
+              ],
+              [
+                3,
+                0,
+                1
+              ],
+              [
+                3,
+                1,
+                0
+              ],
+              [
+                4,
+                0,
+                0
+              ]
+            ],
+            "num_opt_allocs": 12,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                -1,
+                1,
+                1
+              ],
+              [
+                -1,
+                2,
+                0
+              ],
+              [
+                -1,
+                3,
+                -1
+              ],
+              [
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                2,
+                -1
+              ],
+              [
+                1,
+                -1,
+                1
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                -1
+              ],
+              [
+                2,
+                -1,
+                0
+              ],
+              [
+                2,
+                0,
+                -1
+              ],
+              [
+                3,
+                -1,
+                -1
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                1,
+                1,
+                0
+              ]
+            ],
+            "first_opt_active_players": [
+              0,
+              1
+            ],
+            "ratio_B_over_B_minus_2d_frac": null,
+            "ratio_B_over_B_minus_2d_float": null,
+            "ratio_B_plus_2d_over_B_frac": "9/32",
+            "ratio_B_plus_2d_over_B_float": 0.28125
+          },
+          {
+            "B": 5,
+            "m": 1,
+            "r": 2,
+            "sigma": [
+              1,
+              2
+            ],
+            "R_B_star": "1/24",
+            "R_B_star_float": 0.041666666667,
+            "scaled_2m_R": "1/12",
+            "scaled_2m_R_float": 0.0833333333,
+            "optimal_allocations": [
+              [
+                1,
+                2,
+                2
+              ]
+            ],
+            "num_opt_allocs": 1,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                1,
+                1,
+                1
+              ]
+            ],
+            "first_opt_active_players": [
+              0,
+              2
+            ],
+            "ratio_B_over_B_minus_2d_frac": null,
+            "ratio_B_over_B_minus_2d_float": null,
+            "ratio_B_plus_2d_over_B_frac": "5/16",
+            "ratio_B_plus_2d_over_B_float": 0.3125
+          },
+          {
+            "B": 6,
+            "m": 2,
+            "r": 0,
+            "sigma": [
+              0,
+              0
+            ],
+            "R_B_star": "1/24",
+            "R_B_star_float": 0.041666666667,
+            "scaled_2m_R": "1/6",
+            "scaled_2m_R_float": 0.1666666667,
+            "optimal_allocations": [
+              [
+                1,
+                2,
+                3
+              ],
+              [
+                1,
+                3,
+                2
+              ],
+              [
+                2,
+                2,
+                2
+              ]
+            ],
+            "num_opt_allocs": 3,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                -1,
+                0,
+                1
+              ],
+              [
+                -1,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                1,
+                1,
+                2
+              ]
+            ],
+            "first_opt_active_players": [
+              0,
+              2
+            ],
+            "ratio_B_over_B_minus_2d_frac": null,
+            "ratio_B_over_B_minus_2d_float": null,
+            "ratio_B_plus_2d_over_B_frac": "5/16",
+            "ratio_B_plus_2d_over_B_float": 0.3125
+          },
+          {
+            "B": 7,
+            "m": 2,
+            "r": 1,
+            "sigma": [
+              0,
+              1
+            ],
+            "R_B_star": "1/32",
+            "R_B_star_float": 0.03125,
+            "scaled_2m_R": "1/8",
+            "scaled_2m_R_float": 0.125,
+            "optimal_allocations": [
+              [
+                3,
+                2,
+                2
+              ]
+            ],
+            "num_opt_allocs": 1,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                1,
+                0,
+                0
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                3,
+                1,
+                1
+              ]
+            ],
+            "first_opt_active_players": [
+              0
+            ],
+            "ratio_B_over_B_minus_2d_frac": null,
+            "ratio_B_over_B_minus_2d_float": null,
+            "ratio_B_plus_2d_over_B_frac": "11/48",
+            "ratio_B_plus_2d_over_B_float": 0.2291666667
+          },
+          {
+            "B": 8,
+            "m": 2,
+            "r": 2,
+            "sigma": [
+              0,
+              2
+            ],
+            "R_B_star": "5/192",
+            "R_B_star_float": 0.026041666667,
+            "scaled_2m_R": "5/48",
+            "scaled_2m_R_float": 0.1041666667,
+            "optimal_allocations": [
+              [
+                4,
+                2,
+                2
+              ]
+            ],
+            "num_opt_allocs": 1,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                2,
+                0,
+                0
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                5,
+                1,
+                1
+              ]
+            ],
+            "first_opt_active_players": [
+              0
+            ],
+            "ratio_B_over_B_minus_2d_frac": null,
+            "ratio_B_over_B_minus_2d_float": null,
+            "ratio_B_plus_2d_over_B_frac": "21/80",
+            "ratio_B_plus_2d_over_B_float": 0.2625
+          },
+          {
+            "B": 9,
+            "m": 3,
+            "r": 0,
+            "sigma": [
+              1,
+              0
+            ],
+            "R_B_star": "5/192",
+            "R_B_star_float": 0.026041666667,
+            "scaled_2m_R": "5/24",
+            "scaled_2m_R_float": 0.2083333333,
+            "optimal_allocations": [
+              [
+                3,
+                3,
+                3
+              ],
+              [
+                3,
+                4,
+                2
+              ],
+              [
+                4,
+                2,
+                3
+              ],
+              [
+                4,
+                3,
+                2
+              ],
+              [
+                5,
+                2,
+                2
+              ]
+            ],
+            "num_opt_allocs": 5,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                -1
+              ],
+              [
+                1,
+                -1,
+                0
+              ],
+              [
+                1,
+                0,
+                -1
+              ],
+              [
+                2,
+                -1,
+                -1
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                3,
+                3,
+                3
+              ]
+            ],
+            "first_opt_active_players": [
+              0,
+              1
+            ],
+            "ratio_B_over_B_minus_2d_frac": "5/16",
+            "ratio_B_over_B_minus_2d_float": 0.3125,
+            "ratio_B_plus_2d_over_B_frac": "21/80",
+            "ratio_B_plus_2d_over_B_float": 0.2625
+          },
+          {
+            "B": 10,
+            "m": 3,
+            "r": 1,
+            "sigma": [
+              1,
+              1
+            ],
+            "R_B_star": "3/128",
+            "R_B_star_float": 0.0234375,
+            "scaled_2m_R": "3/16",
+            "scaled_2m_R_float": 0.1875,
+            "optimal_allocations": [
+              [
+                3,
+                5,
+                2
+              ]
+            ],
+            "num_opt_allocs": 1,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                0,
+                2,
+                -1
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                3,
+                9,
+                1
+              ]
+            ],
+            "first_opt_active_players": [
+              1
+            ],
+            "ratio_B_over_B_minus_2d_frac": "9/32",
+            "ratio_B_over_B_minus_2d_float": 0.28125,
+            "ratio_B_plus_2d_over_B_frac": "41/144",
+            "ratio_B_plus_2d_over_B_float": 0.2847222222
+          },
+          {
+            "B": 11,
+            "m": 3,
+            "r": 2,
+            "sigma": [
+              1,
+              2
+            ],
+            "R_B_star": "5/384",
+            "R_B_star_float": 0.013020833333,
+            "scaled_2m_R": "5/48",
+            "scaled_2m_R_float": 0.1041666667,
+            "optimal_allocations": [
+              [
+                3,
+                4,
+                4
+              ]
+            ],
+            "num_opt_allocs": 1,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                3,
+                5,
+                5
+              ]
+            ],
+            "first_opt_active_players": [
+              2
+            ],
+            "ratio_B_over_B_minus_2d_frac": "5/16",
+            "ratio_B_over_B_minus_2d_float": 0.3125,
+            "ratio_B_plus_2d_over_B_frac": "21/80",
+            "ratio_B_plus_2d_over_B_float": 0.2625
+          },
+          {
+            "B": 12,
+            "m": 4,
+            "r": 0,
+            "sigma": [
+              0,
+              0
+            ],
+            "R_B_star": "5/384",
+            "R_B_star_float": 0.013020833333,
+            "scaled_2m_R": "5/24",
+            "scaled_2m_R_float": 0.2083333333,
+            "optimal_allocations": [
+              [
+                3,
+                4,
+                5
+              ],
+              [
+                3,
+                5,
+                4
+              ],
+              [
+                4,
+                4,
+                4
+              ]
+            ],
+            "num_opt_allocs": 3,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                -1,
+                0,
+                1
+              ],
+              [
+                -1,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                3,
+                5,
+                10
+              ]
+            ],
+            "first_opt_active_players": [
+              2
+            ],
+            "ratio_B_over_B_minus_2d_frac": "5/16",
+            "ratio_B_over_B_minus_2d_float": 0.3125,
+            "ratio_B_plus_2d_over_B_frac": "21/80",
+            "ratio_B_plus_2d_over_B_float": 0.2625
+          },
+          {
+            "B": 13,
+            "m": 4,
+            "r": 1,
+            "sigma": [
+              0,
+              1
+            ],
+            "R_B_star": "11/1536",
+            "R_B_star_float": 0.007161458333,
+            "scaled_2m_R": "11/96",
+            "scaled_2m_R_float": 0.1145833333,
+            "optimal_allocations": [
+              [
+                5,
+                4,
+                4
+              ]
+            ],
+            "num_opt_allocs": 1,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                1,
+                0,
+                0
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                11,
+                5,
+                5
+              ]
+            ],
+            "first_opt_active_players": [
+              0
+            ],
+            "ratio_B_over_B_minus_2d_frac": "11/48",
+            "ratio_B_over_B_minus_2d_float": 0.2291666667,
+            "ratio_B_plus_2d_over_B_frac": "43/176",
+            "ratio_B_plus_2d_over_B_float": 0.2443181818
+          },
+          {
+            "B": 14,
+            "m": 4,
+            "r": 2,
+            "sigma": [
+              0,
+              2
+            ],
+            "R_B_star": "7/1024",
+            "R_B_star_float": 0.0068359375,
+            "scaled_2m_R": "7/64",
+            "scaled_2m_R_float": 0.109375,
+            "optimal_allocations": [
+              [
+                6,
+                4,
+                4
+              ]
+            ],
+            "num_opt_allocs": 1,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                2,
+                0,
+                0
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                21,
+                5,
+                5
+              ]
+            ],
+            "first_opt_active_players": [
+              0
+            ],
+            "ratio_B_over_B_minus_2d_frac": "21/80",
+            "ratio_B_over_B_minus_2d_float": 0.2625,
+            "ratio_B_plus_2d_over_B_frac": "85/336",
+            "ratio_B_plus_2d_over_B_float": 0.2529761905
+          },
+          {
+            "B": 15,
+            "m": 5,
+            "r": 0,
+            "sigma": [
+              1,
+              0
+            ],
+            "R_B_star": "7/1024",
+            "R_B_star_float": 0.0068359375,
+            "scaled_2m_R": "7/32",
+            "scaled_2m_R_float": 0.21875,
+            "optimal_allocations": [
+              [
+                5,
+                5,
+                5
+              ],
+              [
+                5,
+                6,
+                4
+              ],
+              [
+                6,
+                4,
+                5
+              ],
+              [
+                6,
+                5,
+                4
+              ],
+              [
+                7,
+                4,
+                4
+              ]
+            ],
+            "num_opt_allocs": 5,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                -1
+              ],
+              [
+                1,
+                -1,
+                0
+              ],
+              [
+                1,
+                0,
+                -1
+              ],
+              [
+                2,
+                -1,
+                -1
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                11,
+                11,
+                11
+              ]
+            ],
+            "first_opt_active_players": [
+              0,
+              1
+            ],
+            "ratio_B_over_B_minus_2d_frac": "21/80",
+            "ratio_B_over_B_minus_2d_float": 0.2625,
+            "ratio_B_plus_2d_over_B_frac": "85/336",
+            "ratio_B_plus_2d_over_B_float": 0.2529761905
+          },
+          {
+            "B": 16,
+            "m": 5,
+            "r": 1,
+            "sigma": [
+              1,
+              1
+            ],
+            "R_B_star": "41/6144",
+            "R_B_star_float": 0.006673177083,
+            "scaled_2m_R": "41/192",
+            "scaled_2m_R_float": 0.2135416667,
+            "optimal_allocations": [
+              [
+                5,
+                7,
+                4
+              ]
+            ],
+            "num_opt_allocs": 1,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                0,
+                2,
+                -1
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                11,
+                41,
+                5
+              ]
+            ],
+            "first_opt_active_players": [
+              1
+            ],
+            "ratio_B_over_B_minus_2d_frac": "41/144",
+            "ratio_B_over_B_minus_2d_float": 0.2847222222,
+            "ratio_B_plus_2d_over_B_frac": "169/656",
+            "ratio_B_plus_2d_over_B_float": 0.2576219512
+          },
+          {
+            "B": 17,
+            "m": 5,
+            "r": 2,
+            "sigma": [
+              1,
+              2
+            ],
+            "R_B_star": "7/2048",
+            "R_B_star_float": 0.00341796875,
+            "scaled_2m_R": "7/64",
+            "scaled_2m_R_float": 0.109375,
+            "optimal_allocations": [
+              [
+                5,
+                6,
+                6
+              ]
+            ],
+            "num_opt_allocs": 1,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                11,
+                21,
+                21
+              ]
+            ],
+            "first_opt_active_players": [
+              2
+            ],
+            "ratio_B_over_B_minus_2d_frac": "21/80",
+            "ratio_B_over_B_minus_2d_float": 0.2625,
+            "ratio_B_plus_2d_over_B_frac": "85/336",
+            "ratio_B_plus_2d_over_B_float": 0.2529761905
+          },
+          {
+            "B": 18,
+            "m": 6,
+            "r": 0,
+            "sigma": [
+              0,
+              0
+            ],
+            "R_B_star": "7/2048",
+            "R_B_star_float": 0.00341796875,
+            "scaled_2m_R": "7/32",
+            "scaled_2m_R_float": 0.21875,
+            "optimal_allocations": [
+              [
+                5,
+                6,
+                7
+              ],
+              [
+                5,
+                7,
+                6
+              ],
+              [
+                6,
+                6,
+                6
+              ]
+            ],
+            "num_opt_allocs": 3,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                -1,
+                0,
+                1
+              ],
+              [
+                -1,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                11,
+                21,
+                42
+              ]
+            ],
+            "first_opt_active_players": [
+              2
+            ],
+            "ratio_B_over_B_minus_2d_frac": "21/80",
+            "ratio_B_over_B_minus_2d_float": 0.2625,
+            "ratio_B_plus_2d_over_B_frac": "85/336",
+            "ratio_B_plus_2d_over_B_float": 0.2529761905
+          },
+          {
+            "B": 19,
+            "m": 6,
+            "r": 1,
+            "sigma": [
+              0,
+              1
+            ],
+            "R_B_star": "43/24576",
+            "R_B_star_float": 0.001749674479,
+            "scaled_2m_R": "43/384",
+            "scaled_2m_R_float": 0.1119791667,
+            "optimal_allocations": [
+              [
+                7,
+                6,
+                6
+              ]
+            ],
+            "num_opt_allocs": 1,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                1,
+                0,
+                0
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                43,
+                21,
+                21
+              ]
+            ],
+            "first_opt_active_players": [
+              0
+            ],
+            "ratio_B_over_B_minus_2d_frac": "43/176",
+            "ratio_B_over_B_minus_2d_float": 0.2443181818,
+            "ratio_B_plus_2d_over_B_frac": null,
+            "ratio_B_plus_2d_over_B_float": null
+          },
+          {
+            "B": 20,
+            "m": 6,
+            "r": 2,
+            "sigma": [
+              0,
+              2
+            ],
+            "R_B_star": "85/49152",
+            "R_B_star_float": 0.001729329427,
+            "scaled_2m_R": "85/768",
+            "scaled_2m_R_float": 0.1106770833,
+            "optimal_allocations": [
+              [
+                8,
+                6,
+                6
+              ]
+            ],
+            "num_opt_allocs": 1,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                2,
+                0,
+                0
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                85,
+                21,
+                21
+              ]
+            ],
+            "first_opt_active_players": [
+              0
+            ],
+            "ratio_B_over_B_minus_2d_frac": "85/336",
+            "ratio_B_over_B_minus_2d_float": 0.2529761905,
+            "ratio_B_plus_2d_over_B_frac": null,
+            "ratio_B_plus_2d_over_B_float": null
+          },
+          {
+            "B": 21,
+            "m": 7,
+            "r": 0,
+            "sigma": [
+              1,
+              0
+            ],
+            "R_B_star": "85/49152",
+            "R_B_star_float": 0.001729329427,
+            "scaled_2m_R": "85/384",
+            "scaled_2m_R_float": 0.2213541667,
+            "optimal_allocations": [
+              [
+                7,
+                7,
+                7
+              ],
+              [
+                7,
+                8,
+                6
+              ],
+              [
+                8,
+                6,
+                7
+              ],
+              [
+                8,
+                7,
+                6
+              ],
+              [
+                9,
+                6,
+                6
+              ]
+            ],
+            "num_opt_allocs": 5,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                -1
+              ],
+              [
+                1,
+                -1,
+                0
+              ],
+              [
+                1,
+                0,
+                -1
+              ],
+              [
+                2,
+                -1,
+                -1
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                43,
+                43,
+                43
+              ]
+            ],
+            "first_opt_active_players": [
+              0,
+              1
+            ],
+            "ratio_B_over_B_minus_2d_frac": "85/336",
+            "ratio_B_over_B_minus_2d_float": 0.2529761905,
+            "ratio_B_plus_2d_over_B_frac": null,
+            "ratio_B_plus_2d_over_B_float": null
+          },
+          {
+            "B": 22,
+            "m": 7,
+            "r": 1,
+            "sigma": [
+              1,
+              1
+            ],
+            "R_B_star": "169/98304",
+            "R_B_star_float": 0.001719156901,
+            "scaled_2m_R": "169/768",
+            "scaled_2m_R_float": 0.2200520833,
+            "optimal_allocations": [
+              [
+                7,
+                9,
+                6
+              ]
+            ],
+            "num_opt_allocs": 1,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                0,
+                2,
+                -1
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                43,
+                169,
+                21
+              ]
+            ],
+            "first_opt_active_players": [
+              1
+            ],
+            "ratio_B_over_B_minus_2d_frac": "169/656",
+            "ratio_B_over_B_minus_2d_float": 0.2576219512,
+            "ratio_B_plus_2d_over_B_frac": null,
+            "ratio_B_plus_2d_over_B_float": null
+          },
+          {
+            "B": 23,
+            "m": 7,
+            "r": 2,
+            "sigma": [
+              1,
+              2
+            ],
+            "R_B_star": "85/98304",
+            "R_B_star_float": 0.000864664714,
+            "scaled_2m_R": "85/768",
+            "scaled_2m_R_float": 0.1106770833,
+            "optimal_allocations": [
+              [
+                7,
+                8,
+                8
+              ]
+            ],
+            "num_opt_allocs": 1,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                43,
+                85,
+                85
+              ]
+            ],
+            "first_opt_active_players": [
+              2
+            ],
+            "ratio_B_over_B_minus_2d_frac": "85/336",
+            "ratio_B_over_B_minus_2d_float": 0.2529761905,
+            "ratio_B_plus_2d_over_B_frac": null,
+            "ratio_B_plus_2d_over_B_float": null
+          },
+          {
+            "B": 24,
+            "m": 8,
+            "r": 0,
+            "sigma": [
+              0,
+              0
+            ],
+            "R_B_star": "85/98304",
+            "R_B_star_float": 0.000864664714,
+            "scaled_2m_R": "85/384",
+            "scaled_2m_R_float": 0.2213541667,
+            "optimal_allocations": [
+              [
+                7,
+                8,
+                9
+              ],
+              [
+                7,
+                9,
+                8
+              ],
+              [
+                8,
+                8,
+                8
+              ]
+            ],
+            "num_opt_allocs": 3,
+            "alloc_devs_non_dyadic_and_tail": [
+              [
+                -1,
+                0,
+                1
+              ],
+              [
+                -1,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "first_opt_num_ties": 1,
+            "first_opt_all_argmin_k": [
+              [
+                43,
+                85,
+                170
+              ]
+            ],
+            "first_opt_active_players": [
+              2
+            ],
+            "ratio_B_over_B_minus_2d_frac": "85/336",
+            "ratio_B_over_B_minus_2d_float": 0.2529761905,
+            "ratio_B_plus_2d_over_B_frac": null,
+            "ratio_B_plus_2d_over_B_float": null
+          }
+        ]
+      }
+    ],
+    "part2_pair1_boundary_audit": {
+      "plus": {
+        "pure_ne": 0,
+        "edge_ne": 0,
+        "total": 0
+      },
+      "minus": {
+        "pure_ne": 0,
+        "edge_ne": 0,
+        "total": 0
+      }
+    },
+    "part2_bit_tax": [
+      {
+        "B": 6,
+        "R_plus": "89/2688",
+        "R_minus": "1/36",
+        "opt_allocs_plus": [
+          [
+            1,
+            1,
+            4
+          ]
+        ],
+        "opt_allocs_minus": [
+          [
+            1,
+            4,
+            1
+          ],
+          [
+            1,
+            5,
+            0
+          ],
+          [
+            2,
+            4,
+            0
+          ],
+          [
+            3,
+            1,
+            2
+          ],
+          [
+            3,
+            2,
+            1
+          ],
+          [
+            4,
+            1,
+            1
+          ]
+        ],
+        "bit_tax_ratio_frac": "267/224",
+        "bit_tax_ratio_float": 1.19196429
+      },
+      {
+        "B": 7,
+        "R_plus": "13/448",
+        "R_minus": "65/2688",
+        "opt_allocs_plus": [
+          [
+            1,
+            1,
+            5
+          ]
+        ],
+        "opt_allocs_minus": [
+          [
+            1,
+            6,
+            0
+          ]
+        ],
+        "bit_tax_ratio_frac": "6/5",
+        "bit_tax_ratio_float": 1.2
+      },
+      {
+        "B": 8,
+        "R_plus": "25/896",
+        "R_minus": "65/2688",
+        "opt_allocs_plus": [
+          [
+            1,
+            1,
+            6
+          ]
+        ],
+        "opt_allocs_minus": [
+          [
+            1,
+            6,
+            1
+          ],
+          [
+            1,
+            7,
+            0
+          ],
+          [
+            2,
+            6,
+            0
+          ]
+        ],
+        "bit_tax_ratio_frac": "15/13",
+        "bit_tax_ratio_float": 1.15384615
+      },
+      {
+        "B": 9,
+        "R_plus": "25/896",
+        "R_minus": "13/576",
+        "opt_allocs_plus": [
+          [
+            1,
+            1,
+            7
+          ],
+          [
+            1,
+            2,
+            6
+          ],
+          [
+            2,
+            1,
+            6
+          ]
+        ],
+        "opt_allocs_minus": [
+          [
+            1,
+            8,
+            0
+          ]
+        ],
+        "bit_tax_ratio_frac": "225/182",
+        "bit_tax_ratio_float": 1.23626374
+      },
+      {
+        "B": 10,
+        "R_plus": "345/14336",
+        "R_minus": "65/3072",
+        "opt_allocs_plus": [
+          [
+            4,
+            1,
+            5
+          ]
+        ],
+        "opt_allocs_minus": [
+          [
+            4,
+            6,
+            0
+          ]
+        ],
+        "bit_tax_ratio_frac": "207/182",
+        "bit_tax_ratio_float": 1.13736264
+      },
+      {
+        "B": 11,
+        "R_plus": "1955/86016",
+        "R_minus": "65/3072",
+        "opt_allocs_plus": [
+          [
+            5,
+            1,
+            5
+          ]
+        ],
+        "opt_allocs_minus": [
+          [
+            4,
+            3,
+            4
+          ],
+          [
+            4,
+            6,
+            1
+          ],
+          [
+            4,
+            7,
+            0
+          ],
+          [
+            5,
+            6,
+            0
+          ]
+        ],
+        "bit_tax_ratio_frac": "391/364",
+        "bit_tax_ratio_float": 1.07417582
+      },
+      {
+        "B": 12,
+        "R_plus": "1/256",
+        "R_minus": "57/7168",
+        "opt_allocs_plus": [
+          [
+            4,
+            4,
+            4
+          ]
+        ],
+        "opt_allocs_minus": [
+          [
+            4,
+            4,
+            4
+          ]
+        ],
+        "bit_tax_ratio_frac": "28/57",
+        "bit_tax_ratio_float": 0.49122807
+      },
+      {
+        "B": 13,
+        "R_plus": "1/256",
+        "R_minus": "23/3072",
+        "opt_allocs_plus": [
+          [
+            4,
+            4,
+            5
+          ],
+          [
+            4,
+            5,
+            4
+          ],
+          [
+            5,
+            4,
+            4
+          ]
+        ],
+        "opt_allocs_minus": [
+          [
+            4,
+            5,
+            4
+          ]
+        ],
+        "bit_tax_ratio_frac": "12/23",
+        "bit_tax_ratio_float": 0.52173913
+      },
+      {
+        "B": 14,
+        "R_plus": "27/7168",
+        "R_minus": "1/256",
+        "opt_allocs_plus": [
+          [
+            6,
+            4,
+            4
+          ]
+        ],
+        "opt_allocs_minus": [
+          [
+            4,
+            6,
+            4
+          ]
+        ],
+        "bit_tax_ratio_frac": "27/28",
+        "bit_tax_ratio_float": 0.96428571
+      },
+      {
+        "B": 15,
+        "R_plus": "7/2304",
+        "R_minus": "1/256",
+        "opt_allocs_plus": [
+          [
+            7,
+            4,
+            4
+          ]
+        ],
+        "opt_allocs_minus": [
+          [
+            4,
+            6,
+            5
+          ],
+          [
+            4,
+            7,
+            4
+          ],
+          [
+            5,
+            6,
+            4
+          ]
+        ],
+        "bit_tax_ratio_frac": "7/9",
+        "bit_tax_ratio_float": 0.77777778
+      },
+      {
+        "B": 16,
+        "R_plus": "7/2304",
+        "R_minus": "27/7168",
+        "opt_allocs_plus": [
+          [
+            7,
+            4,
+            5
+          ],
+          [
+            7,
+            5,
+            4
+          ],
+          [
+            8,
+            4,
+            4
+          ]
+        ],
+        "opt_allocs_minus": [
+          [
+            6,
+            6,
+            4
+          ]
+        ],
+        "bit_tax_ratio_frac": "196/243",
+        "bit_tax_ratio_float": 0.80658436
+      },
+      {
+        "B": 17,
+        "R_plus": "7/2304",
+        "R_minus": "3/1024",
+        "opt_allocs_plus": [
+          [
+            7,
+            4,
+            6
+          ],
+          [
+            7,
+            5,
+            5
+          ],
+          [
+            7,
+            6,
+            4
+          ],
+          [
+            8,
+            4,
+            5
+          ],
+          [
+            8,
+            5,
+            4
+          ],
+          [
+            9,
+            4,
+            4
+          ]
+        ],
+        "opt_allocs_minus": [
+          [
+            7,
+            6,
+            4
+          ]
+        ],
+        "bit_tax_ratio_frac": "28/27",
+        "bit_tax_ratio_float": 1.03703704
+      },
+      {
+        "B": 18,
+        "R_plus": "55/18432",
+        "R_minus": "3/1024",
+        "opt_allocs_plus": [
+          [
+            7,
+            7,
+            4
+          ]
+        ],
+        "opt_allocs_minus": [
+          [
+            7,
+            6,
+            5
+          ],
+          [
+            7,
+            7,
+            4
+          ],
+          [
+            8,
+            6,
+            4
+          ]
+        ],
+        "bit_tax_ratio_frac": "55/54",
+        "bit_tax_ratio_float": 1.01851852
+      }
+    ]
+  },
+  "exp2a": [
+    {
+      "b": 2,
+      "q": 4,
+      "s_mod_6": 2,
+      "R_plus": {
+        "frac": "19/336",
+        "float": 0.056547619
+      },
+      "R_minus": {
+        "frac": "1/28",
+        "float": 0.0357142857
+      },
+      "L_q_plus": "23/98",
+      "L_q_minus": "8/63",
+      "ratio_frac": "19/12",
+      "ratio_float": 1.58333333,
+      "theo_ratio": "207/112",
+      "theo_float": 1.84821429,
+      "ratio_diff_frac": "-89/336",
+      "ratio_diff_float": -0.26488095,
+      "exact_match": false,
+      "qR_minus_Lq_plus_frac": "-5/588",
+      "qR_minus_Lq_plus_float": -0.0085034,
+      "qR_minus_Lq_minus_frac": "1/63",
+      "qR_minus_Lq_minus_float": 0.01587302,
+      "num_ties_plus": 1,
+      "num_ties_minus": 1,
+      "all_argmin_k_plus": [
+        [
+          2,
+          2,
+          2
+        ]
+      ],
+      "all_argmin_k_minus": [
+        [
+          2,
+          2,
+          2
+        ]
+      ],
+      "qh_plus": [
+        [
+          "2/7",
+          "2/7",
+          "2/9"
+        ]
+      ],
+      "qh_minus": [
+        [
+          "2/7",
+          "2/7",
+          "2/9"
+        ]
+      ],
+      "active_plus": [
+        0
+      ],
+      "active_minus": [
+        2
+      ]
+    },
+    {
+      "b": 3,
+      "q": 8,
+      "s_mod_6": 3,
+      "R_plus": {
+        "frac": "5/144",
+        "float": 0.0347222222
+      },
+      "R_minus": {
+        "frac": "3/112",
+        "float": 0.0267857143
+      },
+      "L_q_plus": "5/21",
+      "L_q_minus": "5/21",
+      "ratio_frac": "35/27",
+      "ratio_float": 1.2962963,
+      "theo_ratio": "1/1",
+      "theo_float": 1.0,
+      "ratio_diff_frac": "8/27",
+      "ratio_diff_float": 0.2962963,
+      "exact_match": false,
+      "qR_minus_Lq_plus_frac": "5/126",
+      "qR_minus_Lq_plus_float": 0.03968254,
+      "qR_minus_Lq_minus_frac": "-1/42",
+      "qR_minus_Lq_minus_float": -0.02380952,
+      "num_ties_plus": 3,
+      "num_ties_minus": 1,
+      "all_argmin_k_plus": [
+        [
+          3,
+          3,
+          4
+        ],
+        [
+          3,
+          4,
+          3
+        ],
+        [
+          4,
+          4,
+          3
+        ]
+      ],
+      "all_argmin_k_minus": [
+        [
+          4,
+          3,
+          3
+        ]
+      ],
+      "qh_plus": [
+        [
+          "-3/7",
+          "-3/7",
+          "4/9"
+        ],
+        [
+          "-3/7",
+          "4/7",
+          "-5/9"
+        ],
+        [
+          "4/7",
+          "4/7",
+          "-5/9"
+        ]
+      ],
+      "qh_minus": [
+        [
+          "4/7",
+          "-3/7",
+          "-5/9"
+        ]
+      ],
+      "active_plus": [
+        1
+      ],
+      "active_minus": [
+        2
+      ]
+    },
+    {
+      "b": 4,
+      "q": 16,
+      "s_mod_6": 4,
+      "R_plus": {
+        "frac": "1/256",
+        "float": 0.00390625
+      },
+      "R_minus": {
+        "frac": "57/7168",
+        "float": 0.0079520089
+      },
+      "L_q_plus": "4/63",
+      "L_q_minus": "19/147",
+      "ratio_frac": "28/57",
+      "ratio_float": 0.49122807,
+      "theo_ratio": "28/57",
+      "theo_float": 0.49122807,
+      "ratio_diff_frac": "0/1",
+      "ratio_diff_float": 0.0,
+      "exact_match": true,
+      "qR_minus_Lq_plus_frac": "-1/1008",
+      "qR_minus_Lq_plus_float": -0.00099206,
+      "qR_minus_Lq_minus_frac": "-19/9408",
+      "qR_minus_Lq_minus_float": -0.00201956,
+      "num_ties_plus": 1,
+      "num_ties_minus": 1,
+      "all_argmin_k_plus": [
+        [
+          7,
+          7,
+          7
+        ]
+      ],
+      "all_argmin_k_minus": [
+        [
+          7,
+          7,
+          7
+        ]
+      ],
+      "qh_plus": [
+        [
+          "1/7",
+          "1/7",
+          "-1/9"
+        ]
+      ],
+      "qh_minus": [
+        [
+          "1/7",
+          "1/7",
+          "-1/9"
+        ]
+      ],
+      "active_plus": [
+        2
+      ],
+      "active_minus": [
+        0
+      ]
+    },
+    {
+      "b": 5,
+      "q": 32,
+      "s_mod_6": 5,
+      "R_plus": {
+        "frac": "1/256",
+        "float": 0.00390625
+      },
+      "R_minus": {
+        "frac": "23/3072",
+        "float": 0.0074869792
+      },
+      "L_q_plus": "8/63",
+      "L_q_minus": "23/98",
+      "ratio_frac": "12/23",
+      "ratio_float": 0.52173913,
+      "theo_ratio": "112/207",
+      "theo_float": 0.5410628,
+      "ratio_diff_frac": "-4/207",
+      "ratio_diff_float": -0.01932367,
+      "exact_match": false,
+      "qR_minus_Lq_plus_frac": "-1/504",
+      "qR_minus_Lq_plus_float": -0.00198413,
+      "qR_minus_Lq_minus_frac": "23/4704",
+      "qR_minus_Lq_minus_float": 0.00488946,
+      "num_ties_plus": 1,
+      "num_ties_minus": 1,
+      "all_argmin_k_plus": [
+        [
+          14,
+          14,
+          14
+        ]
+      ],
+      "all_argmin_k_minus": [
+        [
+          14,
+          13,
+          14
+        ]
+      ],
+      "qh_plus": [
+        [
+          "2/7",
+          "2/7",
+          "-2/9"
+        ]
+      ],
+      "qh_minus": [
+        [
+          "2/7",
+          "-5/7",
+          "-2/9"
+        ]
+      ],
+      "active_plus": [
+        2
+      ],
+      "active_minus": [
+        0
+      ]
+    },
+    {
+      "b": 6,
+      "q": 64,
+      "s_mod_6": 0,
+      "R_plus": {
+        "frac": "27/7168",
+        "float": 0.0037667411
+      },
+      "R_minus": {
+        "frac": "27/7168",
+        "float": 0.0037667411
+      },
+      "L_q_plus": "5/21",
+      "L_q_minus": "5/21",
+      "ratio_frac": "1/1",
+      "ratio_float": 1.0,
+      "theo_ratio": "1/1",
+      "theo_float": 1.0,
+      "ratio_diff_frac": "0/1",
+      "ratio_diff_float": 0.0,
+      "exact_match": true,
+      "qR_minus_Lq_plus_frac": "1/336",
+      "qR_minus_Lq_plus_float": 0.00297619,
+      "qR_minus_Lq_minus_frac": "1/336",
+      "qR_minus_Lq_minus_float": 0.00297619,
+      "num_ties_plus": 1,
+      "num_ties_minus": 1,
+      "all_argmin_k_plus": [
+        [
+          27,
+          28,
+          28
+        ]
+      ],
+      "all_argmin_k_minus": [
+        [
+          27,
+          27,
+          28
+        ]
+      ],
+      "qh_plus": [
+        [
+          "-3/7",
+          "4/7",
+          "-4/9"
+        ]
+      ],
+      "qh_minus": [
+        [
+          "-3/7",
+          "-3/7",
+          "-4/9"
+        ]
+      ],
+      "active_plus": [
+        2
+      ],
+      "active_minus": [
+        2
+      ]
+    },
+    {
+      "b": 7,
+      "q": 128,
+      "s_mod_6": 1,
+      "R_plus": {
+        "frac": "1387/1376256",
+        "float": 0.0010078067
+      },
+      "R_minus": {
+        "frac": "57/114688",
+        "float": 0.0004970006
+      },
+      "L_q_plus": "19/147",
+      "L_q_minus": "4/63",
+      "ratio_frac": "73/36",
+      "ratio_float": 2.02777778,
+      "theo_ratio": "57/28",
+      "theo_float": 2.03571429,
+      "ratio_diff_frac": "-1/126",
+      "ratio_diff_float": -0.00793651,
+      "exact_match": false,
+      "qR_minus_Lq_plus_frac": "-19/75264",
+      "qR_minus_Lq_plus_float": -0.00025244,
+      "qR_minus_Lq_minus_frac": "1/8064",
+      "qR_minus_Lq_minus_float": 0.00012401,
+      "num_ties_plus": 1,
+      "num_ties_minus": 1,
+      "all_argmin_k_plus": [
+        [
+          55,
+          55,
+          57
+        ]
+      ],
+      "all_argmin_k_minus": [
+        [
+          55,
+          55,
+          57
+        ]
+      ],
+      "qh_plus": [
+        [
+          "1/7",
+          "1/7",
+          "1/9"
+        ]
+      ],
+      "qh_minus": [
+        [
+          "1/7",
+          "1/7",
+          "1/9"
+        ]
+      ],
+      "active_plus": [
+        0
+      ],
+      "active_minus": [
+        2
+      ]
+    },
+    {
+      "b": 8,
+      "q": 256,
+      "s_mod_6": 2,
+      "R_plus": {
+        "frac": "1265/1376256",
+        "float": 0.0009191604
+      },
+      "R_minus": {
+        "frac": "57/114688",
+        "float": 0.0004970006
+      },
+      "L_q_plus": "23/98",
+      "L_q_minus": "8/63",
+      "ratio_frac": "1265/684",
+      "ratio_float": 1.8494152,
+      "theo_ratio": "207/112",
+      "theo_float": 1.84821429,
+      "ratio_diff_frac": "23/19152",
+      "ratio_diff_float": 0.00120092,
+      "exact_match": false,
+      "qR_minus_Lq_plus_frac": "23/37632",
+      "qR_minus_Lq_plus_float": 0.00061118,
+      "qR_minus_Lq_minus_frac": "1/4032",
+      "qR_minus_Lq_minus_float": 0.00024802,
+      "num_ties_plus": 1,
+      "num_ties_minus": 1,
+      "all_argmin_k_plus": [
+        [
+          110,
+          109,
+          114
+        ]
+      ],
+      "all_argmin_k_minus": [
+        [
+          110,
+          110,
+          114
+        ]
+      ],
+      "qh_plus": [
+        [
+          "2/7",
+          "-5/7",
+          "2/9"
+        ]
+      ],
+      "qh_minus": [
+        [
+          "2/7",
+          "2/7",
+          "2/9"
+        ]
+      ],
+      "active_plus": [
+        0
+      ],
+      "active_minus": [
+        2
+      ]
+    },
+    {
+      "b": 9,
+      "q": 512,
+      "s_mod_6": 3,
+      "R_plus": {
+        "frac": "275/589824",
+        "float": 0.0004662408
+      },
+      "R_minus": {
+        "frac": "855/1835008",
+        "float": 0.000465938
+      },
+      "L_q_plus": "5/21",
+      "L_q_minus": "5/21",
+      "ratio_frac": "1540/1539",
+      "ratio_float": 1.00064977,
+      "theo_ratio": "1/1",
+      "theo_float": 1.0,
+      "ratio_diff_frac": "1/1539",
+      "ratio_diff_float": 0.00064977,
+      "exact_match": false,
+      "qR_minus_Lq_plus_frac": "5/8064",
+      "qR_minus_Lq_plus_float": 0.00062004,
+      "qR_minus_Lq_minus_frac": "5/10752",
+      "qR_minus_Lq_minus_float": 0.00046503,
+      "num_ties_plus": 1,
+      "num_ties_minus": 1,
+      "all_argmin_k_plus": [
+        [
+          219,
+          220,
+          227
+        ]
+      ],
+      "all_argmin_k_minus": [
+        [
+          219,
+          219,
+          227
+        ]
+      ],
+      "qh_plus": [
+        [
+          "-3/7",
+          "4/7",
+          "-5/9"
+        ]
+      ],
+      "qh_minus": [
+        [
+          "-3/7",
+          "-3/7",
+          "-5/9"
+        ]
+      ],
+      "active_plus": [
+        1
+      ],
+      "active_minus": [
+        2
+      ]
+    },
+    {
+      "b": 10,
+      "q": 1024,
+      "s_mod_6": 4,
+      "R_plus": {
+        "frac": "65/1048576",
+        "float": 6.19888e-05
+      },
+      "R_minus": {
+        "frac": "3705/29360128",
+        "float": 0.0001261915
+      },
+      "L_q_plus": "4/63",
+      "L_q_minus": "19/147",
+      "ratio_frac": "28/57",
+      "ratio_float": 0.49122807,
+      "theo_ratio": "28/57",
+      "theo_float": 0.49122807,
+      "ratio_diff_frac": "0/1",
+      "ratio_diff_float": 0.0,
+      "exact_match": true,
+      "qR_minus_Lq_plus_frac": "-1/64512",
+      "qR_minus_Lq_plus_float": -1.55e-05,
+      "qR_minus_Lq_minus_frac": "-19/602112",
+      "qR_minus_Lq_minus_float": -3.156e-05,
+      "num_ties_plus": 1,
+      "num_ties_minus": 1,
+      "all_argmin_k_plus": [
+        [
+          439,
+          439,
+          455
+        ]
+      ],
+      "all_argmin_k_minus": [
+        [
+          439,
+          439,
+          455
+        ]
+      ],
+      "qh_plus": [
+        [
+          "1/7",
+          "1/7",
+          "-1/9"
+        ]
+      ],
+      "qh_minus": [
+        [
+          "1/7",
+          "1/7",
+          "-1/9"
+        ]
+      ],
+      "active_plus": [
+        2
+      ],
+      "active_minus": [
+        0
+      ]
+    }
+  ]
+}
