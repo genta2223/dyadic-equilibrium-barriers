@@ -3,20 +3,18 @@
 \centering
 \caption{Summary of all six infinite-tail rational certificates verified by the zero-shared-code independent checker (\texttt{src/independent\_verifier.py}). All thresholds ($m_0, b_0, B_0$) are certified sufficient thresholds.}
 \label{tab:certificates}
-\small
-\setlength{\tabcolsep}{4pt}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{llrrlll}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}llrrlll@{}}
 \toprule
-Certificate & Claim & Thresh. & Leaves & $\delta_{\mathrm{out}}$ & Scope / Candidates & Verifier \\
+Certificate & Claim & Thresh. & Lvs & $\delta_{\mathrm{out}}$ & Scope & Verifier \\
 \midrule
-\texttt{cert\_4B\_part1} & Thm.~1 ($d=3$) & $m_0=6$ & 42 & $\tfrac{11}{1536}$ ($7.16\times 10^{-3}$) & 98 cands (2 ties) & \textbf{ACCEPT (10/10)} \\
-\texttt{cert\_4B\_part2} & Thm.~1 ($d=2$) & $m_0=6$ & 26 & $\tfrac{13}{1536}$ ($8.46\times 10^{-3}$) & 19 cands ($C=0$) & \textbf{ACCEPT (10/10)} \\
-\texttt{cert\_4C\_uniform\_t} & $t\in[1,2]$ & $b_0=10$ & 1071 & $\tfrac{671}{262144}$ ($2.56\times 10^{-3}$) & 512 cands (510/510) & \textbf{ACCEPT (10/10)} \\
-\texttt{cert\_6B\_5A} & Thm.~2 ($d_*=1$) & $B_0=19$ & 283 & $1.01\times 10^{-5}$ & 12 phases ($E_1$ all) & \textbf{ACCEPT (5/5)} \\
-\texttt{cert\_6B\_5B\_alpha1} & Thm.~2 ($\alpha=1$) & $B_0=53$ & 277 & $7.04\times 10^{-5}$ & 12 phases ($E_2$ all) & \textbf{ACCEPT (5/5)} \\
-\texttt{cert\_6B\_6A\_alpha8} & Thm.~3 ($\alpha=8$) & $B_0=60$ & 277 & $7.04\times 10^{-5}$ & 12 phases ($s=9:E_0$) & \textbf{ACCEPT (5/5)} \\
+\texttt{4B\_part1} & Thm.~1 ($d=3$) & $m_0=6$ & 42 & $7.16\times 10^{-3}$ & 98 cands (2 ties) & \textbf{OK (10/10)} \\
+\texttt{4B\_part2} & Thm.~1 ($d=2$) & $m_0=6$ & 26 & $8.46\times 10^{-3}$ & 19 cands ($C=0$) & \textbf{OK (10/10)} \\
+\texttt{4C\_unif\_t} & $t\in[1,2]$ & $b_0=10$ & 1071 & $2.56\times 10^{-3}$ & 512 cands (510/510) & \textbf{OK (10/10)} \\
+\texttt{6B\_5A} & Thm.~2 ($d_*=1$) & $B_0=19$ & 283 & $1.01\times 10^{-5}$ & 12 phases ($E_1$ all) & \textbf{OK (5/5)} \\
+\texttt{6B\_5B\_a1} & Thm.~2 ($\alpha=1$) & $B_0=53$ & 277 & $7.04\times 10^{-5}$ & 12 phases ($E_2$ all) & \textbf{OK (5/5)} \\
+\texttt{6B\_6A\_a8} & Thm.~3 ($\alpha=8$) & $B_0=60$ & 277 & $7.04\times 10^{-5}$ & 12 phases ($s=9:E_0$) & \textbf{OK (5/5)} \\
 \bottomrule
-\end{tabular}%
-}
+\end{tabular}
 \end{table}

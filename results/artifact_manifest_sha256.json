@@ -59,11 +59,11 @@
     ]
   },
   "sha256": {
-    "README.md": "33aaa04c3d05e9e3251d6efa953812e68a61818d12df5488fb45343b7a256df8",
+    "README.md": "a7425b32737bfe2079677370b18983a0cdbd4c7962f9d6a40b86f44cebe044d4",
     "docs/claim_registry.md": "2c62efb302c64c9b97e7b71ec36764cb6895a70cb74b22595e235528a286cd00",
-    "docs/novelty_audit.md": "8624f0add68dc18bbf07f4f28341cab6e4d741bbc5c587a63acbb6122729c728",
-    "docs/theorem1_proof_skeleton.md": "e4a582271fa60aceae3e7245eb78c78c887eb39fdd4d7889e093349c631975e5",
-    "docs/theorem2_proof_skeleton.md": "ba238d62ed17230d1b5ff0086fd4b0cbffe5683004455d170fe2fb9a96d6c281",
+    "docs/novelty_audit.md": "892f1f000c79e0b8325105dc8a53d91326767b84ef93042cfccf09dff6642e86",
+    "docs/theorem1_proof_skeleton.md": "bfd3452173cf8d1dfd382b78f6a93057d96298f0c9e3e26c353cab8067b3c1ac",
+    "docs/theorem2_proof_skeleton.md": "5f2a3b3340125bf1c7f171cd2cf33dbe34f517f2e9a34844be0b928d5501641d",
     "results/certificates/cert_4B_part1.json": "710f2171da262a9f4d6bb210a3c81f8b2a34f781d36cf427d04fdefbe936bf6c",
     "results/certificates/cert_4B_part2.json": "e1ba71d8f08e7fee713f6c023df67005e6291aca639af82430818dd3c4faecfa",
     "results/certificates/cert_4C_uniform_t.json": "1911ca1718fc8eca517ab480f9a1f70e5fcc9c51ebb030414fa7ff880386e6fd",

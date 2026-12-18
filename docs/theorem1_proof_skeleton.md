@@ -26,9 +26,9 @@ Then:
 
 ## 2. Proof Skeleton (Lemmas L1–L4)
 - **Lemma L1 (Outer Compact Lower Bound)**: On the compact set $K_{r_0} = [0,1]^N \setminus B_\infty(p^*, r_0)$, continuity of $R(x) = \max_i \operatorname{regret}_i(x)$ and absence of equilibria on $K_{r_0}$ imply $\delta_{\mathrm{out}} = \min_{x \in K_{r_0}} R(x) > 0$, certified via finite rational interval branch-and-bound.
-- **Lemma L2 (Bi-Lipschitz Localization & Finite Allocation/Candidate Bounds)**: On $B_\infty(p^*, r_0)$ with $\alpha = \|J^{-1}\|_\infty K r_0 < 1$ and $m_{\min} = \min_i \min(p_i^* - r_0, 1 - p_i^* - r_0) > 0$,
+- **Lemma L2 (Bi-Lipschitz Localization & Two-Stage Finite Candidate Bounds)**: On $B_\infty(p^*, r_0)$ with $\alpha = \|J^{-1}\|_\infty K r_0 < 1$ and $m_{\min} = \min_i \min(p_i^* - r_0, 1 - p_i^* - r_0) > 0$,
   $$\|h\|_\infty \le \frac{\|J^{-1}\|_\infty}{(1 - \alpha) m_{\min}} R(p^* + h).$$
-  Combined with a constructive upper bound $R \le K_{\mathrm{ub}} u$, this bounds $\|z\|_\infty \le M_{\mathrm{exact}}$ (isotropic) and $\Delta b_i = b_i - m \ge \Delta b_{\min}$ (free budget, since $|h_i| \ge c_i / 2^{b_i}$ on non-dyadic coordinates), reducing the infinite problem to a **finite** candidate set.
+  Combined with a constructive upper bound $R \le K_{\mathrm{ub}} u$, this bounds $\|z\|_\infty \le M_{\mathrm{exact}}$ (isotropic). Under free-budget optimization, any non-dyadic coordinate $p_i^* = a_i / (2^{c_i} q_i)$ ($q_i \ge 3$ odd, $\gcd(a_i, 2^{c_i} q_i) = 1$) obeys the two-stage lower bound: (i) for all $b_i \ge 0$, $|h_i| \ge \frac{1}{q_i \cdot 2^{\max(b_i, c_i)}} \ge \frac{2^{-b_i - c_i}}{q_i}$, forcing $b_i \ge m - c_i - \lfloor \log_2(q_i C_{\mathrm{dist}}) \rfloor \to \infty$; (ii) once $b_i \ge c_i$ holds for every non-dyadic coordinate, the sharper bound $|h_i| \ge 2^{-b_i} / q_i$ yields $\Delta b_i = b_i - m \ge -\lfloor \log_2(q_i C_{\mathrm{dist}}) \rfloor$, reducing the infinite problem to a **finite** candidate set.
 - **Lemma L3 (Exact Polynomial Representation & Sturm Root Isolation)**: Every candidate's deviation payoffs are exact degree-$\le d$ rational polynomials in $u$. Separating identically zero difference polynomials ($D(u) \equiv 0$, set-valued ties) from non-zero differences and isolating all positive real roots via exact rational Sturm sequences yields $u_{\mathrm{crit}} > 0$ such that the optimal set is permanently fixed for all $u \in (0, u_{\mathrm{crit}}]$.
 
 ---
@@ -42,11 +42,11 @@ On $[0,1]^N$, $|h_j| \le 2/3$, so the bracket satisfies $1 + \frac{1}{2}\prod_{j
 
 ### Part B: Common-Precision Closed Form ($b$ even, $u = 2^{-b}$)
 For even $b$, $q = 2^b \equiv 1 \pmod 3$, so every coordinate satisfies $h_j = z_j u$ with $z_j \in \mathbb{Z} - 1/3$.
-At the candidate $z^* = (2/3, -1/3, -1/3, \dots, -1/3)$ (Wait: at $z^* = (-1/3, -1/3, \dots, -1/3)$ vs $z = (2/3, -1/3, \dots, -1/3)$):
-- At $z = (-1/3, \dots, -1/3)$, player $N-1$ has $F_{N-1} = +(u/3)[1 + \frac{1}{2}(-u/3)^{N-2}] > 0$ and $(1 - x_{N-1}) = \frac{2}{3} + \frac{u}{3}$, giving $\operatorname{regret}_{N-1} = \frac{2u}{9}(1 + \frac{u}{2})[1 + \frac{1}{2}(-u/3)^{N-2}]$.
-- At $z^* = (-1/3, \dots, -1/3, 2/3)$ (Wait: $x_{N-1} = 1/3 + 2u/3 \Rightarrow 1 - x_{N-1} = \frac{2}{3}(1 - u)$!), player $N-1$ has $h_0 = -u/3$, $h_j = -u/3$ for $j \in \{1, \dots, N-2\}$, so:
-  $$\operatorname{regret}_{N-1}(z^*) = \left(\frac{2}{3} - \frac{2u}{3}\right) \cdot \frac{u}{3} \cdot \left(1 + \frac{1}{2}\left(-\frac{u}{3}\right)^{N-2}\right) = \frac{2u}{9}(1 - u)\left[1 + \frac{1}{2}\left(-\frac{u}{3}\right)^{N-2}\right]$$
-  while every other player $i \le N-2$ has leading term $\frac{u}{9}$ (or $\frac{2u}{9}$ for player $N-2$ with $h_{N-1} = 2u/3$ and $x_{N-2} = 1/3 - u/3$: $\operatorname{regret}_{N-2} = (\frac{1}{3} - \frac{u}{3}) \cdot (\frac{2u}{3}) \cdot [1 + \frac{1}{2}(-u/3)^{N-2}] = \frac{2u}{9}(1 - u)[1 + \frac{1}{2}(-u/3)^{N-2}]$ — **exact tie of players $N-2$ and $N-1$**!).
+At the global optimal candidate $z^* = (\tfrac{2}{3}, -\tfrac{1}{3}, \dots, -\tfrac{1}{3})$ (0-indexed: $h_0 = +\tfrac{2}{3}u$, $h_1 = \dots = h_{N-1} = -\tfrac{1}{3}u$):
+- **Binding player $N-1$** ($s_{N-1} = -1$, $x_{N-1} = \tfrac{1}{3}(1-u)$, next player $0$ has $h_0 = +\tfrac{2}{3}u$, remaining $N-2$ players $j \in \{1,\dots,N-2\}$ have $h_j = -\tfrac{1}{3}u$):
+  $$F_{N-1}(z^*) = -\frac{2u}{3}\left[1 + \frac{1}{2}\left(-\frac{u}{3}\right)^{N-2}\right] < 0 \implies \operatorname{regret}_{N-1}(z^*) = \frac{2u}{9}(1 - u)\left[1 + \frac{1}{2}\left(-\frac{u}{3}\right)^{N-2}\right].$$
+- **Player $0$** ($s_0 = +1$, $x_0 = \tfrac{1}{3}(1+2u)$, $h_1 = \dots = h_{N-1} = -\tfrac{1}{3}u$): $\operatorname{regret}_0(z^*) = \tfrac{u}{9}(1 + 2u)[1 + \tfrac{1}{2}(-\tfrac{u}{3})^{N-2}] \le \operatorname{regret}_{N-1}(z^*)$ for all $u \le \tfrac{1}{4}$ (exact tie at $b=2, u=1/4$; strict dominance of player $N-1$ for $b \ge 4$).
+- **Players $i \in \{1, \dots, N-2\}$**: $\operatorname{regret}_i(z^*) = \tfrac{u}{9}(1 - u)[1 - (-\tfrac{u}{3})^{N-2}] < \operatorname{regret}_{N-1}(z^*)$.
 - Expanding the $u^N$ term gives:
   $$A_N = \frac{2}{9} \cdot (-1) \cdot \frac{1}{2} \cdot \left(-\frac{1}{3}\right)^{N-2} = \frac{(-1)^{N-1}}{3^N} \ne 0 \qquad \forall N \ge 3.$$
 

@@ -1,5 +1,7 @@
 # `dyadic-equilibrium-barriers`
 
+Public repository: https://github.com/genta2223/dyadic-equilibrium-barriers
+
 Exact integer / rational (`fractions.Fraction`) computer-assisted proof and discovery repository for **Dyadic Equilibrium Barriers in Multi-Player Games**:
 
 - **Theorem 1 (`C1`)**: Effective Non-Dyadic Dimension Expansion ($R_B^* = \Theta(2^{-B/d})$, exact degree-$\le d$ rational polynomial asymptotics, dyadic locking, set-valued ties).

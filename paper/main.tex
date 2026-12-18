@@ -16,9 +16,9 @@
 
 \title{Arithmetic Barriers and Periodic Equilibrium Selection\texorpdfstring{\\}{ }under Finite Precision}
 \titlerunning{Arithmetic Barriers and Periodic Equilibrium Selection}
-\author{Anonymous Authors}
-\authorrunning{Anonymous Authors}
-\institute{Submission Draft}
+\author{Genta}
+\authorrunning{Genta}
+\institute{Independent Researcher \\ \url{https://github.com/genta2223/dyadic-equilibrium-barriers}}
 
 \begin{document}
 \maketitle
@@ -80,45 +80,43 @@ Let $p^* \in [0,1]^N \cap \Q^N$ be a rational Nash equilibrium with coordinates 
 \centering
 \caption{Summary of notation used throughout the paper.}
 \label{tab:notation}
-\small
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{ll}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{2.3cm}p{9.4cm}@{}}
 \toprule
 Symbol & Definition \\
 \midrule
 $\Delta_{2^{b_i}}$, $\mathcal{G}_b$ & Dyadic grid $\{k/2^{b_i} : 0 \le k \le 2^{b_i}\}$ and product grid $\prod_{i=0}^{N-1} \Delta_{2^{b_i}}$ \\
 $B$, $b_i$ & Total precision budget $B = \sum_{i=0}^{N-1} b_i$ ($b_i \in \Z_{\ge 0}$) \\
 $d = d(p^*)$ & Effective non-dyadic dimension $|\{i : q_i > 1\}|$ where $p_i^* = a_i / (2^{c_i} q_i)$, $q_i$ odd \\
-$C = C(p^*)$ & Dyadic baseline cost $\sum_{q_i = 1} c_i$ (minimum bits to hit all dyadic coordinates exactly) \\
+$C = C(p^*)$ & Dyadic baseline cost $\sum_{q_i = 1} c_i$ (minimum bits to hit all dyadic coordinates) \\
 $L$, $T_{\min}$ & Universal period upper bound $L = \operatorname{lcm}_{q_i > 1} \ord_2(q_i)$; minimal period $T_{\min} \mid L$ \\
-$m$, $r$, $\sigma$ & Free-budget quotient $m = \lfloor (B-C)/d \rfloor$, remainder $r = (B-C) \bmod d$, phase $\sigma = (m \bmod L, r)$ \\
-$u$, $\delta_{\mathrm{out}}$, $c_{\mathrm{loc}}$ & Scaling step $u = 2^{-b}$ or $2^{-m}$; outer lower bound $\delta_{\mathrm{out}} > 0$; local slope $R(x) \ge c_{\mathrm{loc}}\|x-p^*\|_\infty$ \\
+$m$, $r$, $\sigma$ & Quotient $m = \lfloor (B-C)/d \rfloor$, remainder $r = (B-C) \bmod d$, phase $\sigma = (m \bmod L, r)$ \\
+$u$, $\delta_{\mathrm{out}}$, $c_{\mathrm{loc}}$ & Step $u = 2^{-b}$ or $2^{-m}$; outer bound $\delta_{\mathrm{out}} > 0$; local slope $R(x) \ge c_{\mathrm{loc}}\|x-p^*\|_\infty$ \\
 \bottomrule
-\end{tabular}%
-}
+\end{tabular}
 \end{table}
 
 \subsection{Related Work}
-Table~\ref{tab:related} summarizes how our theorems differ structurally from five closely related lines of work. In particular, $k$-uniform approximate NE~\cite{althofer1994sparse,lipton2003playing,hemon2008approximate,babichenko2014simple} allow arbitrary integer denominators $k$ (so $k=3$ hits $\tfrac{1}{3}$ exactly) and give worst-case existential bounds rather than exact dyadic expansions. Limited randomness~\cite{fortnow2011limited} provides coarse $O(2^{-b})$ existence bounds without joint budget allocation or multi-equilibrium selection. Eventual quasi-polynomiality in parametric integer programming (PIP)~\cite{eisenbrand2008parametric,calegari2011integer,nguyen2015short} applies to linear objectives with a single integer parameter and is non-constructive, whereas normal-form regret $R(x)$ is multilinear (degree $N$), globally non-convex, minimax, and exponentially scaled ($q = 2^b$). Classical regularity~\cite{harsanyi1973oddness} predicts convergence under vanishing perturbations, in contrast to our persistent strategy discontinuity (Theorem~\ref{thm:discontinuity}). Finally, classical equilibrium selection~\cite{harsanyi1988general,fpe2017optimal,solver2026selection} relies on payoff perturbations, entropic regularization, or solver dynamics, whereas our selection is purely arithmetic.
+Table~\ref{tab:related} summarizes how our theorems differ structurally from five closely related lines of work. In particular, $k$-uniform approximate NE~\cite{althofer1994sparse,lipton2003playing,hemon2008approximate,babichenko2014simple} allow arbitrary integer denominators $k$ (so $k=3$ hits $\tfrac{1}{3}$ exactly) and give worst-case existential bounds rather than exact dyadic expansions. Limited randomness~\cite{fortnow2011limited} provides coarse $O(2^{-b})$ existence bounds without joint budget allocation or multi-equilibrium selection. Parametric integer programming (PIP) and parametric Presburger arithmetic~\cite{eisenbrand2008parametric,shen2015parametric} establish structural and algorithmic eventual quasi-polynomiality for \emph{linear} integer objectives with integer parameters, whereas normal-form Nash regret $R(x)$ is \emph{piecewise multilinear} (maximum of degree-$N$ multilinear functions), globally non-convex, minimax, and exponentially scaled ($q = 2^b$). Classical regularity~\cite{harsanyi1973oddness} predicts convergence under vanishing smooth perturbations, in contrast to our persistent strategy discontinuity (Theorem~\ref{thm:discontinuity}). Finally, classical equilibrium selection~\cite{harsanyi1988general} relies on payoff perturbations or risk/payoff dominance, whereas our selection is driven purely by exact regret minimization and diophantine dimension.
 
 \begin{table}[t]
 \centering
 \caption{Theorem-level comparison with five primary literature streams.}
 \label{tab:related}
-\small
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{llll}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{2.35cm}p{2.25cm}p{2.6cm}p{3.95cm}@{}}
 \toprule
-Literature Stream & Setting & Prior Results & Why Our Claims Are Not Corollaries \\
+Stream & Setting & Prior Results & Why Not a Direct Corollary \\
 \midrule
-$k$-uniform NE~\cite{althofer1994sparse,lipton2003playing,hemon2008approximate,babichenko2014simple} & Arbitrary $1/k$-grid & Worst-case $k(\varepsilon)$ bounds & Arbitrary $k$ avoids dyadic barrier; no phase/degree-$d$ expansion \\
-Limited randomness~\cite{fortnow2011limited} & Coin-flip strategies & Coarse $O(2^{-b})$ existence & No joint budget $\sum b_i = B$, no higher-order terms or selection \\
-PIP / EQP~\cite{eisenbrand2008parametric,calegari2011integer,nguyen2015short} & Linear integer prog. & Non-constructive EQP in $t$ & Regret is multilinear degree-$N$, minimax, non-convex, $2^b$-scaled \\
-Regular equilibria~\cite{harsanyi1973oddness} & Smooth perturbations & First-order stability, conv. & Discrete lattice breaks 1st-order ties; Thm.~\ref{thm:discontinuity} is non-convergent \\
-Equilibrium selection~\cite{harsanyi1988general,fpe2017optimal,solver2026selection} & Refinements / dynamics & Fixed limit or solver basin & Purely arithmetic selection by $d_a$; permanent periodic switching \\
+$k$-uniform NE~\cite{althofer1994sparse,lipton2003playing,hemon2008approximate,babichenko2014simple} & Arbitrary $1/k$-grid & Worst-case $k(\varepsilon)$ existence bounds & Arbitrary $k$ avoids dyadic barrier; no phase/degree-$d$ expansion \\
+Limited rand.~\cite{fortnow2011limited} & Coin-flip strategies & Coarse $O(2^{-b})$ existence & No joint budget $\sum b_i = B$, no higher-order terms or selection \\
+PIP / Presburger~\cite{eisenbrand2008parametric,shen2015parametric} & Linear integer prog. & Eventual quasi-polynomiality & Regret is piecewise multilinear (deg.~$N$), non-convex, $2^b$-scaled \\
+Regular eq.~\cite{harsanyi1973oddness} & Smooth perturbations & First-order stability, convergence & Discrete lattice breaks 1st-order ties; Thm.~\ref{thm:discontinuity} is non-convergent \\
+Eq.\ selection~\cite{harsanyi1988general} & Refinements / dominance & Fixed equilibrium limit & Purely arithmetic selection by $d_a$; permanent periodic switching \\
 \bottomrule
-\end{tabular}%
-}
+\end{tabular}
 \end{table}
 
 % =============================================================================
@@ -158,7 +156,7 @@ On $B_\infty(p^*, r_0)$, write $F(p^* + h) = J h + Q(h)$ where $Q(h)$ collects m
 \[
 \|h\|_\infty \le \frac{\|J^{-1}\|_\infty}{(1 - \alpha) m_{\min}} R(p^* + h) =: c_{\mathrm{loc}}^{-1} R(p^* + h).
 \]
-Combined with a constructive near-equilibrium upper bound $R \le K_{\mathrm{ub}} u$, any optimizer with $K_{\mathrm{ub}} u < \delta_{\mathrm{out}}$ lies in $B_\infty(p^*, r_0)$ and satisfies $\|h\|_\infty \le C_{\mathrm{dist}} u$ ($C_{\mathrm{dist}} := K_{\mathrm{ub}} / c_{\mathrm{loc}}$). Under free-budget allocation, each non-dyadic coordinate satisfies $|h_i| \ge q_i^{-1} 2^{-b_i} = q_i^{-1} 2^{-\Delta b_i} u$ (where $\Delta b_i := b_i - m$), yielding the uniform lower bound $\Delta b_i \ge -\lfloor \log_2(q_i C_{\mathrm{dist}}) \rfloor$ and hence finitely many candidate pairs $(\Delta b, z)$.
+Combined with a constructive near-equilibrium upper bound $R \le K_{\mathrm{ub}} u$, any optimizer with $K_{\mathrm{ub}} u < \delta_{\mathrm{out}}$ lies in $B_\infty(p^*, r_0)$ and satisfies $\|h\|_\infty \le C_{\mathrm{dist}} u$ ($C_{\mathrm{dist}} := K_{\mathrm{ub}} / c_{\mathrm{loc}}$). Under free-budget allocation, any non-dyadic coordinate $p_i^* = a_i / (2^{c_i} q_i)$ ($q_i \ge 3$ odd, $\gcd(a_i, 2^{c_i} q_i) = 1$) obeys a two-stage lower bound: (i)~for \emph{every} $b_i \ge 0$, $|h_i| \ge q_i^{-1} 2^{-\max(b_i, c_i)} \ge q_i^{-1} 2^{-b_i - c_i}$, so $q_i^{-1} 2^{-b_i - c_i} \le C_{\mathrm{dist}} 2^{-m}$ forces $b_i \ge m - c_i - \lfloor \log_2(q_i C_{\mathrm{dist}}) \rfloor \to \infty$; (ii)~hence for sufficiently large $m$, every non-dyadic coordinate satisfies $b_i \ge c_i$, where the sharper bound $|h_i| \ge q_i^{-1} 2^{-b_i} = q_i^{-1} 2^{-\Delta b_i} u$ ($\Delta b_i := b_i - m$) yields $\Delta b_i \ge -\lfloor \log_2(q_i C_{\mathrm{dist}}) \rfloor$ and finitely many candidate pairs $(\Delta b, z)$.
 \end{lemma}
 
 \begin{lemma}[Exact Polynomial Representation and Sturm Root Isolation]
@@ -187,7 +185,7 @@ For every $N \ge 3$, define the $N$-player $2$-action game at $p^* = (\tfrac{1}{
 \[
 F_i(x_{-i}) := s_i h_{i+1} \!\left(1 + \frac{1}{2} \prod_{j \neq i, i+1} h_j\right).
 \]
-Then: (i) $\Gamma$ has zero boundary equilibria, unique interior equilibrium $p^*$, and $|\det J(p^*)| = 1$; (ii) at even isotropic precision $b$ ($u = 2^{-b}$), the candidate $z^* = (-\tfrac{1}{3},\dots,-\tfrac{1}{3},\tfrac{2}{3})$ attains the exact degree-$N$ closed form
+Then: (i) $\Gamma$ has zero boundary equilibria, unique interior equilibrium $p^*$, and $|\det J(p^*)| = 1$; (ii) at even isotropic precision $b$ ($u = 2^{-b}$), the candidate $z^* = (\tfrac{2}{3}, -\tfrac{1}{3}, \dots, -\tfrac{1}{3})$ attains the exact degree-$N$ closed form
 \[
 R_b(z^*) = \frac{2u}{9}(1 - u)\!\left[1 + \frac{1}{2}\!\left(-\frac{u}{3}\right)^{N-2}\right], \qquad A_N = \frac{(-1)^{N-1}}{3^N} \neq 0;
 \]
@@ -197,7 +195,16 @@ and (iii) under uncapped free-budget optimization $B = N m$ ($d = N$), every act
 \begin{proof}
 \emph{Part (i):} On $[0,1]^N$, $|h_j| \le \tfrac{2}{3}$, so $1 + \tfrac{1}{2}\prod_{j \neq i,i+1} h_j \ge 1 - \tfrac{1}{2}(\tfrac{2}{3})^{N-2} \ge \tfrac{2}{3} > 0$. Hence $\operatorname{sign}(F_i(x)) = \operatorname{sign}(s_i h_{i+1})$ everywhere on $[0,1]^N$. If any coordinate satisfies $x_k = 0$ ($h_k < 0$), then $s_{k-1} = +1$ forces $F_{k-1} < 0 \Rightarrow x_{k-1} = 0$, propagating backward to $x_0 = 0$; then $s_{N-1} = -1$ forces $F_{N-1} > 0 \Rightarrow x_{N-1} = 1$, which propagates backward via $s_j = +1$ to $x_0 = 1$, a contradiction (symmetrically for $x_k = 1$). Thus zero boundary equilibria exist, $p^*$ is the unique interior equilibrium, and $\det J(p^*) = (-1)^{N-1}\prod_i s_i = (-1)^N$.
 
-\emph{Part (ii) (Common Precision):} For even $b$, $2^b \equiv 1 \pmod 3$, so $z_j = 2^b h_j \in \Z - \tfrac{1}{3}$. At $z^* = (-\tfrac{1}{3},\dots,-\tfrac{1}{3},\tfrac{2}{3})$, player $N-1$ has $1 - x_{N-1} = \tfrac{2}{3}(1-u)$ and $F_{N-1} = \tfrac{u}{3}[1 + \tfrac{1}{2}(-\tfrac{u}{3})^{N-2}] > 0$, while player $N-2$ has $x_{N-2} = \tfrac{1}{3}(1-u)$ and $-F_{N-2} = \tfrac{2u}{3}[1 + \tfrac{1}{2}(-\tfrac{u}{3})^{N-2}] > 0$; both tie identically at $\tfrac{2u}{9}(1-u)[1 + \tfrac{1}{2}(-\tfrac{u}{3})^{N-2}]$, whereas players $i \le N-3$ have leading term $\tfrac{u}{9}$. Expanding the $u^N$ term yields $A_N = \tfrac{2}{9}(-1)\tfrac{1}{2}(-\tfrac{1}{3})^{N-2} = (-1)^{N-1}/3^N \neq 0$.
+\emph{Part (ii) (Common Precision):} For even $b$, $2^b \equiv 1 \pmod 3$, so $z_j = 2^b h_j \in \Z - \tfrac{1}{3}$. At $z^* = (\tfrac{2}{3}, -\tfrac{1}{3}, \dots, -\tfrac{1}{3})$ (i.e., $h_0 = +\tfrac{2}{3}u$ and $h_1 = \dots = h_{N-1} = -\tfrac{1}{3}u$):
+\begin{itemize}
+  \item \emph{Binding player $i = N - 1$ ($s_{N-1} = -1$):} since $x_{N-1} = \tfrac{1}{3}(1 - u)$, $h_0 = +\tfrac{2}{3}u$, and $h_j = -\tfrac{1}{3}u$ for all $j \in \{1,\dots,N-2\}$, we have $F_{N-1} = -\tfrac{2}{3}u[1 + \tfrac{1}{2}(-\tfrac{u}{3})^{N-2}] < 0$, giving
+  \[
+  \reg_{N-1}(z^*) = x_{N-1}(-F_{N-1}) = \frac{2u}{9}(1 - u)\!\left[1 + \frac{1}{2}\!\left(-\frac{u}{3}\right)^{N-2}\right].
+  \]
+  \item \emph{Player $i = 0$ ($s_0 = +1$):} since $x_0 = \tfrac{1}{3}(1 + 2u)$ and $h_1 = \dots = h_{N-1} = -\tfrac{1}{3}u$, we have $\reg_0(z^*) = \tfrac{u}{9}(1 + 2u)[1 + \tfrac{1}{2}(-\tfrac{u}{3})^{N-2}]$. Thus $\reg_{N-1}(z^*) - \reg_0(z^*) = \tfrac{u}{9}(1 - 4u)[1 + \tfrac{1}{2}(-\tfrac{u}{3})^{N-2}] \ge 0$ for all $u \le \tfrac{1}{4}$ (exact tie at $b = 2, u = \tfrac{1}{4}$; strict dominance of player $N-1$ for all $b \ge 4$).
+  \item \emph{Players $i \in \{1,\dots,N-2\}$ ($s_i = +1$):} $h_{i+1} = -\tfrac{1}{3}u$ and the product over $j \neq i, i+1$ contains one factor $+\tfrac{2}{3}u$ and $N-3$ factors $-\tfrac{1}{3}u$, giving $\reg_i(z^*) = \tfrac{u}{9}(1 - u)[1 - (-\tfrac{u}{3})^{N-2}] < \reg_{N-1}(z^*)$ for all $u \in (0, \tfrac{1}{4}]$.
+\end{itemize}
+Expanding the $u^N$ term of $\reg_{N-1}(z^*)$ yields $A_N = \tfrac{2}{9}(-1)\tfrac{1}{2}(-\tfrac{1}{3})^{N-2} = (-1)^{N-1}/3^N \neq 0$.
 
 \emph{Part (iii) (Free-Budget Degree-$N$ Survival):} Separately, under uncapped budget $B = N m$, because $\tfrac{1}{3} \notin \Z[\tfrac{1}{2}]$, every coordinate of any dyadic profile satisfies $h_j = c_j u$ with $c_j \neq 0$. Consequently, the active player's deviation polynomial $(\gamma_{i,a} \mp c_i u) s_i c_{i+1} u [1 + \tfrac{1}{2}(\prod_{j \neq i,i+1} c_j) u^{N-2}]$ has exact $u^N$ coefficient $\mp \tfrac{s_i}{2} \prod_{j=0}^{N-1} c_j \neq 0$.
 \end{proof}
@@ -215,11 +222,11 @@ Consider an $N$-player $2$-action rational game $\Gamma$ with finitely many isol
 
 \begin{theorem}[Arithmetic Regret-Minimizing Selection]
 \label{thm:selection}
-Under the quasi-strict regularity assumptions above, there exists a finite sufficient threshold $B_0$ such that for all uncapped budgets $B \ge B_0$:
+Under the quasi-strict regularity assumptions above:
 \begin{enumerate}
-  \item $R_B^* = \min_{E_a \in \mathcal{E}} R_{B, E_a}^*$, where $R_{B, E_a}^*$ denotes the exact minimum over $\mathcal{G}_b \cap B_\infty(E_a, r_a)$.
-  \item Every higher-dimension equilibrium $E_a \notin \mathcal{E}_*$ ($d_a > d_*$) is strictly eliminated: $R_B^* = \min_{E_a \in \mathcal{E}_*} R_{B, E_a}^* = \Theta(2^{-B/d_*})$.
-  \item If $|\mathcal{E}_*| = 1$, the unique minimal-dimension equilibrium permanently monopolizes all global optima for all $B \ge B_0$. If $|\mathcal{E}_*| \ge 2$, the winning equilibrium set at $B \ge B_0$ depends solely on the residue class $B \bmod (d_* L_*)$, where $L_* := \operatorname{lcm}_{E_a \in \mathcal{E}_*} L(E_a)$.
+  \item \textbf{Degenerate case ($d_* = 0$):} If $\mathcal{E}$ contains a fully dyadic equilibrium ($d_a = 0$), then $R_B^* = 0$ is achieved exactly for all $B \ge C_{\min} := \min_{E_a : d_a = 0} C(E_a)$.
+  \item \textbf{Localization and cross-dimension elimination ($d_* \ge 1$):} There exists a finite sufficient threshold $B_0$ such that for all uncapped budgets $B \ge B_0$, $R_B^* = \min_{E_a \in \mathcal{E}} R_{B, E_a}^*$, and every higher-dimension equilibrium $E_a \notin \mathcal{E}_*$ ($d_a > d_*$) is strictly eliminated: $R_B^* = \min_{E_a \in \mathcal{E}_*} R_{B, E_a}^* = \Theta(2^{-B/d_*})$.
+  \item \textbf{Minimal-dimension selection ($d_* \ge 1$):} If $|\mathcal{E}_*| = 1$, the unique minimal-dimension equilibrium permanently monopolizes all global optima for all $B \ge B_0$. If $|\mathcal{E}_*| \ge 2$, the winning equilibrium set at $B \ge B_0$ depends solely on the residue class $B \bmod (d_* L_*)$, where $L_* := \operatorname{lcm}_{E_a \in \mathcal{E}_*} L(E_a)$.
 \end{enumerate}
 \end{theorem}
 
@@ -235,29 +242,29 @@ For interior equilibria ($S_a = \{0,\dots,N-1\}$), this is Lemma~\ref{lem:loc}. 
 
 \begin{lemma}[Boundary and Dyadic Support Locking]
 \label{lem:lock}
-Suppose $R_{\mathrm{ub}}(B) \le K_{\mathrm{ub}} 2^{-B/d_*}$ holds for $B \ge B_{\mathrm{outer}}$. If $E_a \in \mathcal{E}_*$ has a boundary coordinate $E_{a,i} = 0$ with $F_i(x) \le -c_i < 0$ on $B_\infty(E_a, r_a)$, any grid point $x \in \mathcal{G}_b \cap B_\infty(E_a, r_a)$ with $x_i > 0$ satisfies $x_i \ge 2^{-b_i}$, so $R(x) \ge c_i 2^{-b_i}$. Multiplying this with the $d_a$ non-dyadic bounds $R(x) \ge (c_{\mathrm{loc}}^{(a)} / q_j) 2^{-b_j}$ yields
+Assume $d_* \ge 1$ and $R_{\mathrm{ub}}(B) \le K_{\mathrm{ub}} 2^{-B/d_*}$ for $B \ge B_{\mathrm{outer}}$. If $E_a \in \mathcal{E}_*$ has a boundary coordinate $E_{a,i} = 0$ with $F_i(x) \le -c_i < 0$ on $B_\infty(E_a, r_a)$, any grid point $x \in \mathcal{G}_b \cap B_\infty(E_a, r_a)$ with $x_i > 0$ satisfies $x_i \ge 2^{-b_i}$, so $R(x) \ge c_i 2^{-b_i}$. Multiplying this with the two-stage lower bounds $R(x) \ge c_{\mathrm{loc}}^{(a)} (2^{c_j} q_j)^{-1} 2^{-b_j}$ (valid for all $b_j \ge 0$) over the $d_a$ non-dyadic coordinates yields
 \[
-R(x)^{d_a + 1} \ge \frac{c_i (c_{\mathrm{loc}}^{(a)})^{d_a}}{\prod_{j \in \mathrm{nd}(a)} q_j} \, 2^{-B}.
+R(x)^{d_a + 1} \ge \frac{c_i (c_{\mathrm{loc}}^{(a)})^{d_a}}{\prod_{j \in \mathrm{nd}(a)} (2^{c_j} q_j)} \, 2^{-B}.
 \]
-Because $d_a + 1 > d_*$, comparing $R(x)^{d_a + 1}$ against $R_{\mathrm{ub}}(B)^{d_a + 1}$ yields an exact integer-power threshold $B_{\mathrm{bnd}}$ beyond which $x_i > 0$ is impossible, locking $x_i = 0$ ($b_i = 0$). Identically, any dyadic interior coordinate locks to $h_i = 0$ for all $B \ge B_{\mathrm{dyad}}$.
+Because $d_a + 1 > d_*$, comparing $R(x)^{d_a + 1}$ against $R_{\mathrm{ub}}(B)^{d_a + 1}$ gives an exact integer-power threshold $B_{\mathrm{bnd}}$ beyond which $x_i > 0$ is impossible, locking $x_i = 0$ (and identically $h_i = 0$ on dyadic interior coordinates for $B \ge B_{\mathrm{dyad}}$). Consequently, for $B \ge \max(B_{\mathrm{bnd}}, B_{\mathrm{dyad}})$, the optimal allocation set always contains a \emph{minimal-cost representative allocation} assigning $c_i$ bits to each locked coordinate ($0$ for boundary $0/1$) and the full residual budget $B - C(E_a)$ to non-dyadic coordinates; assigning excess bits to locked coordinates can only remain optimal in an exact tie.
 \end{lemma}
 
 \begin{lemma}[Cross-Dimension Exponential Elimination]
 \label{lem:crossdim}
-For any $E_a$ with $d_a > d_*$ non-dyadic coordinates of odd denominators $q_j$, multiplying Lemma~\ref{lem:loclin}'s bound $R(x) \ge (c_{\mathrm{loc}}^{(a)} / q_j) 2^{-b_j}$ over $j \in \mathrm{nd}(a)$ (using $\sum_{j \in \mathrm{nd}(a)} b_j \le B$) gives
+Assume $d_* \ge 1$. For any $E_a$ with $d_a > d_*$ non-dyadic coordinates $E_{a,j} = a_j / (2^{c_j} q_j)$ ($q_j \ge 3$ odd), multiplying Lemma~\ref{lem:loclin}'s bound with the two-stage lower bound $R(x) \ge c_{\mathrm{loc}}^{(a)} (2^{c_j} q_j)^{-1} 2^{-b_j}$ (valid for all $b_j \ge 0$, using $\sum_{j \in \mathrm{nd}(a)} b_j \le B$) gives
 \[
-R(x)^{d_a} \ge \frac{(c_{\mathrm{loc}}^{(a)})^{d_a}}{\prod_{j \in \mathrm{nd}(a)} q_j} \, 2^{-B}.
+R(x)^{d_a} \ge \frac{(c_{\mathrm{loc}}^{(a)})^{d_a}}{\prod_{j \in \mathrm{nd}(a)} (2^{c_j} q_j)} \, 2^{-B}.
 \]
 Comparing $R(x)^{d_a d_*}$ against $R_{\mathrm{ub}}(B)^{d_a d_*}$ yields an explicit rational threshold $B_{\mathrm{elim}}$ beyond which $R_{B, E_a}^* > R_{\mathrm{ub}}(B)$ for all $B \ge B_{\mathrm{elim}}$.
 \end{lemma}
 
 \begin{lemma}[Same-Dimension $d_*$ Phase-Wise Comparison]
 \label{lem:samedim}
-For each phase $s = B \bmod (d_* L_*)$ with $m = \lfloor B / d_* \rfloor$ and $u = 2^{-m}$, Lemma~\ref{lem:lock} locks all boundary and dyadic coordinates of every $E_a \in \mathcal{E}_*$. Applying Theorem~\ref{thm:effdim} within each locked $d_*$-dimensional subspace determines the exact minimum polynomial $P_{s, E_a}^*(u)$ on $(0, u_{\mathrm{cert}}]$; Sturm comparison across $E_a \in \mathcal{E}_*$ then fixes the permanent phase-$s$ winner set for all $B \ge B_0$.
+Assume $d_* \ge 1$. For each phase $s = B \bmod (d_* L_*)$ with $m = \lfloor B / d_* \rfloor$ and $u = 2^{-m}$, Lemma~\ref{lem:lock} locks all boundary and dyadic coordinates of every $E_a \in \mathcal{E}_*$. Retaining \emph{all $N$ original deviation payoff functions} (including those of locked players, avoiding singular reduced Jacobians) on the constrained subspace, Lemma~\ref{lem:loclin} and the two-stage allocation bounds of Lemma~\ref{lem:loc} reduce each $E_a \in \mathcal{E}_*$ to a finite candidate set of exact degree-$\le d_*$ rational polynomials in $u$. Exact Sturm root isolation on $(0, u_{\mathrm{cert}}]$ then determines each $P_{s, E_a}^*(u)$ and fixes the permanent phase-$s$ winner set across $\mathcal{E}_*$ for all $B \ge B_0$.
 \end{lemma}
 
 \begin{proof}[Proof of Theorem~\ref{thm:selection}]
-Choose pairwise disjoint boxes $B_\infty(E_a, r_a)$ via Lemma~\ref{lem:loclin}, and let $K$ be the compact complement $[0,1]^N \setminus \bigcup_a B_\infty(E_a, r_a)$. Because $K$ is equilibrium-free, $\delta_{\mathrm{out}} := \min_{x \in K} R(x) > 0$, so $R_{\mathrm{ub}}(B) < \delta_{\mathrm{out}}$ for $B \ge B_{\mathrm{outer}}$ yields part~(1). Lemmas~\ref{lem:lock}--\ref{lem:samedim} then establish parts~(2)--(3) for all $B \ge B_0 := \max(B_{\mathrm{outer}}, \allowbreak B_{\mathrm{bnd}}, \allowbreak B_{\mathrm{dyad}}, \allowbreak B_{\mathrm{elim}}, \allowbreak B_{\mathrm{sturm}})$.
+Part~(1) is immediate by setting $b_i = c_i$ on the minimizing dyadic equilibrium. For $d_* \ge 1$, choose pairwise disjoint boxes $B_\infty(E_a, r_a)$ via Lemma~\ref{lem:loclin}, and let $K$ be the compact complement $[0,1]^N \setminus \bigcup_a B_\infty(E_a, r_a)$. Because $K$ is equilibrium-free, $\delta_{\mathrm{out}} := \min_{x \in K} R(x) > 0$, so $R_{\mathrm{ub}}(B) < \delta_{\mathrm{out}}$ for $B \ge B_{\mathrm{outer}}$ yields localization. Lemmas~\ref{lem:lock}--\ref{lem:samedim} then establish parts~(2)--(3) for all $B \ge B_0 := \max(B_{\mathrm{outer}}, \allowbreak B_{\mathrm{bnd}}, \allowbreak B_{\mathrm{dyad}}, \allowbreak B_{\mathrm{elim}}, \allowbreak B_{\mathrm{sturm}})$.
 \end{proof}
 
 \paragraph{Certified Examples (Exp~5A and Exp~5B).}
@@ -314,7 +321,7 @@ To let the reader verify the switching mechanism without code, write $B = 2m + r
   \item \textbf{Phase $s = 9$ ($m \equiv 4 \pmod 6$, $r = 1$):} At $E_0$, allocation $(\Delta b_0, \Delta b_1) = (-1, +2)$ yields $h = (+\tfrac{2}{3}u, -\tfrac{1}{12}u, 0)$, giving $F_1 = 8 h_1 = -\tfrac{2}{3}u < 0$ and $\reg_0 = (\tfrac{1}{3} + \tfrac{2}{3}u)\tfrac{2}{3}u = \tfrac{2}{9}u + \tfrac{4}{9}u^2$ (dominating $\reg_1 = \tfrac{2}{9}u - \tfrac{1}{18}u^2$), so $P_{9, E_0}^*(u) = \tfrac{2}{9}u + \tfrac{4}{9}u^2$. At $E_2$, $(\Delta b_0, \Delta b_2) = (0, 0)$ yields $h = (+\tfrac{1}{9}u, 0, +\tfrac{1}{3}u)$, giving $F_1 = -2 h_2 = -\tfrac{2}{3}u < 0$, $F_2 = \tfrac{1}{3}h_2 - h_0 = 0$, and $P_{9, E_2}^*(u) = (\tfrac{5}{9} + \tfrac{1}{9}u)\tfrac{2}{3}u = \tfrac{10}{27}u + \tfrac{2}{27}u^2$. Hence $A_1(E_2) / A_1(E_0) = \tfrac{10/27}{2/9} = \mathbf{\tfrac{5}{3} > 1}$, so $E_0$ strictly wins.
   \item \textbf{Phase $s = 10$ ($m \equiv 5 \pmod 6$, $r = 0$):} At $E_0$, $(\Delta b_0, \Delta b_1) = (-1, +1)$ yields $h = (-\tfrac{2}{3}u, -\tfrac{1}{6}u, 0)$, giving $F_2 = +\tfrac{2}{3}u > 0$ and $P_{10, E_0}^*(u) = \reg_1 = (\tfrac{2}{3} + \tfrac{1}{6}u)\tfrac{2}{3}u = \tfrac{4}{9}u + \tfrac{1}{9}u^2$ (tying $(\Delta b_0, \Delta b_1) = (-2, +2)$). At $E_2$, $(\Delta b_0, \Delta b_2) = (-1, 0)$ yields $h = (+\tfrac{2}{9}u, 0, -\tfrac{1}{3}u)$, giving $F_1 = +\tfrac{2}{3}u > 0$ and $P_{10, E_2}^*(u) = \reg_0 = (\tfrac{4}{9} - \tfrac{2}{9}u)\tfrac{2}{3}u = \tfrac{8}{27}u - \tfrac{4}{27}u^2$ (dominating $\reg_1 = \tfrac{1}{6}u$). Hence $A_1(E_2) / A_1(E_0) = \tfrac{8/27}{4/9} = \mathbf{\tfrac{2}{3} < 1}$, so $E_2$ strictly wins.
 \end{itemize}
-All four polynomials match \path{cert_6B_6A_alpha8.json} identically.
+All four polynomials match \path{cert_6B_6A_alpha8.json} identically. (This hand calculation independently verifies the leading coefficient ratios of the winning candidates at $s = 9, 10$; global optimality over all allocations and competing candidates relies on \path{cert_6B_6A_alpha8.json}.)
 
 \begin{remark}[Non-Invariance under Positive Payoff Rescaling and Pre-Asymptotic Onset]
 Scaling $F_1$ by $\alpha = 8$ preserves the Nash equilibrium set $\{E_0, E_1, E_2\}$ and every equilibrium's effective dimension $d_a$, but alters player~$0$'s relative weight inside $R(x) = \max_i \reg_i(x)$. Consequently, while cross-dimension selection ($d_a > d_*$ elimination) is invariant under positive affine payoff rescalings, same-dimension ($d_*$) phase-wise winners are \emph{not} invariant under positive rescaling (comparing $\alpha = 1$ vs.\ $\alpha = 8$ in Table~\ref{tab:phases12}). Theorem~\ref{thm:discontinuity} is therefore strictly a structural theorem about the fixed single game $\Gamma_{\alpha=8}$. Furthermore, at $B = 21$ ($21 \bmod 12 = 9$), $E_0$ already beats $E_2$ locally ($R_{21, E_0}^* = \tfrac{57}{262144} < R_{21, E_2}^* = \tfrac{569}{1572864}$, ratio $\tfrac{569}{342} \approx 1.6637$), while the pre-asymptotic $d=3$ equilibrium $E_1$ ($\tfrac{3625}{18874368}$) still leads globally; global sole-winner switching is certified for all $B \ge B_0 = 60$ (e.g., $B = 69, 81, \dots$), where $B_0 = 19, 53, 60$ are certified sufficient thresholds rather than claimed minimal onset thresholds.
@@ -340,7 +347,7 @@ Every infinite-precision and infinite-budget claim in this paper is backed by a 
 \label{prop:soundness}
 Suppose a certificate $\mathcal{C}$ is accepted (\texttt{ACCEPT}) by the independent verifier, confirming all four exact rational conditions:
 \begin{enumerate}
-  \item \textbf{Outer covering:} the listed outer leaves are pairwise interior-disjoint, disjoint from the interiors of $B_\infty(E_a, r_a)$, have total volume equal to $1 - \sum_a \operatorname{vol}(B_\infty(E_a, r_a))$, and each leaf's independently recomputed multilinear corner lower bound is at least $\delta_{\mathrm{out}} > 0$;
+  \item \textbf{Outer covering:} the listed outer leaves $Q$ are pairwise interior-disjoint, disjoint from the interiors of $B_\infty(E_a, r_a)$, have total volume equal to $1 - \sum_a \operatorname{vol}(B_\infty(E_a, r_a))$, and on each leaf $Q$ the independently recomputed player-wise lower bound $\max_{i} \underline{\reg_i}(Q)$---where $\underline{\reg_i}(Q)$ is derived from the exact multilinear corner range $[\min_{v \in V(Q)} F_i(v), \max_{v \in V(Q)} F_i(v)]$---satisfies $\max_i \underline{\reg_i}(Q) \ge \delta_{\mathrm{out}} > 0$;
   \item \textbf{Localization and completeness:} all local linear lower bounds $c_{\mathrm{loc}}^{(a)}$, off-support bounds $c_i$, exact integer-power elimination/locking thresholds, and the finite localized candidate set are independently recomputed with zero omitted candidates;
   \item \textbf{Exact tie separation:} every claimed winning tie has difference polynomial identically equal to $0$;
   \item \textbf{Sturm root isolation:} every claimed dominance and competitor difference polynomial is independently reconstructed from the payoff tensors and verified strictly positive on $(0, u_{\mathrm{cert}}]$ via exact rational Sturm sign variations ($V(0) - V(u_{\mathrm{cert}}) = 0$ and $D(u_{\mathrm{cert}}) > 0$).
@@ -349,11 +356,11 @@ Then the corresponding infinite-tail theorem ($b \ge b_0$, $m \ge m_0$, or $B \g
 \end{proposition}
 
 \begin{proof}
-Condition~(1) implies $R(x) \ge \delta_{\mathrm{out}}$ on $K = [0,1]^N \setminus \bigcup_a B_\infty(E_a, r_a)$ since a multilinear function attains its exact extrema at box corners. Condition~(2) guarantees that at the certified threshold, $R_{\mathrm{ub}} < \delta_{\mathrm{out}}$, high-dimension equilibria and unlocked boundary/dyadic deviations are strictly eliminated by Lemmas~\ref{lem:lock}--\ref{lem:crossdim}, and every surviving global minimizer belongs to the finite candidate set. Conditions~(3)--(4) certify via Sturm's theorem that no positive real root lies in $(0, u_{\mathrm{cert}}]$, so the winning polynomial strictly dominates all non-tied candidates and ties identically with all claimed ties for every precision above the threshold.
+Because every $F_i$ is multilinear, its exact extrema over $Q$ are attained at the vertices $V(Q)$, so $\reg_i(x) \ge \underline{\reg_i}(Q)$ for all $x \in Q$ and hence $\min_{x \in Q} \max_i \reg_i(x) \ge \max_i \underline{\reg_i}(Q) \ge \delta_{\mathrm{out}}$. Condition~(1) therefore rigorously implies $R(x) \ge \delta_{\mathrm{out}}$ on $K = [0,1]^N \setminus \bigcup_a B_\infty(E_a, r_a)$. Condition~(2) guarantees that at the certified threshold, $R_{\mathrm{ub}} < \delta_{\mathrm{out}}$, high-dimension equilibria and unlocked boundary/dyadic deviations are strictly eliminated by Lemmas~\ref{lem:lock}--\ref{lem:crossdim}, and every surviving global minimizer belongs to the finite candidate set. Conditions~(3)--(4) certify via Sturm's theorem that no positive real root lies in $(0, u_{\mathrm{cert}}]$, so the winning polynomial strictly dominates all non-tied candidates and ties identically with all claimed ties for every precision above the threshold.
 \end{proof}
 
 \paragraph{Trust Boundary and External Reproducibility.}
-Zero-shared-code re-verification and adversarial mutation testing ($6/6$ \texttt{ACCEPT} and $45/45$ mutations \texttt{REJECT}, Table~\ref{tab:certificates}) eliminate implementation bugs and floating-point rounding errors. Potential \emph{common-specification bugs} are addressed separately by Proposition~\ref{prop:soundness} and the hand-verifiable derivation in Section~\ref{sec:thm3}. External reviewers can reproduce all certificates, independent checks, mutation rejections, SHA-256 hashes (\texttt{results/\allowbreak artifact\_\allowbreak manifest\_\allowbreak sha256.json}), and auto-generated paper tables with a single command:
+Zero-shared-code re-verification and adversarial mutation testing ($6/6$ \texttt{ACCEPT} and $45/45$ mutations \texttt{REJECT}, Table~\ref{tab:certificates}) substantially mitigate implementation bugs and eliminate floating-point rounding errors (though mutation testing cannot prove the absence of bugs). Potential \emph{common-specification bugs} are addressed separately by Proposition~\ref{prop:soundness} and the hand-verifiable derivation in Section~\ref{sec:thm3}. External reviewers can reproduce all certificates, independent checks, mutation rejections, SHA-256 hashes (\texttt{results/\allowbreak artifact\_\allowbreak manifest\_\allowbreak sha256.json}), and auto-generated paper tables from the public repository (\url{https://github.com/genta2223/dyadic-equilibrium-barriers}) with a single command:
 \begin{center}
 \texttt{python verify\_all\_artifacts.py --regenerate}
 \end{center}
@@ -382,7 +389,7 @@ For the quadratic tie-breaking family $F_t(x) = (-h_2 - 3h_3 + t h_2 h_3, h_3, h
 
 \section{Auxiliary Example: \texorpdfstring{$2$}{2}-Player \texorpdfstring{$3$}{3}-Action Simplex Lattice}
 \label{app:simplex}
-For the $2$-player $3$-action zero-sum game $A = I_3$ (unique equilibrium $p_1 = p_2 = (\tfrac{1}{3},\tfrac{1}{3},\tfrac{1}{3})$) on simplex grids $\Delta_{2^{b_1}}^2 \times \Delta_{2^{b_2}}^2$, exact global search over $B = b_1 + b_2 \in \{2,\dots,16\}$ yields $R_{B+4}^*/R_B^* \to \tfrac{1}{4}$ (decay exponent $\tfrac{1}{2}$ in $B$) and exact degree-$2$ phase polynomials in $u = 2^{-\lfloor B/2 \rfloor}$ for all $m \ge 2$:
+For the $2$-player $3$-action zero-sum game $A = I_3$ (unique equilibrium $p_1 = p_2 = (\tfrac{1}{3},\tfrac{1}{3},\tfrac{1}{3})$) on simplex grids $\Delta_{2^{b_1}}^2 \times \Delta_{2^{b_2}}^2$, exact global search over the verified range $B = b_1 + b_2 \in \{2,\dots,16\}$ exhibits $R_{B+4}^*/R_B^* \to \tfrac{1}{4}$ (decay exponent $\tfrac{1}{2}$ in $B$) and exact agreement across all observed $B \in \{4,\dots,16\}$ ($m = \lfloor B/2 \rfloor \in \{2,\dots,8\}$) with the degree-$2$ phase polynomials in $u = 2^{-m}$:
 $\sigma=(0,0): \tfrac{2}{3}u - \tfrac{2}{3}u^2$;
 $\sigma=(0,1): \tfrac{1}{3}u - \tfrac{1}{3}u^2$;
 $\sigma=(1,0): \tfrac{2}{3}u - \tfrac{4}{3}u^2$;
