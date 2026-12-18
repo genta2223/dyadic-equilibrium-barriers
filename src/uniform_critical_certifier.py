@@ -315,6 +315,17 @@ def certify_uniform_critical_t_1_2(
                                 "witness_action": ai,
                                 "diff_t1": [_fstr(v) for v in d1],
                                 "diff_t2": [_fstr(v) for v in d2],
+                                "subintervals": [
+                                    {
+                                        "t_lo": _fstr(t_lo),
+                                        "t_hi": _fstr(t_hi),
+                                        "ref_branch": ref_name,
+                                        "witness_player": pi,
+                                        "witness_action": ai,
+                                        "diff_t_lo": [_fstr(v) for v in d1],
+                                        "diff_t_hi": [_fstr(v) for v in d2],
+                                    }
+                                ],
                             }
                             break
                         eff_ub = ub1 if ub2 is None else (ub2 if ub1 is None else min(ub1, ub2))
@@ -327,6 +338,17 @@ def certify_uniform_critical_t_1_2(
                                 "witness_action": ai,
                                 "diff_t1": [_fstr(v) for v in d1],
                                 "diff_t2": [_fstr(v) for v in d2],
+                                "subintervals": [
+                                    {
+                                        "t_lo": _fstr(t_lo),
+                                        "t_hi": _fstr(t_hi),
+                                        "ref_branch": ref_name,
+                                        "witness_player": pi,
+                                        "witness_action": ai,
+                                        "diff_t_lo": [_fstr(v) for v in d1],
+                                        "diff_t_hi": [_fstr(v) for v in d2],
+                                    }
+                                ],
                             }
                     if is_uncond:
                         break
@@ -368,11 +390,19 @@ def certify_uniform_critical_t_1_2(
 
     return {
         "certificate_type": "uniform_critical_2c_t_1_2",
+        "phase_spec": {
+            "parity": "even_b",
+            "modulus": 2,
+            "residue": 0,
+            "z_shift": "1/3",
+        },
         "game_spec": {
             "p_star": ["1/3", "1/3", "1/3"],
             "t_interval": ["1/1", "2/1"],
             "z_A": [_fstr(v) for v in z_a],
             "z_B": [_fstr(v) for v in z_b],
+            "active_branch_A": {"winning_player": 0, "winning_action": 1, "t_lo": "1/1", "t_hi": "2/1"},
+            "active_branch_B": {"winning_player": 0, "winning_action": 0, "t_lo": "1/1", "t_hi": "2/1"},
             "P_A_t1": [_fstr(v) for v in pa_t1],
             "P_A_t2": [_fstr(v) for v in pa_t2],
             "P_B_t1": [_fstr(v) for v in pb_t1],

@@ -271,6 +271,9 @@ def verify_free_budget_certificate(cert: dict[str, Any]) -> dict[str, Any]:
     errors: list[str] = []
     try:
         d_dim = int(cert["d_dim"])
+        phase_spec = cert.get("phase_spec")
+        if not isinstance(phase_spec, dict) or phase_spec.get("modulus") != 2 or phase_spec.get("residue") != 0:
+            errors.append("Missing or invalid phase_spec metadata")
         p_star = [_F(s) for s in cert["game_spec"]["p_star"]]
         delta_coeffs = [[_F(s) for s in row] for row in cert["game_spec"]["delta_coeffs"]]
 
@@ -323,6 +326,10 @@ def verify_free_budget_certificate(cert: dict[str, Any]) -> dict[str, Any]:
         if m0 < 2 or m0 % 2 != 0:
             errors.append(f"Invalid certified_m0={m0}")
         u_cert = Fraction(1, 1 << m0)
+        claimed_u_crit = _F(s3["u_crit"])
+        if claimed_u_crit != u_cert:
+            errors.append(f"u_crit {claimed_u_crit} != 2^(-m0) {u_cert}")
+        u_eval = max(u_cert, claimed_u_crit)
 
         p_win = _p_trim([_F(s) for s in s3["P_win_coeffs"]])
         p_win_up = sum(max(Fraction(0), c) * (u_cert ** k) for k, c in enumerate(p_win))
@@ -409,13 +416,13 @@ def verify_free_budget_certificate(cert: dict[str, Any]) -> dict[str, Any]:
             recomp_win = polys[(wp, wa)]
             if recomp_win != p_win:
                 errors.append(f"Winning tie {key} polynomial mismatch: {recomp_win} != {p_win}")
-            if not independent_sturm_positive_on_half_open(p_win, u_cert):
-                errors.append("P_win not certified > 0 on (0, u_cert]")
+            if not independent_sturm_positive_on_half_open(p_win, u_eval):
+                errors.append("P_win not certified > 0 on (0, u_eval]")
             for (pi, ai), qp in polys.items():
                 diff = _p_sub(p_win, qp)
                 if diff == [Fraction(0)]:
                     continue
-                if not independent_sturm_positive_on_half_open(diff, u_cert):
+                if not independent_sturm_positive_on_half_open(diff, u_eval):
                     errors.append(f"Winning candidate {key} fails internal dominance vs ({pi},{ai})")
 
         for cp in s3["competitor_proofs"]:
@@ -429,8 +436,8 @@ def verify_free_budget_certificate(cert: dict[str, Any]) -> dict[str, Any]:
             claimed_diff = _p_trim([_F(s) for s in cp["diff_poly"]])
             if recomp_diff != claimed_diff:
                 errors.append(f"Competitor {key} diff_poly tampered/mismatch")
-            if not independent_sturm_positive_on_half_open(recomp_diff, u_cert):
-                errors.append(f"Competitor {key} fails Sturm positivity on (0, u_cert]")
+            if not independent_sturm_positive_on_half_open(recomp_diff, u_eval):
+                errors.append(f"Competitor {key} fails Sturm positivity on (0, u_eval]")
 
         missing = expected_keys - seen_keys
         if missing:
@@ -452,6 +459,17 @@ def verify_free_budget_certificate(cert: dict[str, Any]) -> dict[str, Any]:
 def verify_uniform_critical_certificate(cert: dict[str, Any]) -> dict[str, Any]:
     errors: list[str] = []
     try:
+        phase_spec = cert.get("phase_spec")
+        if not isinstance(phase_spec, dict) or phase_spec.get("modulus") != 2 or phase_spec.get("residue") != 0:
+            errors.append("Missing or invalid 4C phase_spec metadata")
+        gs = cert["game_spec"]
+        act_a = gs.get("active_branch_A", {})
+        act_b = gs.get("active_branch_B", {})
+        if (act_a.get("winning_player"), act_a.get("winning_action")) != (0, 1):
+            errors.append("Invalid active_branch_A witness")
+        if (act_b.get("winning_player"), act_b.get("winning_action")) != (0, 0):
+            errors.append("Invalid active_branch_B witness")
+
         s1 = cert["stage1_outer_4d"]
         r0 = _F(s1["r0"])
         t_lo, t_hi = _F(s1["t_interval"][0]), _F(s1["t_interval"][1])
@@ -497,6 +515,10 @@ def verify_uniform_critical_certificate(cert: dict[str, Any]) -> dict[str, Any]:
         if b0 < 2 or b0 % 2 != 0:
             errors.append(f"Invalid certified_b0={b0}")
         u_cert = Fraction(1, 1 << b0)
+        claimed_u_crit = _F(s3["u_crit"])
+        if claimed_u_crit != u_cert:
+            errors.append(f"4C u_crit {claimed_u_crit} != 2^(-b0) {u_cert}")
+        u_eval = max(u_cert, claimed_u_crit)
 
         k_ub = Fraction(2, 9)
         if not (k_ub * u_cert < delta_out):
@@ -545,35 +567,55 @@ def verify_uniform_critical_certificate(cert: dict[str, Any]) -> dict[str, Any]:
         pb_1 = _polys_2c(z_b, t_lo)[(0, 0)]
         pb_2 = _polys_2c(z_b, t_hi)[(0, 0)]
 
-        # Check internal dominance of A and B at both endpoints
-        for z_ref, win_key, p1, p2 in ((z_a, (0, 1), pa_1, pa_2), (z_b, (0, 0), pb_1, pb_2)):
+        # Check internal dominance of A and B at both endpoints AND consistency with certificate records
+        for z_ref, win_key, p1, p2, dom_key in (
+            (z_a, (0, 1), pa_1, pa_2, "internal_dominance_A"),
+            (z_b, (0, 0), pb_1, pb_2, "internal_dominance_B"),
+        ):
             pol1 = _polys_2c(z_ref, t_lo)
             pol2 = _polys_2c(z_ref, t_hi)
+            dom_recs = s3.get(dom_key, [])
+            if len(dom_recs) != 5:
+                errors.append(f"Missing internal dominance records in {dom_key}")
             for key in pol1:
                 if key == win_key:
                     continue
-                if not independent_sturm_positive_on_half_open(_p_sub(p1, pol1[key]), u_cert):
+                if not independent_sturm_positive_on_half_open(_p_sub(p1, pol1[key]), u_eval):
                     errors.append(f"Internal dominance failed at t_lo for {z_ref} vs {key}")
-                if not independent_sturm_positive_on_half_open(_p_sub(p2, pol2[key]), u_cert):
+                if not independent_sturm_positive_on_half_open(_p_sub(p2, pol2[key]), u_eval):
                     errors.append(f"Internal dominance failed at t_hi for {z_ref} vs {key}")
 
         seen_third: set[tuple[Fraction, Fraction, Fraction]] = set()
         for wit in s3["third_branch_proofs"]:
             z = (_F(wit["z"][0]), _F(wit["z"][1]), _F(wit["z"][2]))
             seen_third.add(z)
-            ref = wit["ref_branch"]
-            wp, wa = int(wit["witness_player"]), int(wit["witness_action"])
-            ref_p1, ref_p2 = (pa_1, pa_2) if ref == "A" else (pb_1, pb_2)
-            recomp_d1 = _p_sub(_polys_2c(z, t_lo)[(wp, wa)], ref_p1)
-            recomp_d2 = _p_sub(_polys_2c(z, t_hi)[(wp, wa)], ref_p2)
-            claimed_d1 = _p_trim([_F(s) for s in wit["diff_t1"]])
-            claimed_d2 = _p_trim([_F(s) for s in wit["diff_t2"]])
-            if recomp_d1 != claimed_d1 or recomp_d2 != claimed_d2:
-                errors.append(f"Third branch {z} diff_poly tampered/mismatch")
-            if not independent_sturm_positive_on_half_open(recomp_d1, u_cert):
-                errors.append(f"Third branch {z} fails Sturm at t_lo")
-            if not independent_sturm_positive_on_half_open(recomp_d2, u_cert):
-                errors.append(f"Third branch {z} fails Sturm at t_hi")
+            subs = wit.get("subintervals")
+            if not isinstance(subs, list) or len(subs) == 0:
+                errors.append(f"Third branch {z} missing subintervals witness list")
+                continue
+            cur_t = t_lo
+            for sub in subs:
+                st_lo, st_hi = _F(sub["t_lo"]), _F(sub["t_hi"])
+                if st_lo != cur_t or not (st_lo < st_hi <= t_hi):
+                    errors.append(f"Third branch {z} subinterval discontinuity at {st_lo}..{st_hi}")
+                    break
+                cur_t = st_hi
+                ref = sub["ref_branch"]
+                wp, wa = int(sub["witness_player"]), int(sub["witness_action"])
+                ref_p_lo = _polys_2c(z_a, st_lo)[(0, 1)] if ref == "A" else _polys_2c(z_b, st_lo)[(0, 0)]
+                ref_p_hi = _polys_2c(z_a, st_hi)[(0, 1)] if ref == "A" else _polys_2c(z_b, st_hi)[(0, 0)]
+                recomp_d1 = _p_sub(_polys_2c(z, st_lo)[(wp, wa)], ref_p_lo)
+                recomp_d2 = _p_sub(_polys_2c(z, st_hi)[(wp, wa)], ref_p_hi)
+                claimed_d1 = _p_trim([_F(s) for s in sub["diff_t_lo"]])
+                claimed_d2 = _p_trim([_F(s) for s in sub["diff_t_hi"]])
+                if recomp_d1 != claimed_d1 or recomp_d2 != claimed_d2:
+                    errors.append(f"Third branch {z} subinterval diff_poly tampered/mismatch")
+                if not independent_sturm_positive_on_half_open(recomp_d1, u_eval):
+                    errors.append(f"Third branch {z} fails Sturm at subinterval t_lo={st_lo}")
+                if not independent_sturm_positive_on_half_open(recomp_d2, u_eval):
+                    errors.append(f"Third branch {z} fails Sturm at subinterval t_hi={st_hi}")
+            if cur_t != t_hi:
+                errors.append(f"Third branch {z} subintervals do not cover up to {t_hi}")
 
         missing = expected_third - seen_third
         if missing:
@@ -646,7 +688,7 @@ def run_mutation_suite(cert: dict[str, Any]) -> dict[str, Any]:
                 dp[i] = f"{nv.numerator}/{nv.denominator}"
                 break
     else:
-        dp = c4["stage3_uniform_infinite_tail"]["third_branch_proofs"][0]["diff_t1"]
+        dp = c4["stage3_uniform_infinite_tail"]["third_branch_proofs"][0]["subintervals"][0]["diff_t_lo"]
         for i, s in enumerate(dp):
             if _F(s) != 0:
                 nv = -_F(s)
@@ -658,9 +700,49 @@ def run_mutation_suite(cert: dict[str, Any]) -> dict[str, Any]:
     c5 = copy.deepcopy(cert)
     if ctype == "free_budget_3p":
         c5["stage3_infinite_tail"]["certified_m0"] = 2
+        c5["stage3_infinite_tail"]["u_crit"] = "1/4"
     else:
         c5["stage3_uniform_infinite_tail"]["certified_b0"] = 2
+        c5["stage3_uniform_infinite_tail"]["u_crit"] = "1/4"
     mutations.append(("M5_lower_threshold", c5))
+
+    # M6: Shared face gap / overlap (shift one leaf face by 1/100000)
+    c6 = copy.deepcopy(cert)
+    leaves_ref = c6["stage1_outer"]["leaves"] if ctype == "free_budget_3p" else c6["stage1_outer_4d"]["leaves"]
+    lo0, hi0 = _F(leaves_ref[0]["box"][0][0]), _F(leaves_ref[0]["box"][0][1])
+    new_hi0 = hi0 - Fraction(1, 100000) if (hi0 - lo0) > Fraction(1, 50000) else (lo0 + hi0) / 2
+    leaves_ref[0]["box"][0][1] = f"{new_hi0.numerator}/{new_hi0.denominator}"
+    mutations.append(("M6_shared_face_gap", c6))
+
+    # M7: Drop identical tie (or drop internal dominance record for Branch B in 4C)
+    c7 = copy.deepcopy(cert)
+    if ctype == "free_budget_3p":
+        c7["stage3_infinite_tail"]["winning_candidates"].pop()
+    else:
+        c7["stage3_uniform_infinite_tail"]["internal_dominance_B"].pop()
+    mutations.append(("M7_drop_identical_tie", c7))
+
+    # M8: Drop residue phase metadata
+    c8 = copy.deepcopy(cert)
+    c8.pop("phase_spec", None)
+    mutations.append(("M8_drop_residue_phase", c8))
+
+    # M9: Swap active branch player
+    c9 = copy.deepcopy(cert)
+    if ctype == "free_budget_3p":
+        wc = c9["stage3_infinite_tail"]["winning_candidates"][0]
+        wc["winning_player"] = (int(wc["winning_player"]) + 1) % 3
+    else:
+        c9["game_spec"]["active_branch_A"]["winning_player"] = 1
+    mutations.append(("M9_swap_active_branch", c9))
+
+    # M10: Root on / past threshold (push u_crit to 1/1)
+    c10 = copy.deepcopy(cert)
+    if ctype == "free_budget_3p":
+        c10["stage3_infinite_tail"]["u_crit"] = "1/1"
+    else:
+        c10["stage3_uniform_infinite_tail"]["u_crit"] = "1/1"
+    mutations.append(("M10_root_on_threshold", c10))
 
     results = []
     all_rejected = True
@@ -676,7 +758,9 @@ def run_mutation_suite(cert: dict[str, Any]) -> dict[str, Any]:
         })
 
     return {
-        "all_5_rejected": all_rejected,
+        "all_5_rejected": all(r["rejected"] for r in results[:5]),
+        "all_10_rejected": all_rejected,
+        "num_mutations": len(results),
         "false_accepts": sum(1 for r in results if not r["rejected"]),
         "mutations": results,
     }

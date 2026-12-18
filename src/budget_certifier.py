@@ -566,6 +566,13 @@ def certify_free_budget_exp3a(
     return {
         "certificate_type": "free_budget_3p",
         "d_dim": d_dim,
+        "phase_spec": {
+            "parity": "even_m",
+            "modulus": 2,
+            "residue": 0,
+            "non_dyadic_shift_even_db": "1/3",
+            "non_dyadic_shift_odd_db": "2/3",
+        },
         "game_spec": {
             "p_star": [_fstr(v) for v in p_star],
             "delta_coeffs": [[_fstr(v) for v in tup] for tup in coeffs],
