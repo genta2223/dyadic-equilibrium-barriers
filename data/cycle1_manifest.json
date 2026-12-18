@@ -1,0 +1,10 @@
+{
+  "cycle": "Cycle 1 (PURE DISCOVERY)",
+  "predictions": {
+    "DEB1-P01": "Isospectral sign-flip pairs (F+ vs F-) exhibit R_b(F+) != R_b(F-) under common-scale (no post-hoc [0,1] normalization).",
+    "DEB1-P02": "q * R_b_glob converges to asymmetric lattice distance L_q with O(1/q) residual.",
+    "DEB1-P03": "Same-phase 3rd-order rational expansion R_b = A_s/q + B_s/q^2 + C_s/q^3 predicts the 4th same-phase point with exact Fraction(0, 1) error.",
+    "DEB1-P04": "Quadratic term lambda * h_2 * h_3 breaks ties at lambda=0, switches argmin_k, and q^2 * (R_b(lambda) - R_b(0)) converges to a non-zero rational constant.",
+    "DEB1-P05": "Anisotropic optimal regret R_B^* scales as Theta(2^{-B/d}) where d in {3,2,1} is the number of non-dyadic coordinates."
+  }
+}
