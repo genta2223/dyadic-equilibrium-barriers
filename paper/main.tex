@@ -24,9 +24,9 @@
 \maketitle
 
 \begin{abstract}
-When players in a multi-player normal-form game are restricted to dyadic mixed strategies with denominators $2^{b_i}$ under a joint bit budget $\sum_{i=1}^N b_i = B$, the minimum achievable Nash regret $R_B^*$ vanishes exponentially as $B \to \infty$. One might expect that any sequence of globally optimal finite-precision strategies $\{x_B^*\}$ converges to a single Nash equilibrium. We prove that this intuition fails dramatically. We exhibit an explicit fixed $3$-player $2$-action rational game $\Gamma_{\alpha=8}$ with three isolated quasi-strictly regular equilibria in which $R_B^* = \Theta(2^{-B/2}) \to 0$, yet \emph{every} sequence of global optimal dyadic strategies fails to converge: for all budgets $B \ge 60$, the global optimizer permanently alternates modulo $12$ between a boundary equilibrium $E_0 = (\tfrac{1}{3},\tfrac{1}{3},0)$ (at $B \equiv 9 \pmod{12}$) and an interior equilibrium $E_2 = (\tfrac{5}{9},\tfrac{1}{2},\tfrac{2}{3})$ (at all other $11$ phases), producing a persistent macroscopic jump $\limsup_{B \to \infty} \|x_{B+1}^* - x_B^*\|_\infty = \|E_0 - E_2\|_\infty = \tfrac{2}{3}$.
+We study exact Nash regret minimization in multi-player normal-form games with finitely many rational, quasi-strictly regular equilibria (non-singular support Jacobians and strict complementarity on boundary supports) when players are restricted to dyadic mixed strategies with denominators $2^{b_i}$ under a joint bit budget $\sum_{i=1}^N b_i = B$. Although the minimum achievable Nash regret $R_B^*$ vanishes exponentially as $B \to \infty$, we prove that regret-minimizing selection does not imply strategy convergence. In an explicit fixed $3$-player $2$-action rational game $\Gamma_{\alpha=8}$ with three isolated quasi-strictly regular equilibria, $R_B^* = \Theta(2^{-B/2}) \to 0$, yet \emph{every} sequence of globally regret-minimizing dyadic profiles $\{x_B^*\}$ fails to converge---independent of tie-breaking. For all $B \ge 60$, the global optimal set is forced into a neighborhood of the boundary equilibrium $E_0 = (\tfrac{1}{3},\tfrac{1}{3},0)$ at $B \equiv 9 \pmod{12}$ and into a neighborhood of the interior equilibrium $E_2 = (\tfrac{5}{9},\tfrac{1}{2},\tfrac{2}{3})$ at all other $11$ phases, forcing a persistent $1$-bit jump $\limsup_{B \to \infty} \|x_{B+1}^* - x_B^*\|_\infty = \|E_0 - E_2\|_\infty = \tfrac{2}{3}$.
 
-To explain and certify this phenomenon, we establish three structural results. First (\textbf{Theorem~\ref{thm:effdim}}), near a regular isolated interior equilibrium $p^*$ with $d$ non-dyadic coordinates, optimal dyadic regret obeys an exact phase-periodic rational polynomial expansion of degree at most $d$ in $u = 2^{-m}$ under uncapped bit-budget allocation, with $R_B^* = \Theta(2^{-B/d})$. Second (\textbf{Proposition~\ref{prop:tightness}}), this degree bound is sharp for every $N \ge 3$ via an explicit cyclic-product family achieving $N$-th order coefficient $A_N = (-1)^{N-1}/3^N \neq 0$. Third (\textbf{Theorem~\ref{thm:selection}} and \textbf{Theorem~\ref{thm:discontinuity}}), in multi-equilibrium games, joint bit-budget optimization exponentially eliminates equilibria of higher non-dyadic dimension $d_a > d_*$ and induces phase-dependent competition among minimal-dimension equilibria. All infinite-precision and infinite-budget tail claims are formally certified using exact rational interval branch-and-bound and Sturm root isolation, and audited by a zero-shared-code independent verifier that accepts all $6/6$ certificates and rejects all $45/45$ adversarial mutations.
+To explain and certify this phenomenon, we establish three structural results. First (\textbf{Theorem~\ref{thm:effdim}}), near a regular isolated interior equilibrium $p^*$ with $d$ non-dyadic coordinates, optimal dyadic regret obeys an exact phase-periodic rational polynomial expansion of degree at most $d$ in $u = 2^{-m}$ under uncapped budget allocation, with $R_B^* = \Theta(2^{-B/d})$. Second (\textbf{Proposition~\ref{prop:tightness}}), this degree bound is sharp for every $N \ge 3$ via an explicit cyclic-product family achieving $N$-th order coefficient $A_N = (-1)^{N-1}/3^N \neq 0$. Third (\textbf{Theorem~\ref{thm:selection}} and \textbf{Theorem~\ref{thm:discontinuity}}), joint regret-minimizing selection exponentially eliminates equilibria of higher non-dyadic dimension $d_a > d_*$ and induces phase-dependent competition among minimal-dimension equilibria. All infinite-tail claims are backed by exact rational certificates audited by a zero-shared-code independent verifier ($6/6$ \texttt{ACCEPT}, $45/45$ adversarial mutations \texttt{REJECT}).
 \end{abstract}
 
 % =============================================================================
@@ -34,66 +34,92 @@ To explain and certify this phenomenon, we establish three structural results. F
 \label{sec:intro}
 % =============================================================================
 
-Finite-precision computation forces randomized strategies in normal-form games onto discrete rational grids, most commonly dyadic grids $\Delta_{2^{b_i}}$ whose probabilities are integer multiples of $2^{-b_i}$. Classical results on $k$-uniform equilibria~\cite{althofer1994sparse,lipton2003playing,babichenko2014simple} and games with limited randomness~\cite{fortnow2011limited} establish worst-case existential bounds showing that approximate Nash equilibria with vanishing regret exist as precision grows. However, those worst-case bounds leave open the exact asymptotic geometry of global regret minimization for a \emph{fixed} game: how fast does the exact minimum dyadic regret $R_B^*$ decay under a shared bit budget $\sum_{i=1}^N b_i = B$, what exact rational structure governs optimal bit allocation, and which equilibrium is selected when multiple equilibria coexist?
+Finite-precision computation forces randomized strategies in normal-form games onto discrete rational grids, most commonly dyadic grids $\Delta_{2^{b_i}}$ whose probabilities are integer multiples of $2^{-b_i}$. Classical results on $k$-uniform equilibria~\cite{althofer1994sparse,lipton2003playing,babichenko2014simple} and games with limited randomness~\cite{fortnow2011limited} establish worst-case existential bounds showing that approximate Nash equilibria with vanishing regret exist as precision grows. However, those existential bounds leave open the exact asymptotic geometry of global regret minimization for a \emph{fixed} game: how fast does the exact minimum dyadic regret $R_B^*$ decay under a joint bit budget $\sum_{i=1}^N b_i = B$, what exact rational structure governs optimal bit allocation, and how does \emph{regret-minimizing selection} behave when multiple equilibria coexist?
 
-Our headline finding reveals a sharp discontinuity between regret convergence and strategy convergence under finite precision. Even in a fixed $3$-player $2$-action game $\Gamma_{\alpha=8}$ with finitely many isolated, quasi-strictly regular rational equilibria, minimizing exact Nash regret under an uncapped bit budget $B \to \infty$ drives regret smoothly to zero ($R_B^* = \Theta(2^{-B/2}) \to 0$), yet \emph{no} sequence of globally optimal dyadic strategies $\{x_B^*\}$ converges to a single equilibrium. Instead, for every $B \ge 60$, the global optimum jumps permanently between two equilibria separated by $\ell_\infty$-distance $\tfrac{2}{3}$: at $B \equiv 9 \pmod{12}$ every global optimizer concentrates around the boundary equilibrium $E_0 = (\tfrac{1}{3},\tfrac{1}{3},0)$, whereas at all other $11$ residue classes modulo $12$ every global optimizer concentrates around the interior equilibrium $E_2 = (\tfrac{5}{9},\tfrac{1}{2},\tfrac{2}{3})$, yielding
+Our headline finding reveals a sharp discontinuity between regret convergence and strategy convergence under finite precision. Crucially, this non-convergence is \emph{not} an artifact of arbitrary tie-breaking among equally good equilibria: in an explicit fixed $3$-player $2$-action game $\Gamma_{\alpha=8}$ with finitely many isolated, quasi-strictly regular rational equilibria, \emph{every} sequence of globally regret-minimizing dyadic profiles $\{x_B^*\}$ satisfies $R_B^* = \Theta(2^{-B/2}) \to 0$ yet is forced to jump permanently between two distinct equilibria separated by $\ell_\infty$-distance $\tfrac{2}{3}$. For every $B \ge 60$, all global optimizers at $B = 12k + 9$ lie near the boundary equilibrium $E_0 = (\tfrac{1}{3},\tfrac{1}{3},0)$, whereas all global optimizers at $B = 12k + 10$ (and all other $s \neq 9$) lie near the interior equilibrium $E_2 = (\tfrac{5}{9},\tfrac{1}{2},\tfrac{2}{3})$, forcing
 \[
 \limsup_{B \to \infty} \|x_{B+1}^* - x_B^*\|_\infty = \|E_0 - E_2\|_\infty = \frac{2}{3}.
 \]
 
 \paragraph{Summary of Contributions.}
 \begin{enumerate}
-  \item \textbf{Effective Dimension Expansion (Theorem~\ref{thm:effdim}, Claim~\texttt{C1}).} For a regular isolated interior equilibrium $p^*$ with $d$ non-dyadic coordinates, we prove that isotropic dyadic regret $R_b^{\mathrm{glob}}$ is eventually an exact rational polynomial of degree at most $N$ in $u = 2^{-b}$ per residue phase $b \bmod L$. Under uncapped free-budget allocation $\sum b_i = B$, dyadic coordinates lock identically to zero error ($h_i = 0$), optimal regret scales as $R_B^* = \Theta(2^{-B/d})$, the polynomial degree drops strictly to at most $d$, and optimal allocations can exhibit set-valued ties driven by identically zero difference polynomials.
-  \item \textbf{Arbitrary-$N$ Degree Sharpness (Proposition~\ref{prop:tightness}, Claim~\texttt{C2}).} For every $N \ge 3$, we construct an explicit $N$-player $2$-action game with unique interior equilibrium $p^* = (\tfrac{1}{3},\dots,\tfrac{1}{3})$, $|\det J| = 1$, and zero boundary equilibria whose exact even-precision regret is $R_b = \tfrac{2u}{9}(1-u)[1 + \tfrac{1}{2}(-u/3)^{N-2}]$, achieving non-zero $N$-th order coefficient $A_N = (-1)^{N-1}/3^N$.
-  \item \textbf{Arithmetic Equilibrium Selection (Theorem~\ref{thm:selection}, Claim~\texttt{C3}).} In multi-equilibrium games with quasi-strictly regular rational equilibria, free-budget optimization exponentially eliminates every equilibrium with $d_a > d_* = \min_a d_a$, locking boundary and dyadic coordinates. When a unique minimal-dimension equilibrium exists (Exp~5A, $d_* = 1$), an \emph{interior} equilibrium permanently monopolizes all global optima over a boundary $d=2$ equilibrium, with exact closed form $R_B^* = 2^{1-B}/3$ for all $B \ge 19$.
-  \item \textbf{Permanent Periodic Switching and Persistent Strategy Discontinuity (Theorem~\ref{thm:discontinuity}, Claims~\texttt{C4}, \texttt{C4b}).} When two equilibria share minimal dimension $d_* = 2$ with distinct arithmetic periods (period $2$ vs.\ period $6$ in $\Gamma_{\alpha=8}$), the global winner alternates permanently across $B \bmod 12$ for all $B \ge 60$, proving persistent macroscopic non-convergence of optimal quantized strategies.
-  \item \textbf{Certified Infinite-Tail Verification (Section~\ref{sec:cap}, Claim~\texttt{C5}).} We develop a $100\%$ exact \texttt{Fraction} computer-assisted proof pipeline (rational interval branch-and-bound, finite localization, Sturm root isolation) paired with a zero-shared-code independent verifier. All $6$ infinite-tail certificates pass verification ($6/6$ \texttt{ACCEPT}) and reject all $45/45$ injected adversarial mutations, reproducible in a single command (\texttt{python verify\_all\_artifacts.py --regenerate}, $42.4$\,s).
+  \item \textbf{Effective Dimension Expansion (Theorem~\ref{thm:effdim}, Claim~\texttt{C1}).} For a regular isolated interior equilibrium $p^*$ with $d$ non-dyadic coordinates, isotropic dyadic regret $R_b^{\mathrm{glob}}$ is eventually an exact rational polynomial of degree at most $N$ in $u = 2^{-b}$ per phase $b \bmod L$. Under uncapped budget allocation $\sum b_i = B$, dyadic coordinates lock identically to $h_i = 0$, $R_B^* = \Theta(2^{-B/d})$, the polynomial degree drops strictly to at most $d$, and optimal allocations can exhibit set-valued ties via identically zero difference polynomials.
+  \item \textbf{Arbitrary-$N$ Degree Sharpness (Proposition~\ref{prop:tightness}, Claim~\texttt{C2}).} For every $N \ge 3$, we construct an explicit $N$-player $2$-action game with unique interior equilibrium $p^* = (\tfrac{1}{3},\dots,\tfrac{1}{3})$, $|\det J| = 1$, and zero boundary equilibria whose exact even-precision regret is $R_b = \tfrac{2u}{9}(1-u)[1 + \tfrac{1}{2}(-u/3)^{N-2}]$, achieving $A_N = (-1)^{N-1}/3^N \neq 0$.
+  \item \textbf{Arithmetic Regret-Minimizing Selection (Theorem~\ref{thm:selection}, Claim~\texttt{C3}).} In multi-equilibrium games with quasi-strictly regular rational equilibria, joint regret-minimizing selection exponentially eliminates every equilibrium with $d_a > d_* = \min_a d_a$, locking boundary and dyadic coordinates. When $|\mathcal{E}_*| = 1$ (Exp~5A, $d_* = 1$), an \emph{interior} equilibrium permanently monopolizes all global optima over a boundary $d=2$ equilibrium, with exact closed form $R_B^* = 2^{1-B}/3$ for all $B \ge 19$.
+  \item \textbf{Permanent Periodic Switching and Persistent Strategy Discontinuity (Theorem~\ref{thm:discontinuity}, Claims~\texttt{C4}, \texttt{C4b}).} When two equilibria share minimal dimension $d_* = 2$ with distinct arithmetic periods (period $2$ vs.\ period $6$ in $\Gamma_{\alpha=8}$), the global winner alternates permanently across $B \bmod 12$ for all $B \ge 60$, with a hand-verifiable derivation for the adjacent switching phases $s = 9$ and $s = 10$.
+  \item \textbf{Certified Infinite-Tail Verification (Section~\ref{sec:cap}, Claim~\texttt{C5}).} We prove a Certificate Soundness proposition (Proposition~\ref{prop:soundness}) for our $100\%$ exact rational proof pipeline, audited by a zero-shared-code independent verifier ($6/6$ \texttt{ACCEPT}, $45/45$ mutations \texttt{REJECT}).
 \end{enumerate}
 
 % =============================================================================
-\section{Model, Precision Budgets, and Related Work}
+\section{Model, Notation, and Related Work}
 \label{sec:model}
 % =============================================================================
 
-\subsection{Dyadic Strategy Grids and Exact Nash Regret}
+\subsection{Dyadic Strategy Grids, Joint Regret Minimization, and Notation}
 Consider an $N$-player $2$-action normal-form game $\Gamma$ with rational payoff tensors $U_i : \{0,1\}^N \to \Q$ ($i \in \{0,\dots,N-1\}$). A mixed strategy profile is $x = (x_0,\dots,x_{N-1}) \in [0,1]^N$, where $x_i$ denotes the probability that player $i$ plays action $1$. Player $i$'s multilinear payoff difference between action $1$ and action $0$ is
 \[
 F_i(x_{-i}) := \mathbb{E}_{x_{-i}}[U_i(1, a_{-i}) - U_i(0, a_{-i})],
 \]
-which is multilinear of degree at most $N-1$ in $x_{-i}$. Player $i$'s exact unilateral deviation regret at $x$ is
-\[
-\reg_i(x) := \max\!\big(0,\ (1 - x_i) F_i(x_{-i}),\ -x_i F_i(x_{-i})\big),
-\]
-and the game-wide Nash regret is $R(x) := \max_{i \in \{0,\dots,N-1\}} \reg_i(x)$. A profile $x$ is an exact Nash equilibrium if and only if $R(x) = 0$.
+which is multilinear of degree at most $N-1$ in $x_{-i}$. Player $i$'s exact unilateral deviation regret at $x$ is $\reg_i(x) := \max(0,\, (1 - x_i) F_i(x_{-i}),\, -x_i F_i(x_{-i}))$, and the game-wide Nash regret is $R(x) := \max_{i \in \{0,\dots,N-1\}} \reg_i(x)$. A profile $x$ is an exact Nash equilibrium iff $R(x) = 0$.
 
-For a bit-precision vector $b = (b_0,\dots,b_{N-1}) \in \Z_{\ge 0}^N$, let $\Delta_{2^{b_i}} := \{k / 2^{b_i} : k \in \{0,\dots,2^{b_i}\}\}$ and $\mathcal{G}_b := \prod_{i=0}^{N-1} \Delta_{2^{b_i}}$. We study two optimization regimes without post-hoc payoff normalization:
-\begin{itemize}
-  \item \textbf{Isotropic precision ($b_i = b$)}: $R_b^{\mathrm{glob}} := \min_{x \in \mathcal{G}_{(b,\dots,b)}} R(x)$, with grid step $u = 2^{-b}$.
-  \item \textbf{Uncapped free-budget optimization}: for total budget $B \in \Z_{\ge 0}$,
-  \[
-  R_B^* := \min_{\substack{b \in \Z_{\ge 0}^N \\ \sum_{i=0}^{N-1} b_i = B}} \min_{x \in \mathcal{G}_b} R(x).
-  \]
-\end{itemize}
+For a bit-precision vector $b = (b_0,\dots,b_{N-1}) \in \Z_{\ge 0}^N$, let $\Delta_{2^{b_i}} := \{k / 2^{b_i} : k \in \{0,\dots,2^{b_i}\}\}$ and $\mathcal{G}_b := \prod_{i=0}^{N-1} \Delta_{2^{b_i}}$. Without post-hoc payoff normalization, we study isotropic precision $R_b^{\mathrm{glob}} := \min_{x \in \mathcal{G}_{(b,\dots,b)}} R(x)$ ($u = 2^{-b}$) and uncapped free-budget optimization:
+\[
+R_B^* := \min_{\substack{b \in \Z_{\ge 0}^N \\ \sum_{i=0}^{N-1} b_i = B}} \min_{x \in \mathcal{G}_b} R(x).
+\]
+
+\begin{remark}[Optimization Agent and Budget Interpretation]
+Minimizing $R_B^*$ is a \emph{joint regret-minimization} (central designer / benchmark) problem that identifies the closest quantized profile to Nash equilibrium under a total precision budget; it is distinct from a strategic meta-game in which players independently choose their own bit precisions. Throughout, we distinguish general \emph{equilibrium selection} from our operational notion of \emph{regret-minimizing selection} (the set of equilibria approached by $\arg\min R_B^*$). Moreover, $B = \sum_{i=0}^{N-1} b_i$ measures the total dyadic denominator precision budget and should not be conflated unconditionally with communication complexity, random-bit consumption, or memory footprint.
+\end{remark}
 
 \begin{definition}[Arithmetic Parameters of a Rational Equilibrium]
 \label{def:arith}
-Let $p^* \in [0,1]^N \cap \Q^N$ be a rational Nash equilibrium. Write each coordinate in lowest terms as $p_i^* = a_i / (2^{c_i} q_i)$ with $c_i \ge 0$ and $q_i \ge 1$ odd. Define:
-\begin{itemize}
-  \item the \emph{effective non-dyadic dimension} $d(p^*) := |\{i : q_i > 1\}|$;
-  \item the \emph{dyadic baseline cost} $C(p^*) := \sum_{q_i = 1} c_i$;
-  \item the \emph{universal period upper bound} $L(p^*) := \operatorname{lcm}_{q_i > 1} \ord_2(q_i)$ (with $L = 1$ if $d = 0$), where $\ord_2(q_i)$ is the multiplicative order of $2$ modulo $q_i$. The \emph{minimal period} $T_{\min}$ of the asymptotic regret expansion divides $L(p^*)$, and may be a proper divisor when symmetry or ties collapse phases.
-\end{itemize}
+Let $p^* \in [0,1]^N \cap \Q^N$ be a rational Nash equilibrium with coordinates in lowest terms $p_i^* = a_i / (2^{c_i} q_i)$, $c_i \ge 0$, $q_i \ge 1$ odd. Its arithmetic parameters are summarized in Table~\ref{tab:notation}.
 \end{definition}
 
+\begin{table}[t]
+\centering
+\caption{Summary of notation used throughout the paper.}
+\label{tab:notation}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{ll}
+\toprule
+Symbol & Definition \\
+\midrule
+$\Delta_{2^{b_i}}$, $\mathcal{G}_b$ & Dyadic grid $\{k/2^{b_i} : 0 \le k \le 2^{b_i}\}$ and product grid $\prod_{i=0}^{N-1} \Delta_{2^{b_i}}$ \\
+$B$, $b_i$ & Total precision budget $B = \sum_{i=0}^{N-1} b_i$ ($b_i \in \Z_{\ge 0}$) \\
+$d = d(p^*)$ & Effective non-dyadic dimension $|\{i : q_i > 1\}|$ where $p_i^* = a_i / (2^{c_i} q_i)$, $q_i$ odd \\
+$C = C(p^*)$ & Dyadic baseline cost $\sum_{q_i = 1} c_i$ (minimum bits to hit all dyadic coordinates exactly) \\
+$L$, $T_{\min}$ & Universal period upper bound $L = \operatorname{lcm}_{q_i > 1} \ord_2(q_i)$; minimal period $T_{\min} \mid L$ \\
+$m$, $r$, $\sigma$ & Free-budget quotient $m = \lfloor (B-C)/d \rfloor$, remainder $r = (B-C) \bmod d$, phase $\sigma = (m \bmod L, r)$ \\
+$u$, $\delta_{\mathrm{out}}$, $c_{\mathrm{loc}}$ & Scaling step $u = 2^{-b}$ or $2^{-m}$; outer lower bound $\delta_{\mathrm{out}} > 0$; local slope $R(x) \ge c_{\mathrm{loc}}\|x-p^*\|_\infty$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
 \subsection{Related Work}
-Our results sit at the intersection of five research streams but are not direct corollaries of existing theorems in any of them:
-\begin{enumerate}
-  \item \textbf{$k$-uniform approximate Nash equilibria}~\cite{althofer1994sparse,lipton2003playing,hemon2008approximate,babichenko2014simple}: Prior work studies worst-case existential bounds on support size $k$ over $1/k$-grids. Because $k$ is an arbitrary integer (e.g., $k=3$ hits $\tfrac{1}{3}$ with zero error), those bounds do not capture the dyadic arithmetic barrier ($2^b \not\equiv 0 \pmod{q_i}$), phase periodicity $b \bmod L$, or the effective resource dimension $d$.
-  \item \textbf{Games with limited randomness}~\cite{fortnow2011limited}: Studies bit-complexity bounds for approximating equilibria with coin flips, yielding coarse $O(2^{-b})$ upper bounds without exact multilinear higher-order expansions, joint budget allocation $\sum b_i = B$, or multi-equilibrium selection.
-  \item \textbf{Eventual quasi-polynomiality in parametric integer programming (PIP)}~\cite{eisenbrand2008parametric,calegari2011integer,nguyen2015short}: General PIP theorems establish non-constructive eventual quasi-polynomiality for \emph{linear} integer programs. Normal-form Nash regret $R(x)$ is globally non-convex and multilinear of degree $N$, and general PIP results provide neither explicit computable thresholds ($m_0, b_0, B_0$) nor our exact degree-$d$ bound and arbitrary-$N$ sharpness.
-  \item \textbf{Regular equilibria and perturbation bounds}~\cite{harsanyi1973oddness}: Harsanyi's regularity yields continuous first-order stability $\|x - p^*\| = \Theta(R(x))$ and predicts convergence under vanishing perturbations. On discrete dyadic lattices, first-order ties are broken by exact $2$nd- through $N$-th-order multilinear terms, and Theorem~\ref{thm:discontinuity} proves persistent macroscopic non-convergence despite $R_B^* \to 0$.
-  \item \textbf{Equilibrium selection}~\cite{harsanyi1988general,fpe2017optimal,solver2026selection}: Classical refinements (trembling-hand, risk dominance, entropic/Fokker--Planck selection) and solver-dependent selection either select a fixed equilibrium in the vanishing-noise limit or depend on algorithmic dynamics. Arithmetic equilibrium selection (Theorem~\ref{thm:selection}) depends purely on exact regret minimization and diophantine dimension $d_a$, while Theorem~\ref{thm:discontinuity} shows that no single equilibrium need be selected as $B \to \infty$.
-\end{enumerate}
+Table~\ref{tab:related} summarizes how our theorems differ structurally from five closely related lines of work. In particular, $k$-uniform approximate NE~\cite{althofer1994sparse,lipton2003playing,hemon2008approximate,babichenko2014simple} allow arbitrary integer denominators $k$ (so $k=3$ hits $\tfrac{1}{3}$ exactly) and give worst-case existential bounds rather than exact dyadic expansions. Limited randomness~\cite{fortnow2011limited} provides coarse $O(2^{-b})$ existence bounds without joint budget allocation or multi-equilibrium selection. Eventual quasi-polynomiality in parametric integer programming (PIP)~\cite{eisenbrand2008parametric,calegari2011integer,nguyen2015short} applies to linear objectives with a single integer parameter and is non-constructive, whereas normal-form regret $R(x)$ is multilinear (degree $N$), globally non-convex, minimax, and exponentially scaled ($q = 2^b$). Classical regularity~\cite{harsanyi1973oddness} predicts convergence under vanishing perturbations, in contrast to our persistent strategy discontinuity (Theorem~\ref{thm:discontinuity}). Finally, classical equilibrium selection~\cite{harsanyi1988general,fpe2017optimal,solver2026selection} relies on payoff perturbations, entropic regularization, or solver dynamics, whereas our selection is purely arithmetic.
+
+\begin{table}[t]
+\centering
+\caption{Theorem-level comparison with five primary literature streams.}
+\label{tab:related}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llll}
+\toprule
+Literature Stream & Setting & Prior Results & Why Our Claims Are Not Corollaries \\
+\midrule
+$k$-uniform NE~\cite{althofer1994sparse,lipton2003playing,hemon2008approximate,babichenko2014simple} & Arbitrary $1/k$-grid & Worst-case $k(\varepsilon)$ bounds & Arbitrary $k$ avoids dyadic barrier; no phase/degree-$d$ expansion \\
+Limited randomness~\cite{fortnow2011limited} & Coin-flip strategies & Coarse $O(2^{-b})$ existence & No joint budget $\sum b_i = B$, no higher-order terms or selection \\
+PIP / EQP~\cite{eisenbrand2008parametric,calegari2011integer,nguyen2015short} & Linear integer prog. & Non-constructive EQP in $t$ & Regret is multilinear degree-$N$, minimax, non-convex, $2^b$-scaled \\
+Regular equilibria~\cite{harsanyi1973oddness} & Smooth perturbations & First-order stability, conv. & Discrete lattice breaks 1st-order ties; Thm.~\ref{thm:discontinuity} is non-convergent \\
+Equilibrium selection~\cite{harsanyi1988general,fpe2017optimal,solver2026selection} & Refinements / dynamics & Fixed limit or solver basin & Purely arithmetic selection by $d_a$; permanent periodic switching \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
 
 % =============================================================================
 \section{Theorem 1: Effective Dimension Expansion}
@@ -146,6 +172,10 @@ Combining Lemmas~\ref{lem:outer}--\ref{lem:sturm} completes the proof of Theorem
 \paragraph{Certified Illustration (Exp~3A / 4B).}
 For the $3$-player game $F = (h_2(1+h_3), \tfrac{3}{4}h_3, -\tfrac{2}{5}h_1)$ at $p^* = (\tfrac{1}{3},\tfrac{1}{3},\tfrac{1}{3})$ ($d=3$), \path{cert_4B_part1} certifies for all even $m \ge m_0 = 6$ ($B = 3m$) that two distinct allocations and strategies---$(m,m,m)$ with $h = (-\tfrac{u}{3},-\tfrac{u}{3},-\tfrac{u}{3})$ and $(m-1,m+1,m)$ with $h = (+\tfrac{2u}{3},+\tfrac{u}{6},-\tfrac{u}{3})$---yield the \emph{identically equal} cubic polynomial $R_{3m}^* = \tfrac{u}{9} - \tfrac{4u^2}{27} + \tfrac{u^3}{27}$ ($98$ localized candidates, $42$ outer leaves). Changing only $p_3 = \tfrac{1}{2}$ ($d=2$, $B = 2m+1$), \path{cert_4B_part2} certifies for all even $m \ge m_0 = 6$ that $(m,m,1)$ with $h_3 = 0$ is uniquely optimal with $R_{2m+1}^* = \tfrac{u}{9} - \tfrac{u^2}{9}$ (cubic coefficient $C = 0$, strict degree drop $3 \to 2$).
 
+\begin{remark}[Complexity Scope and Separation from Equilibrium Computation]
+Lemma~\ref{lem:loc} provides a finite structural reduction for asymptotic certification, \emph{not} a polynomial-time algorithm: the period upper bound $L = \operatorname{lcm}_i \ord_2(q_i)$, stabilization thresholds ($b_0, m_0, B_0$), and candidate count $|\mathcal{C}_M|$ can grow exponentially in the input bit-length of the equilibrium denominators $q_i$. Furthermore, we strictly separate the computational cost of certifying the infinite tail \emph{given} an equilibrium list $\mathcal{E}$ from the worst-case complexity of enumerating all Nash equilibria from an arbitrary payoff tensor (which is $\mathsf{PPAD}$-hard in general).
+\end{remark}
+
 % =============================================================================
 \section{Proposition 1: Arbitrary-\texorpdfstring{$N$}{N} Degree Sharpness}
 \label{sec:tightness}
@@ -177,13 +207,13 @@ Table~\ref{tab:tightness} reports exact global dyadic verification for $N \in \{
 \input{tables/table2_tightness_4A.tex}
 
 % =============================================================================
-\section{Theorem 2: Arithmetic Equilibrium Selection}
+\section{Theorem 2: Arithmetic Regret-Minimizing Selection}
 \label{sec:thm2}
 % =============================================================================
 
 Consider an $N$-player $2$-action rational game $\Gamma$ with finitely many isolated rational Nash equilibria $\mathcal{E} = \{E_0,\dots,E_{K-1}\} \subset [0,1]^N \cap \Q^N$. We assume every $E_a \in \mathcal{E}$ is \emph{quasi-strictly regular}: (a) on its active mixed support $S_a = \{i : E_{a,i} \in (0,1)\}$, the restricted Jacobian $J_{S_a, S_a}(E_a)$ is non-singular; and (b) on every boundary coordinate $i \notin S_a$, strict complementarity holds ($F_i(E_a) < 0$ if $E_{a,i} = 0$, and $F_i(E_a) > 0$ if $E_{a,i} = 1$). Let $d_a := d(E_a)$, $d_* := \min_a d_a$, and $\mathcal{E}_* := \{E_a \in \mathcal{E} : d_a = d_*\}$.
 
-\begin{theorem}[Arithmetic Equilibrium Selection]
+\begin{theorem}[Arithmetic Regret-Minimizing Selection]
 \label{thm:selection}
 Under the quasi-strict regularity assumptions above, there exists a finite sufficient threshold $B_0$ such that for all uncapped budgets $B \ge B_0$:
 \begin{enumerate}
@@ -193,23 +223,28 @@ Under the quasi-strict regularity assumptions above, there exists a finite suffi
 \end{enumerate}
 \end{theorem}
 
+The proof decomposes cleanly into four independent lemmas.
+
+\begin{lemma}[Local Linear Regret Lower Bound]
+\label{lem:loclin}
+For every quasi-strictly regular equilibrium $E_a \in \mathcal{E}$, there exist a radius $r_a > 0$ and a constant $c_{\mathrm{loc}}^{(a)} > 0$ such that $R(x) \ge c_{\mathrm{loc}}^{(a)} \|x - E_a\|_\infty$ for all $x \in B_\infty(E_a, r_a) \cap [0,1]^N$.
+\end{lemma}
 \begin{proof}
-Choose pairwise disjoint boxes $B_\infty(E_a, r_a)$ on which each $E_a$ admits a local linear lower bound $R(x) \ge c_{\mathrm{loc}}^{(a)} \|x - E_a\|_\infty$ (for boundary coordinates with $E_{a,i} = 0$ and $F_i \le -c_i < 0$, $\reg_i(x) \ge c_i x_i$ combines with the support Jacobian $J_{S_a, S_a}$). Because $K := [0,1]^N \setminus \bigcup_a B_\infty(E_a, r_a)$ is compact and equilibrium-free, $\delta_{\mathrm{out}} := \min_{x \in K} R(x) > 0$. Once a constructive upper bound $R_{\mathrm{ub}}(B) \le K_{\mathrm{ub}} 2^{-B/d_*} < \delta_{\mathrm{out}}$ holds ($B \ge B_{\mathrm{outer}}$), part~(1) follows.
+For interior equilibria ($S_a = \{0,\dots,N-1\}$), this is Lemma~\ref{lem:loc}. For a boundary equilibrium with $E_{a,i} = 0$ ($i \notin S_a$), continuity and strict complementarity give $F_i(x) \le -c_i < 0$ on $B_\infty(E_a, r_a)$, so $\reg_i(x) = x_i (-F_i(x)) \ge c_i x_i$ and hence $|x_i - E_{a,i}| \le R(x) / c_i$ (symmetrically for $E_{a,i} = 1$). On the mixed support $S_a$, expanding $F_{S_a}(E_a + h) = J_{S_a, S_a} h_{S_a} + J_{S_a, S_a^c} h_{S_a^c} + Q_{S_a}(h)$ and inverting $J_{S_a, S_a}$ bounds $\|h_{S_a}\|_\infty$ linearly by $R(x)$ and $\|h_{S_a^c}\|_\infty \le (\max_{i \notin S_a} c_i^{-1}) R(x)$, yielding $c_{\mathrm{loc}}^{(a)} > 0$.
+\end{proof}
 
-We separate the remaining proof into three independent lemmas:
-
-\begin{lemma}[Boundary and Dyadic Coordinate Locking]
+\begin{lemma}[Boundary and Dyadic Support Locking]
 \label{lem:lock}
-If $E_a \in \mathcal{E}_*$ has a boundary coordinate $E_{a,i} = 0$ with $F_i(x) \le -c_i < 0$ on $B_\infty(E_a, r_a)$, any grid point $x \in \mathcal{G}_b \cap B_\infty(E_a, r_a)$ with $x_i > 0$ satisfies $x_i \ge 2^{-b_i}$, so $R(x) \ge c_i 2^{-b_i}$. Multiplying this with the $d_a$ non-dyadic bounds $R(x) \ge (c_{\mathrm{loc}}^{(a)} / q_j) 2^{-b_j}$ yields
+Suppose $R_{\mathrm{ub}}(B) \le K_{\mathrm{ub}} 2^{-B/d_*}$ holds for $B \ge B_{\mathrm{outer}}$. If $E_a \in \mathcal{E}_*$ has a boundary coordinate $E_{a,i} = 0$ with $F_i(x) \le -c_i < 0$ on $B_\infty(E_a, r_a)$, any grid point $x \in \mathcal{G}_b \cap B_\infty(E_a, r_a)$ with $x_i > 0$ satisfies $x_i \ge 2^{-b_i}$, so $R(x) \ge c_i 2^{-b_i}$. Multiplying this with the $d_a$ non-dyadic bounds $R(x) \ge (c_{\mathrm{loc}}^{(a)} / q_j) 2^{-b_j}$ yields
 \[
 R(x)^{d_a + 1} \ge \frac{c_i (c_{\mathrm{loc}}^{(a)})^{d_a}}{\prod_{j \in \mathrm{nd}(a)} q_j} \, 2^{-B}.
 \]
-Because $d_a + 1 > d_*$, raising $R_{\mathrm{ub}}(B)$ to power $d_a + 1$ gives an exact integer-power threshold $B_{\mathrm{bnd}}$ beyond which $x_i > 0$ is impossible, locking $x_i = 0$ ($b_i = 0$). Identically, any dyadic interior coordinate locks to $h_i = 0$ for all $B \ge B_{\mathrm{dyad}}$.
+Because $d_a + 1 > d_*$, comparing $R(x)^{d_a + 1}$ against $R_{\mathrm{ub}}(B)^{d_a + 1}$ yields an exact integer-power threshold $B_{\mathrm{bnd}}$ beyond which $x_i > 0$ is impossible, locking $x_i = 0$ ($b_i = 0$). Identically, any dyadic interior coordinate locks to $h_i = 0$ for all $B \ge B_{\mathrm{dyad}}$.
 \end{lemma}
 
 \begin{lemma}[Cross-Dimension Exponential Elimination]
 \label{lem:crossdim}
-For any $E_a$ with $d_a > d_*$ non-dyadic coordinates of odd denominators $q_j$, multiplying $R(x) \ge (c_{\mathrm{loc}}^{(a)} / q_j) 2^{-b_j}$ over $j \in \mathrm{nd}(a)$ (using $\sum_{j \in \mathrm{nd}(a)} b_j \le B$) gives
+For any $E_a$ with $d_a > d_*$ non-dyadic coordinates of odd denominators $q_j$, multiplying Lemma~\ref{lem:loclin}'s bound $R(x) \ge (c_{\mathrm{loc}}^{(a)} / q_j) 2^{-b_j}$ over $j \in \mathrm{nd}(a)$ (using $\sum_{j \in \mathrm{nd}(a)} b_j \le B$) gives
 \[
 R(x)^{d_a} \ge \frac{(c_{\mathrm{loc}}^{(a)})^{d_a}}{\prod_{j \in \mathrm{nd}(a)} q_j} \, 2^{-B}.
 \]
@@ -221,17 +256,18 @@ Comparing $R(x)^{d_a d_*}$ against $R_{\mathrm{ub}}(B)^{d_a d_*}$ yields an expl
 For each phase $s = B \bmod (d_* L_*)$ with $m = \lfloor B / d_* \rfloor$ and $u = 2^{-m}$, Lemma~\ref{lem:lock} locks all boundary and dyadic coordinates of every $E_a \in \mathcal{E}_*$. Applying Theorem~\ref{thm:effdim} within each locked $d_*$-dimensional subspace determines the exact minimum polynomial $P_{s, E_a}^*(u)$ on $(0, u_{\mathrm{cert}}]$; Sturm comparison across $E_a \in \mathcal{E}_*$ then fixes the permanent phase-$s$ winner set for all $B \ge B_0$.
 \end{lemma}
 
-Taking $B_0 = \max(B_{\mathrm{outer}}, B_{\mathrm{bnd}}, B_{\mathrm{dyad}}, B_{\mathrm{elim}}, B_{\mathrm{sturm}})$ completes the proof.
+\begin{proof}[Proof of Theorem~\ref{thm:selection}]
+Choose pairwise disjoint boxes $B_\infty(E_a, r_a)$ via Lemma~\ref{lem:loclin}, and let $K$ be the compact complement $[0,1]^N \setminus \bigcup_a B_\infty(E_a, r_a)$. Because $K$ is equilibrium-free, $\delta_{\mathrm{out}} := \min_{x \in K} R(x) > 0$, so $R_{\mathrm{ub}}(B) < \delta_{\mathrm{out}}$ for $B \ge B_{\mathrm{outer}}$ yields part~(1). Lemmas~\ref{lem:lock}--\ref{lem:samedim} then establish parts~(2)--(3) for all $B \ge B_0 := \max(B_{\mathrm{outer}}, \allowbreak B_{\mathrm{bnd}}, \allowbreak B_{\mathrm{dyad}}, \allowbreak B_{\mathrm{elim}}, \allowbreak B_{\mathrm{sturm}})$.
 \end{proof}
 
 \paragraph{Certified Examples (Exp~5A and Exp~5B).}
-In \textbf{Exp~5A}, $F_1 = y - (\tfrac{1}{3} + \tfrac{z}{4})$, $F_2 = \tfrac{1}{3} + \tfrac{z}{3} - x$, $F_3 = -(x - \tfrac{1}{2})(y - \tfrac{29}{60})$ has three equilibria: boundary $E_0 = (\tfrac{1}{3},\tfrac{1}{3},0)$ ($d=2$, $F_3(E_0) = -\tfrac{1}{40}$), interior $E_1 = (\tfrac{1}{2},\tfrac{11}{24},\tfrac{1}{2})$ ($d=1$), and interior $E_2 = (\tfrac{8}{15},\tfrac{29}{60},\tfrac{3}{5})$ ($d=3$). Certificate \texttt{cert\_6B\_5A} certifies for all $B \ge B_0 = 19$ that the interior $d_* = 1$ equilibrium $E_1$ permanently monopolizes all global optima with exact closed form $R_B^* = 2^{1-B}/3$ (and direct search confirms $E_1$ already dominates from $B = 6$).
+In \textbf{Exp~5A}, $F_1 = y - (\tfrac{1}{3} + \tfrac{z}{4})$, $F_2 = \tfrac{1}{3} + \tfrac{z}{3} - x$, $F_3 = -(x - \tfrac{1}{2})(y - \tfrac{29}{60})$ has three equilibria: boundary $E_0 = (\tfrac{1}{3},\tfrac{1}{3},0)$ ($d=2$, $F_3(E_0) = -\tfrac{1}{40}$), interior $E_1 = (\tfrac{1}{2},\tfrac{11}{24},\tfrac{1}{2})$ ($d=1$), and interior $E_2 = (\tfrac{8}{15},\tfrac{29}{60},\tfrac{3}{5})$ ($d=3$). Certificate \texttt{cert\_\allowbreak 6B\_\allowbreak 5A} certifies for all $B \ge B_0 = 19$ that the interior $d_* = 1$ equilibrium $E_1$ permanently monopolizes all global optima with exact closed form $R_B^* = 2^{1-B}/3$ (direct search confirms $E_1$ already dominates from $B = 6$).
 
-In \textbf{Exp~5B} ($\alpha = 1$), replacing $F_3$ by $-(x - \tfrac{4}{9})(y - \tfrac{1}{2})$ yields $E_0 = (\tfrac{1}{3},\tfrac{1}{3},0)$ ($d=2$, period $2$), $E_1 = (\tfrac{4}{9},\tfrac{5}{12},\tfrac{1}{3})$ ($d=3$), and $E_2 = (\tfrac{5}{9},\tfrac{1}{2},\tfrac{2}{3})$ ($d=2$, period $6$). As shown in Figure~\ref{fig:crossover}, the $d=3$ equilibrium $E_1$ leads at low budgets $B = 6\dots 14$ before $E_2$ overtakes it at $B = 15$; certificate \texttt{cert\_6B\_5B\_alpha1} certifies that for all $B \ge B_0 = 53$, $E_2$ strictly beats both $E_0$ and $E_1$ across all $12$ phases $B \bmod 12$.
+In \textbf{Exp~5B} ($\alpha = 1$), replacing $F_3$ by $-(x - \tfrac{4}{9})(y - \tfrac{1}{2})$ yields $E_0 = (\tfrac{1}{3},\tfrac{1}{3},0)$ ($d=2$, period $2$), $E_1 = (\tfrac{4}{9},\tfrac{5}{12},\tfrac{1}{3})$ ($d=3$), and $E_2 = (\tfrac{5}{9},\tfrac{1}{2},\tfrac{2}{3})$ ($d=2$, period $6$). As shown in Figure~\ref{fig:crossover}, $E_1$ ($d=3$) leads at low budgets $B = 6\dots 14$ before $E_2$ ($d=2$) overtakes it at $B = 15$; certificate \texttt{cert\_\allowbreak 6B\_\allowbreak 5B\_\allowbreak alpha1} certifies that for all $B \ge B_0 = 53$, $E_2$ strictly beats both $E_0$ and $E_1$ across all $12$ phases $B \bmod 12$.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.88\textwidth]{figures/fig1_crossover_5B.pdf}
+\includegraphics[width=0.92\textwidth]{figures/fig1_crossover_5B.pdf}
 \caption{Pre-asymptotic crossover and exponential separation in Exp~5B ($\alpha = 1$, $B = 6 \dots 26$). The $d=3$ interior equilibrium $E_1$ leads for $B \le 14$, after which $E_2$ ($d=2$) overtakes it and permanently dominates all $12$ phases (certified for all $B \ge B_0 = 53$ by \texttt{cert\_6B\_5B\_alpha1}).}
 \label{fig:crossover}
 \end{figure}
@@ -247,22 +283,19 @@ F_1(y,z) &= 8\!\left(y - \frac{1}{3} - \frac{z}{4}\right), &
 F_2(x,z) &= \frac{1}{3} + \frac{z}{3} - x, \\
 F_3(x,y) &= -\!\left(x - \frac{4}{9}\right)\!\left(y - \frac{1}{2}\right).
 \end{align*}
-\begin{remark}[Fixed-Game Scope]
-Scaling $F_1$ by $\alpha = 8$ preserves the Nash equilibrium set $\{E_0, E_1, E_2\}$ while altering player~$0$'s relative weight inside $R(x) = \max_i \reg_i(x)$. Theorem~\ref{thm:discontinuity} is therefore stated strictly as an intrinsic property of the fixed single game $\Gamma_{\alpha=8}$, not as a strategic-equivalence invariant across arbitrary positive rescalings.
-\end{remark}
 
 \begin{theorem}[Permanent Periodic Switching and Persistent Strategy Discontinuity]
 \label{thm:discontinuity}
 In the fixed game $\Gamma_{\alpha=8}$, there exists a certified sufficient threshold $B_0 = 60$ (\path{cert_6B_6A_alpha8}) such that for \emph{every} sequence of global optimal dyadic strategies $\{x_B^*\}_{B \ge 1}$ (independent of tie-breaking):
 \begin{enumerate}
   \item $R_B^* = \Theta(2^{-B/2}) \to 0$ as $B \to \infty$.
-  \item For every $B \ge B_0 = 60$, if $B \equiv 9 \pmod{12}$ then the entire set of global optimal strategies is contained in $B_\infty(E_0, r_0)$ ($E_0$ is the unique winning equilibrium, with leading ratio $A_1(E_2)/A_1(E_0) = \tfrac{5}{3} > 1$), whereas if $B \not\equiv 9 \pmod{12}$ then every global optimal strategy lies in $B_\infty(E_2, r_2)$ ($E_2$ is the unique winning equilibrium).
-  \item Every global optimal strategy sequence fails to converge, exhibiting a persistent macroscopic jump:
+  \item For every $B \ge B_0 = 60$, if $B \equiv 9 \pmod{12}$ then the entire set of global optimal strategies is contained in $B_\infty(E_0, r_0)$ ($E_0$ is the unique winning equilibrium, with $A_1(E_2)/A_1(E_0) = \tfrac{5}{3} > 1$), whereas if $B \not\equiv 9 \pmod{12}$ then every global optimal strategy lies in $B_\infty(E_2, r_2)$ ($E_2$ is the unique winning equilibrium).
+  \item In particular, along the adjacent budget phases $B = 12k + 9$ and $B + 1 = 12k + 10$,
   \begin{align*}
   \lim_{k \to \infty} x_{12k + 9}^* &= E_0 = \left(\frac{1}{3}, \frac{1}{3}, 0\right), \\
-  \lim_{k \to \infty} x_{12k + s}^* &= E_2 = \left(\frac{5}{9}, \frac{1}{2}, \frac{2}{3}\right) \qquad (\forall\, s \in \{0,\dots,11\} \setminus \{9\}),
+  \lim_{k \to \infty} x_{12k + 10}^* &= E_2 = \left(\frac{5}{9}, \frac{1}{2}, \frac{2}{3}\right),
   \end{align*}
-  and consequently
+  and consequently a single additional bit of precision forces a persistent macroscopic jump:
   \[
   \limsup_{B \to \infty} \|x_{B+1}^* - x_B^*\|_\infty = \|E_0 - E_2\|_\infty = \frac{2}{3}.
   \]
@@ -270,37 +303,61 @@ In the fixed game $\Gamma_{\alpha=8}$, there exists a certified sufficient thres
 \end{theorem}
 
 \begin{proof}
-Certificate \path{cert_6B_6A_alpha8} verifies all hypotheses of Theorem~\ref{thm:selection} for $\Gamma_{\alpha=8}$ with $r_0 = \tfrac{1}{32}$, $r_1 = r_2 = \tfrac{1}{64}$, certified outer lower bound $\delta_{\mathrm{out}} = \tfrac{7973}{113246208} > 0$ ($277$ disjoint leaves), and sufficient threshold $B_0 = 60$ (strictly exceeding $B_{\mathrm{outer}}$, $B_{\mathrm{bnd}}$, $B_{\mathrm{dyad}}$, $B_{\mathrm{elim}}$, and $B_{\mathrm{sturm}}$). Across all $12$ phases $s = B \bmod 12$ (Table~\ref{tab:phases12} and Figure~\ref{fig:switching}), Sturm root isolation on $(0, 2^{-30}]$ proves $P_{9, E_2}^*(u) - P_{9, E_0}^*(u) > 0$ (leading terms $\tfrac{10}{27}u > \tfrac{2}{9}u$, ratio $\tfrac{5}{3}$) and $P_{s, E_0}^*(u) - P_{s, E_2}^*(u) > 0$ for every $s \neq 9$.
+Certificate \path{cert_6B_6A_alpha8} verifies all hypotheses of Theorem~\ref{thm:selection} for $\Gamma_{\alpha=8}$ with $r_0 = \tfrac{1}{32}$, $r_1 = r_2 = \tfrac{1}{64}$, certified outer lower bound $\delta_{\mathrm{out}} = \tfrac{7973}{113246208} > 0$ ($277$ disjoint leaves), and sufficient threshold $B_0 = 60$. Across all $12$ phases $s = B \bmod 12$ (Table~\ref{tab:phases12} and Figure~\ref{fig:switching}), Sturm root isolation on $(0, 2^{-30}]$ proves $P_{9, E_2}^*(u) - P_{9, E_0}^*(u) > 0$ and $P_{s, E_0}^*(u) - P_{s, E_2}^*(u) > 0$ for every $s \neq 9$.
 
-Because every point outside $\bigcup_{a=0}^2 B_\infty(E_a, r_a)$ has regret at least $\delta_{\mathrm{out}} > R_B^*$, every point in $B_\infty(E_1, r_1)$ is strictly eliminated by Lemma~\ref{lem:crossdim}, and the losing $d_* = 2$ equilibrium box is strictly beaten by Lemma~\ref{lem:samedim}, the \emph{entire} set of global optimal strategies at any $B \ge 60$ is contained in $B_\infty(E_0, r_0)$ when $B \equiv 9 \pmod{12}$ and in $B_\infty(E_2, r_2)$ when $B \not\equiv 9 \pmod{12}$. Hence, for \emph{any} choice of global optimizers $\{x_B^*\}$ regardless of tie-breaking, the local linear lower bounds $c_{\mathrm{loc}}^{(E_0)}, c_{\mathrm{loc}}^{(E_2)} > 0$ give $\|x_{12k+9}^* - E_0\|_\infty \le R_{12k+9}^* / c_{\mathrm{loc}}^{(E_0)} = O(2^{-6k}) \to 0$ and $\|x_{12k+s}^* - E_2\|_\infty \le R_{12k+s}^* / c_{\mathrm{loc}}^{(E_2)} = O(2^{-6k}) \to 0$ for all $s \neq 9$. By the triangle inequality, $\|x_{12k+10}^* - x_{12k+9}^*\|_\infty \to \|E_2 - E_0\|_\infty = \max(|\tfrac{5}{9}-\tfrac{1}{3}|, |\tfrac{1}{2}-\tfrac{1}{3}|, |\tfrac{2}{3}-0|) = \tfrac{2}{3}$, while every consecutive pair $(x_B^*, x_{B+1}^*)$ has $\ell_\infty$-distance converging to either $0$ or $\tfrac{2}{3}$. Thus $\limsup_{B \to \infty} \|x_{B+1}^* - x_B^*\|_\infty = \tfrac{2}{3}$.
+Because every point outside $\bigcup_{a=0}^2 B_\infty(E_a, r_a)$ has regret $\ge \delta_{\mathrm{out}} > R_B^*$, every point in $B_\infty(E_1, r_1)$ is strictly eliminated by Lemma~\ref{lem:crossdim}, and the losing $d_* = 2$ box is strictly beaten by Lemma~\ref{lem:samedim}, the \emph{entire} set of global optimal strategies at any $B \ge 60$ is contained in $B_\infty(E_0, r_0)$ when $B \equiv 9 \pmod{12}$ and in $B_\infty(E_2, r_2)$ when $B \not\equiv 9 \pmod{12}$. Hence, for \emph{any} choice of global optimizers $\{x_B^*\}$ regardless of tie-breaking, Lemma~\ref{lem:loclin} gives $\|x_{12k+9}^* - E_0\|_\infty \le R_{12k+9}^* / c_{\mathrm{loc}}^{(E_0)} = O(2^{-6k}) \to 0$ and $\|x_{12k+s}^* - E_2\|_\infty \le R_{12k+s}^* / c_{\mathrm{loc}}^{(E_2)} = O(2^{-6k}) \to 0$ for all $s \neq 9$. By the triangle inequality, $\|x_{12k+10}^* - x_{12k+9}^*\|_\infty \to \|E_2 - E_0\|_\infty = \max(|\tfrac{5}{9}-\tfrac{1}{3}|, |\tfrac{1}{2}-\tfrac{1}{3}|, |\tfrac{2}{3}-0|) = \tfrac{2}{3}$, while every consecutive pair $(x_B^*, x_{B+1}^*)$ has $\ell_\infty$-distance converging to either $0$ or $\tfrac{2}{3}$. Thus $\limsup_{B \to \infty} \|x_{B+1}^* - x_B^*\|_\infty = \tfrac{2}{3}$.
 \end{proof}
 
-\begin{remark}[Pre-Asymptotic vs.\ Global Onset]
-In direct finite-$B$ search ($B = 15 \dots 30$), at $B = 21$ ($21 \bmod 12 = 9$) the local reversal between $E_0$ and $E_2$ already occurs ($R_{21, E_0}^* = \tfrac{57}{262144} < R_{21, E_2}^* = \tfrac{569}{1572864}$, ratio $\tfrac{569}{342} \approx 1.6637$), while the pre-asymptotic $d=3$ equilibrium $E_1$ ($\tfrac{3625}{18874368}$) still barely leads globally. Global sole-winner switching between $E_0$ and $E_2$ is certified for all $B \ge B_0 = 60$ (e.g., $B = 69, 81, 93, \dots$). Note that $B_0 = 19, 53, 60$ are certified sufficient thresholds, not claimed minimal onset thresholds.
+\paragraph{Hand-Verifiable Derivation for the Adjacent Switching Phases ($s = 9$ and $s = 10$).}
+To let the reader verify the switching mechanism without code, write $B = 2m + r$ ($u = 2^{-m}$) and evaluate the locked subspaces $E_0$ ($z = 0$, $b_0 + b_1 = 2m + r$) and $E_2$ ($y = \tfrac{1}{2}$, $b_1 = 1$, $b_0 + b_2 = 2m + r - 1$):
+\begin{itemize}
+  \item \textbf{Phase $s = 9$ ($m \equiv 4 \pmod 6$, $r = 1$):} At $E_0$, allocation $(\Delta b_0, \Delta b_1) = (-1, +2)$ yields $h = (+\tfrac{2}{3}u, -\tfrac{1}{12}u, 0)$, giving $F_1 = 8 h_1 = -\tfrac{2}{3}u < 0$ and $\reg_0 = (\tfrac{1}{3} + \tfrac{2}{3}u)\tfrac{2}{3}u = \tfrac{2}{9}u + \tfrac{4}{9}u^2$ (dominating $\reg_1 = \tfrac{2}{9}u - \tfrac{1}{18}u^2$), so $P_{9, E_0}^*(u) = \tfrac{2}{9}u + \tfrac{4}{9}u^2$. At $E_2$, $(\Delta b_0, \Delta b_2) = (0, 0)$ yields $h = (+\tfrac{1}{9}u, 0, +\tfrac{1}{3}u)$, giving $F_1 = -2 h_2 = -\tfrac{2}{3}u < 0$, $F_2 = \tfrac{1}{3}h_2 - h_0 = 0$, and $P_{9, E_2}^*(u) = (\tfrac{5}{9} + \tfrac{1}{9}u)\tfrac{2}{3}u = \tfrac{10}{27}u + \tfrac{2}{27}u^2$. Hence $A_1(E_2) / A_1(E_0) = \tfrac{10/27}{2/9} = \mathbf{\tfrac{5}{3} > 1}$, so $E_0$ strictly wins.
+  \item \textbf{Phase $s = 10$ ($m \equiv 5 \pmod 6$, $r = 0$):} At $E_0$, $(\Delta b_0, \Delta b_1) = (-1, +1)$ yields $h = (-\tfrac{2}{3}u, -\tfrac{1}{6}u, 0)$, giving $F_2 = +\tfrac{2}{3}u > 0$ and $P_{10, E_0}^*(u) = \reg_1 = (\tfrac{2}{3} + \tfrac{1}{6}u)\tfrac{2}{3}u = \tfrac{4}{9}u + \tfrac{1}{9}u^2$ (tying $(\Delta b_0, \Delta b_1) = (-2, +2)$). At $E_2$, $(\Delta b_0, \Delta b_2) = (-1, 0)$ yields $h = (+\tfrac{2}{9}u, 0, -\tfrac{1}{3}u)$, giving $F_1 = +\tfrac{2}{3}u > 0$ and $P_{10, E_2}^*(u) = \reg_0 = (\tfrac{4}{9} - \tfrac{2}{9}u)\tfrac{2}{3}u = \tfrac{8}{27}u - \tfrac{4}{27}u^2$ (dominating $\reg_1 = \tfrac{1}{6}u$). Hence $A_1(E_2) / A_1(E_0) = \tfrac{8/27}{4/9} = \mathbf{\tfrac{2}{3} < 1}$, so $E_2$ strictly wins.
+\end{itemize}
+All four polynomials match \path{cert_6B_6A_alpha8.json} identically.
+
+\begin{remark}[Non-Invariance under Positive Payoff Rescaling and Pre-Asymptotic Onset]
+Scaling $F_1$ by $\alpha = 8$ preserves the Nash equilibrium set $\{E_0, E_1, E_2\}$ and every equilibrium's effective dimension $d_a$, but alters player~$0$'s relative weight inside $R(x) = \max_i \reg_i(x)$. Consequently, while cross-dimension selection ($d_a > d_*$ elimination) is invariant under positive affine payoff rescalings, same-dimension ($d_*$) phase-wise winners are \emph{not} invariant under positive rescaling (comparing $\alpha = 1$ vs.\ $\alpha = 8$ in Table~\ref{tab:phases12}). Theorem~\ref{thm:discontinuity} is therefore strictly a structural theorem about the fixed single game $\Gamma_{\alpha=8}$. Furthermore, at $B = 21$ ($21 \bmod 12 = 9$), $E_0$ already beats $E_2$ locally ($R_{21, E_0}^* = \tfrac{57}{262144} < R_{21, E_2}^* = \tfrac{569}{1572864}$, ratio $\tfrac{569}{342} \approx 1.6637$), while the pre-asymptotic $d=3$ equilibrium $E_1$ ($\tfrac{3625}{18874368}$) still leads globally; global sole-winner switching is certified for all $B \ge B_0 = 60$ (e.g., $B = 69, 81, \dots$), where $B_0 = 19, 53, 60$ are certified sufficient thresholds rather than claimed minimal onset thresholds.
 \end{remark}
 
 \input{tables/table3_phase_switching.tex}
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.88\textwidth]{figures/fig2_periodic_switching_6A.pdf}
-\caption{Exact infinite-budget leading coefficient ratio $A_1(E_2)/A_1(E_0)$ across all $12$ residue phases $s = B \bmod 12$ in $\Gamma_{\alpha=8}$ (certified for all $B \ge B_0 = 60$). Phase $s = 9$ uniquely crosses the switching threshold ($5/3 > 1$), giving $E_0$ permanent sole victory while $E_2$ wins the other $11$ phases.}
+\includegraphics[width=0.92\textwidth]{figures/fig2_periodic_switching_6A.pdf}
+\caption{Exact infinite-budget leading coefficient ratio $A_1(E_2)/A_1(E_0)$ across all $12$ residue phases $s = B \bmod 12$ in $\Gamma_{\alpha=8}$ (certified for all $B \ge B_0 = 60$). Phase $s = 9$ (hatched) uniquely crosses $1$ ($5/3 > 1$), giving $E_0$ permanent sole victory while $E_2$ wins the other $11$ phases.}
 \label{fig:switching}
 \end{figure}
 
 % =============================================================================
-\section{Computer-Assisted Infinite-Tail Certification and Independent Verification}
+\section{Computer-Assisted Infinite-Tail Certification and Verification}
 \label{sec:cap}
 % =============================================================================
 
-Every infinite-precision and infinite-budget claim in this paper is backed by a self-contained JSON certificate generated using $100\%$ exact integer and \texttt{fractions.\allowbreak Fraction} arithmetic (zero floating-point comparisons, zero \texttt{assert} statements across all Python files). Each certificate records four stages: (1) a pairwise interior-disjoint rational leaf covering of the outer region whose exact volume equals $1 - \sum_a \operatorname{vol}(B_\infty(E_a, r_a))$ and whose multilinear corner enclosures certify $\delta_{\mathrm{out}} > 0$; (2) explicit localization constants, allocation bounds, and exact integer-power elimination thresholds; (3) exact candidate difference polynomials certified positive on $(0, u_{\mathrm{cert}}]$ via rational Sturm sequences (or identically zero for set-valued ties); and (4) below-threshold exact global search via vectorized integer convex binary search.
+Every infinite-precision and infinite-budget claim in this paper is backed by a self-contained JSON certificate computed in $100\%$ exact integer and \texttt{fractions.\allowbreak Fraction} arithmetic (zero floating-point comparisons). Rather than relying on the certifier's implementation, we separate certificate \emph{generation} from \emph{independent verification} via \texttt{src/\allowbreak independent\_\allowbreak verifier.py} (standard library only, sharing zero code with any solver or certifier).
 
-\paragraph{Zero-Shared-Code Independent Verifier and Scope of Assurance.}
-To guard against implementation bugs in our certifiers, \texttt{src/independent\_verifier.py} is written using only the Python standard library and shares \emph{zero code} with any solver or certifier. It independently verifies leaf volume sums, pairwise disjointness via exact rational sweep-line, leaf lower-bound recomputation, localization constants, candidate-set completeness, polynomial reconstruction, and independent Sturm root counts. As summarized in Table~\ref{tab:certificates}, all $6/6$ certificates are accepted and all $45/45$ injected adversarial mutations (dropping leaves, inflating $\delta_{\mathrm{out}}$, shifting shared faces, dropping ties/candidates, flipping polynomial signs, swapping active branches, tampering thresholds) are rejected with $0$ false accepts. We distinguish \emph{implementation bugs} (eliminated by zero-shared-code re-verification and mutation testing) from \emph{common-specification bugs} (mitigated by publishing the exact mathematical definitions and human-readable proofs alongside the certificates), as well as \emph{internal reproducibility} from \emph{external reproducibility}: a single command,
+\begin{proposition}[Certificate Soundness]
+\label{prop:soundness}
+Suppose a certificate $\mathcal{C}$ is accepted (\texttt{ACCEPT}) by the independent verifier, confirming all four exact rational conditions:
+\begin{enumerate}
+  \item \textbf{Outer covering:} the listed outer leaves are pairwise interior-disjoint, disjoint from the interiors of $B_\infty(E_a, r_a)$, have total volume equal to $1 - \sum_a \operatorname{vol}(B_\infty(E_a, r_a))$, and each leaf's independently recomputed multilinear corner lower bound is at least $\delta_{\mathrm{out}} > 0$;
+  \item \textbf{Localization and completeness:} all local linear lower bounds $c_{\mathrm{loc}}^{(a)}$, off-support bounds $c_i$, exact integer-power elimination/locking thresholds, and the finite localized candidate set are independently recomputed with zero omitted candidates;
+  \item \textbf{Exact tie separation:} every claimed winning tie has difference polynomial identically equal to $0$;
+  \item \textbf{Sturm root isolation:} every claimed dominance and competitor difference polynomial is independently reconstructed from the payoff tensors and verified strictly positive on $(0, u_{\mathrm{cert}}]$ via exact rational Sturm sign variations ($V(0) - V(u_{\mathrm{cert}}) = 0$ and $D(u_{\mathrm{cert}}) > 0$).
+\end{enumerate}
+Then the corresponding infinite-tail theorem ($b \ge b_0$, $m \ge m_0$, or $B \ge B_0$) holds mathematically for the \emph{entire} set of global optimal strategies.
+\end{proposition}
+
+\begin{proof}
+Condition~(1) implies $R(x) \ge \delta_{\mathrm{out}}$ on $K = [0,1]^N \setminus \bigcup_a B_\infty(E_a, r_a)$ since a multilinear function attains its exact extrema at box corners. Condition~(2) guarantees that at the certified threshold, $R_{\mathrm{ub}} < \delta_{\mathrm{out}}$, high-dimension equilibria and unlocked boundary/dyadic deviations are strictly eliminated by Lemmas~\ref{lem:lock}--\ref{lem:crossdim}, and every surviving global minimizer belongs to the finite candidate set. Conditions~(3)--(4) certify via Sturm's theorem that no positive real root lies in $(0, u_{\mathrm{cert}}]$, so the winning polynomial strictly dominates all non-tied candidates and ties identically with all claimed ties for every precision above the threshold.
+\end{proof}
+
+\paragraph{Trust Boundary and External Reproducibility.}
+Zero-shared-code re-verification and adversarial mutation testing ($6/6$ \texttt{ACCEPT} and $45/45$ mutations \texttt{REJECT}, Table~\ref{tab:certificates}) eliminate implementation bugs and floating-point rounding errors. Potential \emph{common-specification bugs} are addressed separately by Proposition~\ref{prop:soundness} and the hand-verifiable derivation in Section~\ref{sec:thm3}. External reviewers can reproduce all certificates, independent checks, mutation rejections, SHA-256 hashes (\texttt{results/\allowbreak artifact\_\allowbreak manifest\_\allowbreak sha256.json}), and auto-generated paper tables with a single command:
 \begin{center}
 \texttt{python verify\_all\_artifacts.py --regenerate}
 \end{center}
-runs all $19$ unit tests, regenerates all $6$ certificates from scratch with exact equality, runs the independent verifier and all $45$ mutations, verifies the $29$-file SHA-256 manifest (\texttt{results/\allowbreak artifact\_\allowbreak manifest\_\allowbreak sha256.json}), and auto-generates all paper tables in $42.4$\,s.
+Engineering and runtime details are documented in Appendix~\ref{app:env}.
 
 \input{tables/table1_certificates.tex}
 
@@ -321,7 +378,7 @@ For any rational polynomial $p(u) \in \Q[u]$ with $p(u_{\mathrm{hi}}) > 0$, posi
 
 \section{Uniform Critical-Point Certification over \texorpdfstring{$t \in [1, 2]$}{t in [1, 2]}}
 \label{app:uniform}
-For the quadratic tie-breaking family $F_t(x) = (-h_2 - 3h_3 + t h_2 h_3, h_3, h_1)$ at $p^* = (\tfrac{1}{3},\tfrac{1}{3},\tfrac{1}{3})$, two candidate branches $z_A = (-\tfrac{1}{3},\tfrac{2}{3},-\tfrac{1}{3})$ and $z_B = (-\tfrac{1}{3},\tfrac{5}{3},-\tfrac{1}{3})$ share the identical leading term $\tfrac{2}{9q}$ and cross at the moving critical point $t_c(q) = \tfrac{3q}{3q-1}$ with exact difference $R_A - R_B = \tfrac{3q - (3q-1)t}{9q^3}$. Certificate \texttt{cert\_4C\_uniform\_t} uses $4$D rational interval branch-and-bound on $([0,1]^3 \setminus B_\infty(p^*, \tfrac{1}{32})) \times [1, 2]$ ($1071$ disjoint $4$D leaves, $\delta_{\mathrm{out}} = \tfrac{671}{262144}$) and certifies that all $510/510$ third candidates in $\mathcal{C}_M$ ($|\mathcal{C}_M| = 512$) are uniformly excluded across $t \in [1, 2]$ via a single common affine witness per candidate and endpoint Sturm checks for all even $b \ge b_0 = 10$.
+For the quadratic tie-breaking family $F_t(x) = (-h_2 - 3h_3 + t h_2 h_3, h_3, h_1)$ at $p^* = (\tfrac{1}{3},\tfrac{1}{3},\tfrac{1}{3})$, two candidate branches $z_A = (-\tfrac{1}{3},\tfrac{2}{3},-\tfrac{1}{3})$ and $z_B = (-\tfrac{1}{3},\tfrac{5}{3},-\tfrac{1}{3})$ share the identical leading term $\tfrac{2}{9q}$ and cross at the moving critical point $t_c(q) = \tfrac{3q}{3q-1}$ with exact difference $R_A - R_B = \tfrac{3q - (3q-1)t}{9q^3}$. Certificate \path{cert_4C_uniform_t} uses $4$D rational interval branch-and-bound on $([0,1]^3 \setminus B_\infty(p^*, \tfrac{1}{32})) \times [1, 2]$ ($1071$ disjoint $4$D leaves, $\delta_{\mathrm{out}} = \tfrac{671}{262144}$) and certifies that all $510/510$ third candidates in $\mathcal{C}_M$ ($|\mathcal{C}_M| = 512$) are uniformly excluded across $t \in [1, 2]$ via a single common affine witness per candidate and endpoint Sturm checks for all even $b \ge b_0 = 10$.
 
 \section{Auxiliary Example: \texorpdfstring{$2$}{2}-Player \texorpdfstring{$3$}{3}-Action Simplex Lattice}
 \label{app:simplex}
@@ -332,8 +389,8 @@ $\sigma=(1,0): \tfrac{2}{3}u - \tfrac{4}{3}u^2$;
 $\sigma=(1,1): \tfrac{1}{3}u - \tfrac{1}{6}u^2$.
 If one instead counts independent $2$-coordinate encoding bits $B' = 2b_1 + 2b_2 = 2B$, the decay exponent rescales trivially to $\tfrac{1}{4}$; we treat $B$ vs.\ $B'$ strictly as an encoding-unit convention rather than an independent theorem.
 
-\section{Below-Threshold Audits, Leaf-Count Differences, and Environment}
+\section{Below-Threshold Audits, Leaf-Count Differences, and Engineering Environment}
 \label{app:env}
-All below-threshold finite precisions ($b \le b_0$, $m \le m_0$) are verified by exact vectorized integer convex binary search (\texttt{src/exact\_convex\_solver.py}) and stored separately from infinite-tail certificates. The outer leaf-count difference between finite-$B$ exploration in Exp~6A ($312$--$317$ leaves, \texttt{target\_delta} $= 1/8000$) and the infinite-budget certificates in Exp~6B ($277$ leaves, \texttt{target\_delta} $= 1/20000$) reflects only the stopping tolerance chosen to balance finite-$B$ pruning speed against compact certificate size; both yield sound exact rational lower bounds $\delta_{\mathrm{out}} > 0$. All artifacts were verified under Python~3.11 with exact \texttt{fractions.Fraction} arithmetic.
+All below-threshold finite precisions ($b \le b_0$, $m \le m_0$) are verified by exact vectorized integer convex binary search (\path{src/exact_convex_solver.py}) and stored separately from infinite-tail certificates. The outer leaf-count difference between finite-$B$ exploration in Exp~6A ($312$--$317$ leaves, \texttt{target\_delta} $= 1/8000$) and the infinite-budget certificates in Exp~6B ($277$ leaves, \texttt{target\_delta} $= 1/20000$) reflects only the stopping tolerance chosen to balance finite-$B$ pruning speed against compact certificate size; both yield sound exact rational lower bounds $\delta_{\mathrm{out}} > 0$. Running \texttt{python verify\_all\_artifacts.py --regenerate} under Python~3.11 executes all $19$ unit tests, regenerates all $6$ certificates with exact equality, runs all $45$ adversarial mutations, and verifies the $29$-file SHA-256 manifest in $42.4$\,s (default verification without regeneration takes $40.0$\,s), with zero \texttt{assert} statements across all $29$ Python files.
 
 \end{document}
