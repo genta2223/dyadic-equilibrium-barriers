@@ -5,6 +5,7 @@
 \usepackage{graphicx}
 \usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
+\def\UrlBreaks{\do\/\do\_\do\-}
 
 \newcommand{\Q}{\mathbb{Q}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -13,7 +14,7 @@
 \newcommand{\reg}{\operatorname{regret}}
 \newcommand{\ord}{\operatorname{ord}}
 
-\title{Arithmetic Barriers and Periodic Equilibrium Selection\\under Finite Precision}
+\title{Arithmetic Barriers and Periodic Equilibrium Selection\texorpdfstring{\\}{ }under Finite Precision}
 \titlerunning{Arithmetic Barriers and Periodic Equilibrium Selection}
 \author{Anonymous Authors}
 \authorrunning{Anonymous Authors}
@@ -122,7 +123,7 @@ Part~(1) is immediate because $p^* \in \mathcal{G}_b$ whenever $b_i \ge c_i$ for
 
 \begin{lemma}[Outer Compact Lower Bound]
 \label{lem:outer}
-For any $r_0 > 0$ with $B_\infty(p^*, r_0) \subset (0,1)^N$, the compact complement $K_{r_0} := [0,1]^N \setminus B_\infty(p^*, r_0)$ contains no Nash equilibria; by continuity of $R(x)$, $\delta_{\mathrm{out}} := \min_{x \in K_{r_0}} R(x) > 0$.
+Let $r_0 > 0$ satisfy $B_\infty(p^*, r_0) \subset (0,1)^N$. Because the compact set $K_{r_0} := [0,1]^N \setminus B_\infty(p^*, r_0)$ contains no Nash equilibria, continuity of $R(x)$ yields $\delta_{\mathrm{out}} := \min_{x \in K_{r_0}} R(x) > 0$.
 \end{lemma}
 
 \begin{lemma}[Bi-Lipschitz Localization and Finite Candidate Reduction]
@@ -131,7 +132,7 @@ On $B_\infty(p^*, r_0)$, write $F(p^* + h) = J h + Q(h)$ where $Q(h)$ collects m
 \[
 \|h\|_\infty \le \frac{\|J^{-1}\|_\infty}{(1 - \alpha) m_{\min}} R(p^* + h) =: c_{\mathrm{loc}}^{-1} R(p^* + h).
 \]
-Combined with a constructive near-equilibrium upper bound $R \le K_{\mathrm{ub}} u$, any optimizer with $K_{\mathrm{ub}} u < \delta_{\mathrm{out}}$ lies in $B_\infty(p^*, r_0)$ and satisfies $\|h\|_\infty \le C_{\mathrm{dist}} u$ ($C_{\mathrm{dist}} := K_{\mathrm{ub}} / c_{\mathrm{loc}}$). Under free-budget allocation, every non-dyadic coordinate satisfies $|h_i| \ge q_i^{-1} 2^{-b_i} = q_i^{-1} 2^{-\Delta b_i} u$ ($\Delta b_i := b_i - m$), yielding the uniform lower bound $\Delta b_i \ge -\lfloor \log_2(q_i C_{\mathrm{dist}}) \rfloor$ and hence finitely many candidate pairs $(\Delta b, z)$.
+Combined with a constructive near-equilibrium upper bound $R \le K_{\mathrm{ub}} u$, any optimizer with $K_{\mathrm{ub}} u < \delta_{\mathrm{out}}$ lies in $B_\infty(p^*, r_0)$ and satisfies $\|h\|_\infty \le C_{\mathrm{dist}} u$ ($C_{\mathrm{dist}} := K_{\mathrm{ub}} / c_{\mathrm{loc}}$). Under free-budget allocation, each non-dyadic coordinate satisfies $|h_i| \ge q_i^{-1} 2^{-b_i} = q_i^{-1} 2^{-\Delta b_i} u$ (where $\Delta b_i := b_i - m$), yielding the uniform lower bound $\Delta b_i \ge -\lfloor \log_2(q_i C_{\mathrm{dist}}) \rfloor$ and hence finitely many candidate pairs $(\Delta b, z)$.
 \end{lemma}
 
 \begin{lemma}[Exact Polynomial Representation and Sturm Root Isolation]
@@ -143,7 +144,7 @@ Combining Lemmas~\ref{lem:outer}--\ref{lem:sturm} completes the proof of Theorem
 \end{proof}
 
 \paragraph{Certified Illustration (Exp~3A / 4B).}
-For the $3$-player game $F = (h_2(1+h_3), \tfrac{3}{4}h_3, -\tfrac{2}{5}h_1)$ at $p^* = (\tfrac{1}{3},\tfrac{1}{3},\tfrac{1}{3})$ ($d=3$), certificate \texttt{cert\_4B\_part1} certifies for all even $m \ge m_0 = 6$ ($B = 3m$) that two distinct allocations and strategies---$(m,m,m)$ with $h = (-\tfrac{u}{3},-\tfrac{u}{3},-\tfrac{u}{3})$ and $(m-1,m+1,m)$ with $h = (+\tfrac{2u}{3},+\tfrac{u}{6},-\tfrac{u}{3})$---achieve the \emph{identically equal} cubic polynomial $R_{3m}^* = \tfrac{u}{9} - \tfrac{4u^2}{27} + \tfrac{u^3}{27}$ ($98$ localized candidates, $42$ outer leaves). Changing only $p_3 = \tfrac{1}{2}$ ($d=2$, $B = 2m+1$), certificate \texttt{cert\_4B\_part2} certifies for all even $m \ge m_0 = 6$ that the unique optimal allocation is $(m,m,1)$ with $h_3 = 0$ and $R_{2m+1}^* = \tfrac{u}{9} - \tfrac{u^2}{9}$ (cubic coefficient $C = 0$, strict degree drop $3 \to 2$).
+For the $3$-player game $F = (h_2(1+h_3), \tfrac{3}{4}h_3, -\tfrac{2}{5}h_1)$ at $p^* = (\tfrac{1}{3},\tfrac{1}{3},\tfrac{1}{3})$ ($d=3$), \path{cert_4B_part1} certifies for all even $m \ge m_0 = 6$ ($B = 3m$) that two distinct allocations and strategies---$(m,m,m)$ with $h = (-\tfrac{u}{3},-\tfrac{u}{3},-\tfrac{u}{3})$ and $(m-1,m+1,m)$ with $h = (+\tfrac{2u}{3},+\tfrac{u}{6},-\tfrac{u}{3})$---yield the \emph{identically equal} cubic polynomial $R_{3m}^* = \tfrac{u}{9} - \tfrac{4u^2}{27} + \tfrac{u^3}{27}$ ($98$ localized candidates, $42$ outer leaves). Changing only $p_3 = \tfrac{1}{2}$ ($d=2$, $B = 2m+1$), \path{cert_4B_part2} certifies for all even $m \ge m_0 = 6$ that $(m,m,1)$ with $h_3 = 0$ is uniquely optimal with $R_{2m+1}^* = \tfrac{u}{9} - \tfrac{u^2}{9}$ (cubic coefficient $C = 0$, strict degree drop $3 \to 2$).
 
 % =============================================================================
 \section{Proposition 1: Arbitrary-\texorpdfstring{$N$}{N} Degree Sharpness}
@@ -241,26 +242,26 @@ In \textbf{Exp~5B} ($\alpha = 1$), replacing $F_3$ by $-(x - \tfrac{4}{9})(y - \
 % =============================================================================
 
 We now fix the single $3$-player $2$-action game $\Gamma_{\alpha=8}$ (Exp~6A, $\alpha = 8$):
-\[
-F_1(y,z) = 8\!\left(y - \frac{1}{3} - \frac{z}{4}\right), \qquad
-F_2(x,z) = \frac{1}{3} + \frac{z}{3} - x, \qquad
-F_3(x,y) = -\!\left(x - \frac{4}{9}\right)\!\left(y - \frac{1}{2}\right).
-\]
+\begin{align*}
+F_1(y,z) &= 8\!\left(y - \frac{1}{3} - \frac{z}{4}\right), &
+F_2(x,z) &= \frac{1}{3} + \frac{z}{3} - x, \\
+F_3(x,y) &= -\!\left(x - \frac{4}{9}\right)\!\left(y - \frac{1}{2}\right).
+\end{align*}
 \begin{remark}[Fixed-Game Scope]
 Scaling $F_1$ by $\alpha = 8$ preserves the Nash equilibrium set $\{E_0, E_1, E_2\}$ while altering player~$0$'s relative weight inside $R(x) = \max_i \reg_i(x)$. Theorem~\ref{thm:discontinuity} is therefore stated strictly as an intrinsic property of the fixed single game $\Gamma_{\alpha=8}$, not as a strategic-equivalence invariant across arbitrary positive rescalings.
 \end{remark}
 
 \begin{theorem}[Permanent Periodic Switching and Persistent Strategy Discontinuity]
 \label{thm:discontinuity}
-In the fixed game $\Gamma_{\alpha=8}$, there exists a certified sufficient threshold $B_0 = 60$ (\texttt{cert\_6B\_6A\_alpha8}) such that for every sequence of global optimal dyadic strategies $\{x_B^*\}_{B \ge 1}$:
+In the fixed game $\Gamma_{\alpha=8}$, there exists a certified sufficient threshold $B_0 = 60$ (\path{cert_6B_6A_alpha8}) such that for \emph{every} sequence of global optimal dyadic strategies $\{x_B^*\}_{B \ge 1}$ (independent of tie-breaking):
 \begin{enumerate}
   \item $R_B^* = \Theta(2^{-B/2}) \to 0$ as $B \to \infty$.
-  \item For every $B \ge B_0 = 60$, if $B \equiv 9 \pmod{12}$ then $x_B^* \in B_\infty(E_0, r_0)$ ($E_0$ is the unique winning equilibrium, with leading ratio $A_1(E_2)/A_1(E_0) = \tfrac{5}{3} > 1$), whereas if $B \not\equiv 9 \pmod{12}$ then $x_B^* \in B_\infty(E_2, r_2)$ ($E_2$ is the unique winning equilibrium).
+  \item For every $B \ge B_0 = 60$, if $B \equiv 9 \pmod{12}$ then the entire set of global optimal strategies is contained in $B_\infty(E_0, r_0)$ ($E_0$ is the unique winning equilibrium, with leading ratio $A_1(E_2)/A_1(E_0) = \tfrac{5}{3} > 1$), whereas if $B \not\equiv 9 \pmod{12}$ then every global optimal strategy lies in $B_\infty(E_2, r_2)$ ($E_2$ is the unique winning equilibrium).
   \item Every global optimal strategy sequence fails to converge, exhibiting a persistent macroscopic jump:
-  \[
-  \lim_{k \to \infty} x_{12k + 9}^* = E_0 = \left(\frac{1}{3}, \frac{1}{3}, 0\right), \qquad
-  \lim_{k \to \infty} x_{12k + s}^* = E_2 = \left(\frac{5}{9}, \frac{1}{2}, \frac{2}{3}\right) \quad (s \neq 9),
-  \]
+  \begin{align*}
+  \lim_{k \to \infty} x_{12k + 9}^* &= E_0 = \left(\frac{1}{3}, \frac{1}{3}, 0\right), \\
+  \lim_{k \to \infty} x_{12k + s}^* &= E_2 = \left(\frac{5}{9}, \frac{1}{2}, \frac{2}{3}\right) \qquad (\forall\, s \in \{0,\dots,11\} \setminus \{9\}),
+  \end{align*}
   and consequently
   \[
   \limsup_{B \to \infty} \|x_{B+1}^* - x_B^*\|_\infty = \|E_0 - E_2\|_\infty = \frac{2}{3}.
@@ -269,9 +270,9 @@ In the fixed game $\Gamma_{\alpha=8}$, there exists a certified sufficient thres
 \end{theorem}
 
 \begin{proof}
-Certificate \texttt{cert\_6B\_6A\_alpha8} verifies all hypotheses of Theorem~\ref{thm:selection} for $\Gamma_{\alpha=8}$ with $r_0 = \tfrac{1}{32}$, $r_1 = r_2 = \tfrac{1}{64}$, certified outer lower bound $\delta_{\mathrm{out}} = \tfrac{7973}{113246208} > 0$ ($277$ disjoint leaves), and sufficient threshold $B_0 = 60$ (strictly exceeding $B_{\mathrm{outer}}$, $B_{\mathrm{bnd}}$, $B_{\mathrm{dyad}}$, $B_{\mathrm{elim}}$, and $B_{\mathrm{sturm}}$). Across all $12$ phases $s = B \bmod 12$ (Table~\ref{tab:phases12} and Figure~\ref{fig:switching}), Sturm root isolation on $(0, 2^{-30}]$ proves $P_{9, E_2}^*(u) - P_{9, E_0}^*(u) > 0$ (leading terms $\tfrac{10}{27}u > \tfrac{2}{9}u$, ratio $\tfrac{5}{3}$) and $P_{s, E_0}^*(u) - P_{s, E_2}^*(u) > 0$ for every $s \neq 9$. Hence for all $B \ge 60$, every global optimal strategy $x_B^*$ satisfies $x_B^* \in B_\infty(E_0, r_0)$ when $B \equiv 9 \pmod{12}$ and $x_B^* \in B_\infty(E_2, r_2)$ when $B \not\equiv 9 \pmod{12}$.
+Certificate \path{cert_6B_6A_alpha8} verifies all hypotheses of Theorem~\ref{thm:selection} for $\Gamma_{\alpha=8}$ with $r_0 = \tfrac{1}{32}$, $r_1 = r_2 = \tfrac{1}{64}$, certified outer lower bound $\delta_{\mathrm{out}} = \tfrac{7973}{113246208} > 0$ ($277$ disjoint leaves), and sufficient threshold $B_0 = 60$ (strictly exceeding $B_{\mathrm{outer}}$, $B_{\mathrm{bnd}}$, $B_{\mathrm{dyad}}$, $B_{\mathrm{elim}}$, and $B_{\mathrm{sturm}}$). Across all $12$ phases $s = B \bmod 12$ (Table~\ref{tab:phases12} and Figure~\ref{fig:switching}), Sturm root isolation on $(0, 2^{-30}]$ proves $P_{9, E_2}^*(u) - P_{9, E_0}^*(u) > 0$ (leading terms $\tfrac{10}{27}u > \tfrac{2}{9}u$, ratio $\tfrac{5}{3}$) and $P_{s, E_0}^*(u) - P_{s, E_2}^*(u) > 0$ for every $s \neq 9$.
 
-By the local linear lower bounds $c_{\mathrm{loc}}^{(E_0)}, c_{\mathrm{loc}}^{(E_2)} > 0$, $\|x_{12k+9}^* - E_0\|_\infty \le R_{12k+9}^* / c_{\mathrm{loc}}^{(E_0)} = O(2^{-6k}) \to 0$ and $\|x_{12k+s}^* - E_2\|_\infty \le R_{12k+s}^* / c_{\mathrm{loc}}^{(E_2)} = O(2^{-6k}) \to 0$ for all $s \neq 9$. By the triangle inequality, $\|x_{12k+10}^* - x_{12k+9}^*\|_\infty \to \|E_2 - E_0\|_\infty = \max(|\tfrac{5}{9}-\tfrac{1}{3}|, |\tfrac{1}{2}-\tfrac{1}{3}|, |\tfrac{2}{3}-0|) = \tfrac{2}{3}$, while all pairs stay in $B_\infty(E_0, r_0) \cup B_\infty(E_2, r_2)$ with distance tending to either $0$ or $\tfrac{2}{3}$. Thus $\limsup_{B \to \infty} \|x_{B+1}^* - x_B^*\|_\infty = \tfrac{2}{3}$.
+Because every point outside $\bigcup_{a=0}^2 B_\infty(E_a, r_a)$ has regret at least $\delta_{\mathrm{out}} > R_B^*$, every point in $B_\infty(E_1, r_1)$ is strictly eliminated by Lemma~\ref{lem:crossdim}, and the losing $d_* = 2$ equilibrium box is strictly beaten by Lemma~\ref{lem:samedim}, the \emph{entire} set of global optimal strategies at any $B \ge 60$ is contained in $B_\infty(E_0, r_0)$ when $B \equiv 9 \pmod{12}$ and in $B_\infty(E_2, r_2)$ when $B \not\equiv 9 \pmod{12}$. Hence, for \emph{any} choice of global optimizers $\{x_B^*\}$ regardless of tie-breaking, the local linear lower bounds $c_{\mathrm{loc}}^{(E_0)}, c_{\mathrm{loc}}^{(E_2)} > 0$ give $\|x_{12k+9}^* - E_0\|_\infty \le R_{12k+9}^* / c_{\mathrm{loc}}^{(E_0)} = O(2^{-6k}) \to 0$ and $\|x_{12k+s}^* - E_2\|_\infty \le R_{12k+s}^* / c_{\mathrm{loc}}^{(E_2)} = O(2^{-6k}) \to 0$ for all $s \neq 9$. By the triangle inequality, $\|x_{12k+10}^* - x_{12k+9}^*\|_\infty \to \|E_2 - E_0\|_\infty = \max(|\tfrac{5}{9}-\tfrac{1}{3}|, |\tfrac{1}{2}-\tfrac{1}{3}|, |\tfrac{2}{3}-0|) = \tfrac{2}{3}$, while every consecutive pair $(x_B^*, x_{B+1}^*)$ has $\ell_\infty$-distance converging to either $0$ or $\tfrac{2}{3}$. Thus $\limsup_{B \to \infty} \|x_{B+1}^* - x_B^*\|_\infty = \tfrac{2}{3}$.
 \end{proof}
 
 \begin{remark}[Pre-Asymptotic vs.\ Global Onset]
@@ -292,14 +293,14 @@ In direct finite-$B$ search ($B = 15 \dots 30$), at $B = 21$ ($21 \bmod 12 = 9$)
 \label{sec:cap}
 % =============================================================================
 
-Every infinite-precision and infinite-budget claim in this paper is backed by a self-contained JSON certificate generated using $100\%$ exact integer and \texttt{fractions.Fraction} arithmetic (zero floating-point comparisons, zero \texttt{assert} statements across all $28$ Python files). Each certificate records four stages: (1) a pairwise interior-disjoint rational leaf covering of the outer region whose exact volume equals $1 - \sum_a \operatorname{vol}(B_\infty(E_a, r_a))$ and whose multilinear corner enclosures certify $\delta_{\mathrm{out}} > 0$; (2) explicit localization constants, allocation bounds, and exact integer-power elimination thresholds; (3) exact candidate difference polynomials certified positive on $(0, u_{\mathrm{cert}}]$ via rational Sturm sequences (or identically zero for set-valued ties); and (4) below-threshold exact global search via vectorized integer convex binary search.
+Every infinite-precision and infinite-budget claim in this paper is backed by a self-contained JSON certificate generated using $100\%$ exact integer and \texttt{fractions.\allowbreak Fraction} arithmetic (zero floating-point comparisons, zero \texttt{assert} statements across all Python files). Each certificate records four stages: (1) a pairwise interior-disjoint rational leaf covering of the outer region whose exact volume equals $1 - \sum_a \operatorname{vol}(B_\infty(E_a, r_a))$ and whose multilinear corner enclosures certify $\delta_{\mathrm{out}} > 0$; (2) explicit localization constants, allocation bounds, and exact integer-power elimination thresholds; (3) exact candidate difference polynomials certified positive on $(0, u_{\mathrm{cert}}]$ via rational Sturm sequences (or identically zero for set-valued ties); and (4) below-threshold exact global search via vectorized integer convex binary search.
 
 \paragraph{Zero-Shared-Code Independent Verifier and Scope of Assurance.}
 To guard against implementation bugs in our certifiers, \texttt{src/independent\_verifier.py} is written using only the Python standard library and shares \emph{zero code} with any solver or certifier. It independently verifies leaf volume sums, pairwise disjointness via exact rational sweep-line, leaf lower-bound recomputation, localization constants, candidate-set completeness, polynomial reconstruction, and independent Sturm root counts. As summarized in Table~\ref{tab:certificates}, all $6/6$ certificates are accepted and all $45/45$ injected adversarial mutations (dropping leaves, inflating $\delta_{\mathrm{out}}$, shifting shared faces, dropping ties/candidates, flipping polynomial signs, swapping active branches, tampering thresholds) are rejected with $0$ false accepts. We distinguish \emph{implementation bugs} (eliminated by zero-shared-code re-verification and mutation testing) from \emph{common-specification bugs} (mitigated by publishing the exact mathematical definitions and human-readable proofs alongside the certificates), as well as \emph{internal reproducibility} from \emph{external reproducibility}: a single command,
 \begin{center}
 \texttt{python verify\_all\_artifacts.py --regenerate}
 \end{center}
-runs all $19$ unit tests, regenerates all $6$ certificates from scratch with exact equality, runs the independent verifier and all $45$ mutations, verifies the $29$-file SHA-256 manifest ({\small\texttt{results/artifact\_manifest\_sha256.json}}), and auto-generates all paper tables in $42.4$\,s.
+runs all $19$ unit tests, regenerates all $6$ certificates from scratch with exact equality, runs the independent verifier and all $45$ mutations, verifies the $29$-file SHA-256 manifest (\texttt{results/\allowbreak artifact\_\allowbreak manifest\_\allowbreak sha256.json}), and auto-generates all paper tables in $42.4$\,s.
 
 \input{tables/table1_certificates.tex}
 
@@ -312,7 +313,11 @@ runs all $19$ unit tests, regenerates all $6$ certificates from scratch with exa
 
 \section{Sturm Root Isolation and 10-Mutation Adversarial Suite}
 \label{app:sturm}
-For any rational polynomial $p(u) \in \Q[u]$ with $p(u_{\mathrm{hi}}) > 0$, positivity on $(0, u_{\mathrm{hi}}]$ is certified by reducing to the square-free part $p / \gcd(p, p')$, dividing out any root at $u = 0$, and verifying that the exact rational Sturm sign-variation difference $V(0) - V(u_{\mathrm{hi}})$ equals $0$. For the $4$B/$4$C certificates, the independent verifier is stress-tested against $10$ mutations each: {\footnotesize\texttt{M1\_drop\_leaf}}, {\footnotesize\texttt{M2\_inflate\_delta\_out}}, {\footnotesize\texttt{M3\_drop\_candidate}}, {\footnotesize\texttt{M4\_flip\_poly\_sign}}, {\footnotesize\texttt{M5\_lower\_threshold}}, {\footnotesize\texttt{M6\_shared\_face\_gap}}, {\footnotesize\texttt{M7\_drop\_identical\_tie}}, {\footnotesize\texttt{M8\_drop\_residue\_phase}}, {\footnotesize\texttt{M9\_swap\_active\_branch}}, and {\footnotesize\texttt{M10\_root\_on\_threshold}} ($30/30$ \texttt{REJECT}). For the three Theorem~2 certificates (\texttt{6B}), $5$ targeted mutations ({\footnotesize\texttt{T1\_drop\_leaf}}, {\footnotesize\texttt{T2\_inflate\_delta\_out}}, {\footnotesize\texttt{T3\_tamper\_high\_dim\_elim}}, {\footnotesize\texttt{T4\_tamper\_winner\_label}}, {\footnotesize\texttt{T5\_lower\_B0}}) are injected ($15/15$ \texttt{REJECT}).
+For any rational polynomial $p(u) \in \Q[u]$ with $p(u_{\mathrm{hi}}) > 0$, positivity on $(0, u_{\mathrm{hi}}]$ is certified by reducing to the square-free part $p / \gcd(p, p')$, dividing out any root at $u = 0$, and verifying that the exact rational Sturm sign-variation difference $V(0) - V(u_{\mathrm{hi}})$ equals $0$.
+\begin{itemize}\footnotesize\sloppy
+  \item \textbf{$4$B/$4$C certificates ($30/30$ \texttt{REJECT}):} each certificate is tested against $10$ mutations: \texttt{M1\_\allowbreak drop\_\allowbreak leaf}, \texttt{M2\_\allowbreak inflate\_\allowbreak delta\_\allowbreak out}, \texttt{M3\_\allowbreak drop\_\allowbreak candidate}, \texttt{M4\_\allowbreak flip\_\allowbreak poly\_\allowbreak sign}, \texttt{M5\_\allowbreak lower\_\allowbreak threshold}, \texttt{M6\_\allowbreak shared\_\allowbreak face\_\allowbreak gap}, \texttt{M7\_\allowbreak drop\_\allowbreak identical\_\allowbreak tie}, \texttt{M8\_\allowbreak drop\_\allowbreak residue\_\allowbreak phase}, \texttt{M9\_\allowbreak swap\_\allowbreak active\_\allowbreak branch}, and \texttt{M10\_\allowbreak root\_\allowbreak on\_\allowbreak threshold}.
+  \item \textbf{Theorem~2 certificates (\texttt{6B}, $15/15$ \texttt{REJECT}):} each certificate is tested against $5$ targeted mutations: \texttt{T1\_\allowbreak drop\_\allowbreak leaf}, \texttt{T2\_\allowbreak inflate\_\allowbreak delta\_\allowbreak out}, \texttt{T3\_\allowbreak tamper\_\allowbreak high\_\allowbreak dim\_\allowbreak elim}, \texttt{T4\_\allowbreak tamper\_\allowbreak winner\_\allowbreak label}, and \texttt{T5\_\allowbreak lower\_\allowbreak B0}.
+\end{itemize}
 
 \section{Uniform Critical-Point Certification over \texorpdfstring{$t \in [1, 2]$}{t in [1, 2]}}
 \label{app:uniform}

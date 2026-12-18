@@ -252,9 +252,9 @@ def build_figures() -> list[Path]:
     plt.rcParams.update({
         "font.family": "serif",
         "font.size": 9.5,
-        "axes.labelsize": 10,
-        "axes.titlesize": 10.5,
-        "legend.fontsize": 8.5,
+        "axes.labelsize": 9.5,
+        "axes.titlesize": 10.0,
+        "legend.fontsize": 8.0,
         "xtick.labelsize": 8.5,
         "ytick.labelsize": 8.5,
     })
@@ -262,7 +262,6 @@ def build_figures() -> list[Path]:
     # -------------------------------------------------------------------------
     # Figure 1: Exp 5B (alpha=1, B=6..26) Crossover & Exponential Separation
     # -------------------------------------------------------------------------
-    # Merge B=6..24 from cycle5_results and B=25..26 from cycle6_results (alpha_1)
     by_B: dict[int, dict[str, Any]] = {}
     for r in c5_res["exp5b"]["rows"]:
         by_B[int(r["B"])] = r
@@ -270,12 +269,12 @@ def build_figures() -> list[Path]:
         by_B[int(r["B"])] = r
 
     bs_all = sorted(by_B.keys())
-    fig, ax = plt.subplots(figsize=(6.2, 3.5))
+    fig, ax = plt.subplots(figsize=(5.4, 3.2))
 
     for nm, label, marker, color, ls in [
-        ("E0", r"$E_0 = (\frac{1}{3},\frac{1}{3},0)$ ($d=2$, boundary)", "s", "#2b5c8f", "--"),
-        ("E1", r"$E_1 = (\frac{4}{9},\frac{5}{12},\frac{1}{3})$ ($d=3$, interior)", "^", "#c0392b", ":"),
-        ("E2", r"$E_2 = (\frac{5}{9},\frac{1}{2},\frac{2}{3})$ ($d=2$, interior)", "o", "#1e8449", "-"),
+        ("E0", r"$E_0 = (\frac{1}{3},\frac{1}{3},0)$ ($d=2$, bdry)", "s", "#2b5c8f", "--"),
+        ("E1", r"$E_1 = (\frac{4}{9},\frac{5}{12},\frac{1}{3})$ ($d=3$, int)", "^", "#c0392b", ":"),
+        ("E2", r"$E_2 = (\frac{5}{9},\frac{1}{2},\frac{2}{3})$ ($d=2$, int)", "o", "#1e8449", "-"),
     ]:
         xs, ys = [], []
         for b in bs_all:
@@ -283,22 +282,23 @@ def build_figures() -> list[Path]:
             if v is not None:
                 xs.append(b)
                 ys.append(math.log2(float(Fraction(v))))
-        ax.plot(xs, ys, marker=marker, markersize=4.5, linewidth=1.6, linestyle=ls, color=color, label=label)
+        ax.plot(xs, ys, marker=marker, markersize=4.2, linewidth=1.5, linestyle=ls, color=color, label=label)
 
     # Global minimum curve
     g_xs = bs_all
     g_ys = [math.log2(float(Fraction(by_B[b]["R_B_star"]))) for b in bs_all]
-    ax.plot(g_xs, g_ys, color="#111111", linewidth=2.4, alpha=0.35, label=r"Global optimum $R_B^*$")
+    ax.plot(g_xs, g_ys, color="#222222", linewidth=2.6, alpha=0.30, label=r"Global optimum $R_B^*$")
 
     ax.axvline(14.5, color="#555555", linestyle="-.", linewidth=1.0)
-    ax.text(14.75, -6.7, r"$B \geq 15$: $E_2$ overtakes $E_1$", fontsize=8.5, color="#333333")
+    ax.text(14.8, -7.2, r"$B \geq 15$: $E_2$ overtakes $E_1$", fontsize=8.2, color="#222222")
 
     ax.set_xlabel(r"Total bit budget $B = b_1 + b_2 + b_3$")
-    ax.set_ylabel(r"$\log_2 R_B^{(a)}$ (exact local / global regret)")
+    ax.set_ylabel(r"$\log_2 R_B^{(a)}$ (exact regret)")
     ax.set_title(r"Arithmetic Equilibrium Selection in Exp 5B ($\alpha = 1$, $B = 6 \ldots 26$)")
     ax.set_xticks(range(6, 27, 2))
+    ax.set_ylim(-18.5, -5.5)
     ax.grid(True, linestyle=":", alpha=0.45)
-    ax.legend(loc="lower left", frameon=True, framealpha=0.92)
+    ax.legend(loc="lower left", frameon=True, framealpha=0.95)
     fig.tight_layout()
 
     p_f1 = FIGURES_DIR / "fig1_crossover_5B.pdf"
@@ -313,39 +313,42 @@ def build_figures() -> list[Path]:
     ratios = [float(Fraction(pd_8[str(s)]["linear_ratio_E2_over_E0"])) for s in phases]
     frac_labels = [pd_8[str(s)]["linear_ratio_E2_over_E0"] for s in phases]
     colors = ["#c0392b" if pd_8[str(s)]["winner"] == "E0" else "#2b5c8f" for s in phases]
+    hatches = ["///" if pd_8[str(s)]["winner"] == "E0" else "" for s in phases]
 
-    fig, ax = plt.subplots(figsize=(6.2, 3.4))
-    bars = ax.bar(phases, ratios, color=colors, width=0.65, edgecolor="#222222", linewidth=0.7)
-    ax.axhline(1.0, color="#111111", linestyle="--", linewidth=1.2, label=r"Parity threshold $A_1(E_2)/A_1(E_0) = 1$")
+    fig, ax = plt.subplots(figsize=(5.4, 3.1))
+    bars = ax.bar(phases, ratios, color=colors, width=0.65, edgecolor="#111111", linewidth=0.7)
+    for bar, h in zip(bars, hatches):
+        if h:
+            bar.set_hatch(h)
+    ax.axhline(1.0, color="#111111", linestyle="--", linewidth=1.2)
 
     for bar, flab, val in zip(bars, frac_labels, ratios):
         ax.text(
             bar.get_x() + bar.get_width() / 2,
-            val + 0.04,
+            val + 0.045,
             flab,
             ha="center",
             va="bottom",
-            fontsize=7.8,
+            fontsize=7.5,
             fontweight="bold" if val > 1.0 else "normal",
             color="#922b21" if val > 1.0 else "#1b4f72",
         )
 
-    # Legend patches
     from matplotlib.patches import Patch
     legend_handles = [
-        Patch(facecolor="#2b5c8f", edgecolor="#222222", label=r"$E_2$ sole winner ($A_1(E_2) < A_1(E_0)$)"),
-        Patch(facecolor="#c0392b", edgecolor="#222222", label=r"$E_0$ sole winner ($s=9$: $5/3 > 1$)"),
+        Patch(facecolor="#2b5c8f", edgecolor="#111111", label=r"$E_2$ sole winner ($A_1(E_2) < A_1(E_0)$)"),
+        Patch(facecolor="#c0392b", edgecolor="#111111", hatch="///", label=r"$E_0$ sole winner ($s=9$: $5/3 > 1$)"),
         plt.Line2D([0], [0], color="#111111", linestyle="--", linewidth=1.2, label=r"Switching threshold ($= 1$)"),
     ]
 
     ax.set_xticks(phases)
     ax.set_xticklabels([str(s) for s in phases])
-    ax.set_ylim(0, 1.95)
+    ax.set_ylim(0, 2.05)
     ax.set_xlabel(r"Budget residue phase $s = B\ \mathrm{mod}\ 12$ (certified for all $B \geq B_0 = 60$)")
-    ax.set_ylabel(r"Leading coefficient ratio $A_1(E_2) / A_1(E_0)$")
+    ax.set_ylabel(r"Leading ratio $A_1(E_2) / A_1(E_0)$")
     ax.set_title(r"Permanent Periodic Equilibrium Switching in $\Gamma_{\alpha=8}$ (Theorem 3)")
     ax.grid(True, axis="y", linestyle=":", alpha=0.45)
-    ax.legend(handles=legend_handles, loc="upper left", frameon=True, framealpha=0.92)
+    ax.legend(handles=legend_handles, loc="upper left", frameon=True, framealpha=0.95)
     fig.tight_layout()
 
     p_f2 = FIGURES_DIR / "fig2_periodic_switching_6A.pdf"
