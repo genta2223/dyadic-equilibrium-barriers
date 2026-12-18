@@ -1,0 +1,1214 @@
+{
+  "cycle": "Cycle 3 (PURE DISCOVERY)",
+  "elapsed_seconds": 30.356,
+  "stage_timings": {
+    "3D": 4.264,
+    "3A": 2.32,
+    "3B": 5.081,
+    "3C": 18.69
+  },
+  "exp3d": [
+    {
+      "name": "Exp2B_even",
+      "boundary_audit": {
+        "pure_ne": 0,
+        "edge_ne": 0,
+        "total": 0
+      },
+      "certificate": {
+        "z_star": [
+          "-1/3",
+          "-1/3",
+          "-1/3"
+        ],
+        "winning_player": 0,
+        "winning_action": 0,
+        "P_zstar_coeffs": [
+          "0/1",
+          "1/9",
+          "-4/27",
+          "1/27"
+        ],
+        "stage1_outer": {
+          "r0": "1/16",
+          "delta_out": "1230379933669438295350400207611038335167/163335536122050462462419811567248741498880",
+          "delta_out_float": 0.0075328368,
+          "splits": 2500,
+          "active_boxes": 2526,
+          "certified_positive": true
+        },
+        "stage2_localization": {
+          "b_loc": 4,
+          "q_loc": 16,
+          "J_inv_inf_norm": "5/2",
+          "K_quad": "1/1",
+          "alpha": "5/32",
+          "m_min": "13/48",
+          "A_up": "769/6912",
+          "M_exact": "3845/3159",
+          "M_exact_float": 1.217157,
+          "num_candidates_C_M": 8
+        },
+        "stage3_root_isolation": {
+          "num_strictly_beaten": 7,
+          "num_exact_ties": 0,
+          "u_crit": "3/26",
+          "u_crit_float": 0.11538462,
+          "tightest_competitor": null,
+          "certified_b0": 4,
+          "certified_q0": 16
+        },
+        "stage4_below_threshold": [
+          {
+            "b": 2,
+            "q": 4,
+            "R_glob": "1/40",
+            "P_zstar": "11/576",
+            "diff": "17/2880",
+            "matches_zstar": false,
+            "unique_zstar": true,
+            "num_ties": 1,
+            "active_players": [
+              2
+            ]
+          },
+          {
+            "b": 4,
+            "q": 16,
+            "R_glob": "235/36864",
+            "P_zstar": "235/36864",
+            "diff": "0/1",
+            "matches_zstar": true,
+            "unique_zstar": true,
+            "num_ties": 1,
+            "active_players": [
+              0
+            ]
+          }
+        ],
+        "infinite_precision_certified": true
+      }
+    },
+    {
+      "name": "Exp2C_t0_even",
+      "boundary_audit": {
+        "pure_ne": 0,
+        "edge_ne": 0,
+        "total": 0
+      },
+      "certificate": {
+        "z_star": [
+          "-1/3",
+          "5/3",
+          "-1/3"
+        ],
+        "winning_player": 0,
+        "winning_action": 0,
+        "P_zstar_coeffs": [
+          "0/1",
+          "2/9",
+          "-2/9",
+          "0/1"
+        ],
+        "stage1_outer": {
+          "r0": "1/32",
+          "delta_out": "69545/25165824",
+          "delta_out_float": 0.00276347,
+          "splits": 4000,
+          "active_boxes": 4026,
+          "certified_positive": true
+        },
+        "stage2_localization": {
+          "b_loc": 8,
+          "q_loc": 256,
+          "J_inv_inf_norm": "4/1",
+          "K_quad": "0/1",
+          "alpha": "0/1",
+          "m_min": "29/96",
+          "A_up": "2/9",
+          "M_exact": "256/87",
+          "M_exact_float": 2.942529,
+          "num_candidates_C_M": 216
+        },
+        "stage3_root_isolation": {
+          "num_strictly_beaten": 215,
+          "num_exact_ties": 0,
+          "u_crit": "1/7",
+          "u_crit_float": 0.14285714,
+          "tightest_competitor": null,
+          "certified_b0": 8,
+          "certified_q0": 256
+        },
+        "stage4_below_threshold": [
+          {
+            "b": 2,
+            "q": 4,
+            "R_glob": "1/16",
+            "P_zstar": "1/24",
+            "diff": "1/48",
+            "matches_zstar": false,
+            "unique_zstar": false,
+            "num_ties": 2,
+            "active_players": [
+              0
+            ]
+          },
+          {
+            "b": 4,
+            "q": 16,
+            "R_glob": "5/384",
+            "P_zstar": "5/384",
+            "diff": "0/1",
+            "matches_zstar": true,
+            "unique_zstar": true,
+            "num_ties": 1,
+            "active_players": [
+              0
+            ]
+          },
+          {
+            "b": 6,
+            "q": 64,
+            "R_glob": "7/2048",
+            "P_zstar": "7/2048",
+            "diff": "0/1",
+            "matches_zstar": true,
+            "unique_zstar": true,
+            "num_ties": 1,
+            "active_players": [
+              0
+            ]
+          },
+          {
+            "b": 8,
+            "q": 256,
+            "R_glob": "85/98304",
+            "P_zstar": "85/98304",
+            "diff": "0/1",
+            "matches_zstar": true,
+            "unique_zstar": true,
+            "num_ties": 1,
+            "active_players": [
+              0
+            ]
+          }
+        ],
+        "infinite_precision_certified": true
+      }
+    },
+    {
+      "name": "Exp2C_t1_even",
+      "boundary_audit": {
+        "pure_ne": 0,
+        "edge_ne": 0,
+        "total": 0
+      },
+      "certificate": {
+        "z_star": [
+          "-1/3",
+          "5/3",
+          "-1/3"
+        ],
+        "winning_player": 0,
+        "winning_action": 0,
+        "P_zstar_coeffs": [
+          "0/1",
+          "2/9",
+          "-1/27",
+          "-5/27"
+        ],
+        "stage1_outer": {
+          "r0": "1/32",
+          "delta_out": "4592168581/1649267441664",
+          "delta_out_float": 0.0027843687,
+          "splits": 4000,
+          "active_boxes": 4026,
+          "certified_positive": true
+        },
+        "stage2_localization": {
+          "b_loc": 8,
+          "q_loc": 256,
+          "J_inv_inf_norm": "4/1",
+          "K_quad": "1/1",
+          "alpha": "1/8",
+          "m_min": "29/96",
+          "A_up": "2/9",
+          "M_exact": "2048/609",
+          "M_exact_float": 3.36289,
+          "num_candidates_C_M": 343
+        },
+        "stage3_root_isolation": {
+          "num_strictly_beaten": 342,
+          "num_exact_ties": 0,
+          "u_crit": "3/19",
+          "u_crit_float": 0.15789474,
+          "tightest_competitor": null,
+          "certified_b0": 8,
+          "certified_q0": 256
+        },
+        "stage4_below_threshold": [
+          {
+            "b": 2,
+            "q": 4,
+            "R_glob": "5/96",
+            "P_zstar": "29/576",
+            "diff": "1/576",
+            "matches_zstar": false,
+            "unique_zstar": false,
+            "num_ties": 1,
+            "active_players": [
+              0
+            ]
+          },
+          {
+            "b": 4,
+            "q": 16,
+            "R_glob": "505/36864",
+            "P_zstar": "505/36864",
+            "diff": "0/1",
+            "matches_zstar": true,
+            "unique_zstar": true,
+            "num_ties": 1,
+            "active_players": [
+              0
+            ]
+          },
+          {
+            "b": 6,
+            "q": 64,
+            "R_glob": "2723/786432",
+            "P_zstar": "2723/786432",
+            "diff": "0/1",
+            "matches_zstar": true,
+            "unique_zstar": true,
+            "num_ties": 1,
+            "active_players": [
+              0
+            ]
+          },
+          {
+            "b": 8,
+            "q": 256,
+            "R_glob": "130985/150994944",
+            "P_zstar": "130985/150994944",
+            "diff": "0/1",
+            "matches_zstar": true,
+            "unique_zstar": true,
+            "num_ties": 1,
+            "active_players": [
+              0
+            ]
+          }
+        ],
+        "infinite_precision_certified": true
+      }
+    },
+    {
+      "name": "Exp2C_t2_even",
+      "boundary_audit": {
+        "pure_ne": 0,
+        "edge_ne": 0,
+        "total": 0
+      },
+      "certificate": {
+        "z_star": [
+          "-1/3",
+          "2/3",
+          "-1/3"
+        ],
+        "winning_player": 0,
+        "winning_action": 1,
+        "P_zstar_coeffs": [
+          "0/1",
+          "2/9",
+          "-5/27",
+          "-4/27"
+        ],
+        "stage1_outer": {
+          "r0": "1/32",
+          "delta_out": "2313627829/824633720832",
+          "delta_out_float": 0.002805643,
+          "splits": 4000,
+          "active_boxes": 4026,
+          "certified_positive": true
+        },
+        "stage2_localization": {
+          "b_loc": 8,
+          "q_loc": 256,
+          "J_inv_inf_norm": "4/1",
+          "K_quad": "2/1",
+          "alpha": "1/4",
+          "m_min": "29/96",
+          "A_up": "2/9",
+          "M_exact": "1024/261",
+          "M_exact_float": 3.923372,
+          "num_candidates_C_M": 512
+        },
+        "stage3_root_isolation": {
+          "num_strictly_beaten": 511,
+          "num_exact_ties": 0,
+          "u_crit": "30/179",
+          "u_crit_float": 0.16759777,
+          "tightest_competitor": {
+            "z": [
+              "5/3",
+              "11/3",
+              "11/3"
+            ],
+            "u_bound": "30/179",
+            "diff_poly": [
+              "0/1",
+              "20/9",
+              "-358/27",
+              "4/27"
+            ]
+          },
+          "certified_b0": 8,
+          "certified_q0": 256
+        },
+        "stage4_below_threshold": [
+          {
+            "b": 2,
+            "q": 4,
+            "R_glob": "1/24",
+            "P_zstar": "1/24",
+            "diff": "0/1",
+            "matches_zstar": true,
+            "unique_zstar": true,
+            "num_ties": 1,
+            "active_players": [
+              0,
+              1
+            ]
+          },
+          {
+            "b": 4,
+            "q": 16,
+            "R_glob": "121/9216",
+            "P_zstar": "121/9216",
+            "diff": "0/1",
+            "matches_zstar": true,
+            "unique_zstar": true,
+            "num_ties": 1,
+            "active_players": [
+              0
+            ]
+          },
+          {
+            "b": 6,
+            "q": 64,
+            "R_glob": "2021/589824",
+            "P_zstar": "2021/589824",
+            "diff": "0/1",
+            "matches_zstar": true,
+            "unique_zstar": true,
+            "num_ties": 1,
+            "active_players": [
+              0
+            ]
+          },
+          {
+            "b": 8,
+            "q": 256,
+            "R_glob": "3629/4194304",
+            "P_zstar": "3629/4194304",
+            "diff": "0/1",
+            "matches_zstar": true,
+            "unique_zstar": true,
+            "num_ties": 1,
+            "active_players": [
+              0
+            ]
+          }
+        ],
+        "infinite_precision_certified": true
+      }
+    }
+  ],
+  "exp3a": {
+    "part1_d3": [
+      {
+        "m": 4,
+        "B": 12,
+        "u": "1/16",
+        "R_B_star": "235/36864",
+        "R_pred": "235/36864",
+        "diff": "0/1",
+        "exact_zero": true,
+        "optimal_allocations": [
+          [
+            3,
+            5,
+            4
+          ],
+          [
+            4,
+            4,
+            4
+          ]
+        ],
+        "num_opt_allocs": 2,
+        "first_opt_num_ties": 1,
+        "first_opt_all_argmin_k": [
+          [
+            3,
+            11,
+            5
+          ]
+        ],
+        "first_opt_active_players": [
+          0
+        ]
+      },
+      {
+        "m": 6,
+        "B": 18,
+        "u": "1/64",
+        "R_B_star": "1337/786432",
+        "R_pred": "1337/786432",
+        "diff": "0/1",
+        "exact_zero": true,
+        "optimal_allocations": [
+          [
+            5,
+            7,
+            6
+          ],
+          [
+            6,
+            6,
+            6
+          ]
+        ],
+        "num_opt_allocs": 2,
+        "first_opt_num_ties": 1,
+        "first_opt_all_argmin_k": [
+          [
+            11,
+            43,
+            21
+          ]
+        ],
+        "first_opt_active_players": [
+          0
+        ]
+      },
+      {
+        "m": 8,
+        "B": 24,
+        "u": "1/256",
+        "R_B_star": "65195/150994944",
+        "R_pred": "65195/150994944",
+        "diff": "0/1",
+        "exact_zero": true,
+        "optimal_allocations": [
+          [
+            7,
+            9,
+            8
+          ],
+          [
+            8,
+            8,
+            8
+          ]
+        ],
+        "num_opt_allocs": 2,
+        "first_opt_num_ties": 1,
+        "first_opt_all_argmin_k": [
+          [
+            43,
+            171,
+            85
+          ]
+        ],
+        "first_opt_active_players": [
+          0
+        ]
+      }
+    ],
+    "part2_d2_control": {
+      "p_star": [
+        "1/3",
+        "1/3",
+        "1/2"
+      ],
+      "boundary_audit": {
+        "pure_ne": 0,
+        "edge_ne": 0,
+        "total": 0
+      },
+      "rows": [
+        {
+          "m": 4,
+          "B": 9,
+          "R_B_star": "5/768",
+          "optimal_allocations": [
+            [
+              4,
+              4,
+              1
+            ]
+          ],
+          "num_opt_allocs": 1,
+          "has_b3_eq_1": true,
+          "all_b3_ge_1": true,
+          "first_opt_num_ties": 1,
+          "first_opt_all_argmin_k": [
+            [
+              5,
+              5,
+              1
+            ]
+          ],
+          "first_opt_active_players": [
+            0
+          ]
+        },
+        {
+          "m": 6,
+          "B": 13,
+          "R_B_star": "7/4096",
+          "optimal_allocations": [
+            [
+              6,
+              6,
+              1
+            ]
+          ],
+          "num_opt_allocs": 1,
+          "has_b3_eq_1": true,
+          "all_b3_ge_1": true,
+          "first_opt_num_ties": 1,
+          "first_opt_all_argmin_k": [
+            [
+              21,
+              21,
+              1
+            ]
+          ],
+          "first_opt_active_players": [
+            0
+          ]
+        },
+        {
+          "m": 8,
+          "B": 17,
+          "R_B_star": "85/196608",
+          "optimal_allocations": [
+            [
+              8,
+              8,
+              1
+            ]
+          ],
+          "num_opt_allocs": 1,
+          "has_b3_eq_1": true,
+          "all_b3_ge_1": true,
+          "first_opt_num_ties": 1,
+          "first_opt_all_argmin_k": [
+            [
+              85,
+              85,
+              1
+            ]
+          ],
+          "first_opt_active_players": [
+            0
+          ]
+        }
+      ],
+      "expansion_fit_4_6_8": {
+        "A": "1/9",
+        "B": "-1/9",
+        "C": "0/1",
+        "C_is_exact_zero": true
+      }
+    }
+  },
+  "exp3b": [
+    {
+      "b": 4,
+      "q": 16,
+      "k": -1,
+      "t_param": "95/94",
+      "boundary_ne": 0,
+      "R_glob": {
+        "frac": "47495/3465216",
+        "float": 0.0137062163
+      },
+      "R_A": "23771/1732608",
+      "R_B": "47495/3465216",
+      "R_A_minus_R_B": "1/73728",
+      "winner_branch": "Branch B",
+      "third_branch_intrusion": false,
+      "num_ties": 1,
+      "all_argmin_k": [
+        [
+          5,
+          7,
+          5
+        ]
+      ],
+      "qh": [
+        [
+          "-1/3",
+          "5/3",
+          "-1/3"
+        ]
+      ],
+      "active_players": [
+        0
+      ]
+    },
+    {
+      "b": 4,
+      "q": 16,
+      "k": 0,
+      "t_param": "48/47",
+      "boundary_ne": 0,
+      "R_glob": {
+        "frac": "165/12032",
+        "float": 0.0137134309
+      },
+      "R_A": "165/12032",
+      "R_B": "165/12032",
+      "R_A_minus_R_B": "0/1",
+      "winner_branch": "Tie A/B",
+      "third_branch_intrusion": false,
+      "num_ties": 2,
+      "all_argmin_k": [
+        [
+          5,
+          6,
+          5
+        ],
+        [
+          5,
+          7,
+          5
+        ]
+      ],
+      "qh": [
+        [
+          "-1/3",
+          "2/3",
+          "-1/3"
+        ],
+        [
+          "-1/3",
+          "5/3",
+          "-1/3"
+        ]
+      ],
+      "active_players": [
+        0
+      ]
+    },
+    {
+      "b": 4,
+      "q": 16,
+      "k": 1,
+      "t_param": "97/94",
+      "boundary_ne": 0,
+      "R_glob": {
+        "frac": "23749/1732608",
+        "float": 0.013707082
+      },
+      "R_A": "23749/1732608",
+      "R_B": "47545/3465216",
+      "R_A_minus_R_B": "-1/73728",
+      "winner_branch": "Branch A",
+      "third_branch_intrusion": false,
+      "num_ties": 1,
+      "all_argmin_k": [
+        [
+          5,
+          6,
+          5
+        ]
+      ],
+      "qh": [
+        [
+          "-1/3",
+          "2/3",
+          "-1/3"
+        ]
+      ],
+      "active_players": [
+        0
+      ]
+    },
+    {
+      "b": 6,
+      "q": 64,
+      "k": -1,
+      "t_param": "383/382",
+      "boundary_ne": 0,
+      "R_glob": {
+        "frac": "1040221/300417024",
+        "float": 0.0034625901
+      },
+      "R_A": "1560427/450625536",
+      "R_B": "1040221/300417024",
+      "R_A_minus_R_B": "1/4718592",
+      "winner_branch": "Branch B",
+      "third_branch_intrusion": false,
+      "num_ties": 1,
+      "all_argmin_k": [
+        [
+          21,
+          23,
+          21
+        ]
+      ],
+      "qh": [
+        [
+          "-1/3",
+          "5/3",
+          "-1/3"
+        ]
+      ],
+      "active_players": [
+        0
+      ]
+    },
+    {
+      "b": 6,
+      "q": 64,
+      "k": 0,
+      "t_param": "192/191",
+      "boundary_ne": 0,
+      "R_glob": {
+        "frac": "2709/782336",
+        "float": 0.0034627066
+      },
+      "R_A": "2709/782336",
+      "R_B": "2709/782336",
+      "R_A_minus_R_B": "0/1",
+      "winner_branch": "Tie A/B",
+      "third_branch_intrusion": false,
+      "num_ties": 2,
+      "all_argmin_k": [
+        [
+          21,
+          22,
+          21
+        ],
+        [
+          21,
+          23,
+          21
+        ]
+      ],
+      "qh": [
+        [
+          "-1/3",
+          "2/3",
+          "-1/3"
+        ],
+        [
+          "-1/3",
+          "5/3",
+          "-1/3"
+        ]
+      ],
+      "active_players": [
+        0
+      ]
+    },
+    {
+      "b": 6,
+      "q": 64,
+      "k": 1,
+      "t_param": "385/382",
+      "boundary_ne": 0,
+      "R_glob": {
+        "frac": "1560341/450625536",
+        "float": 0.0034626111
+      },
+      "R_A": "1560341/450625536",
+      "R_B": "1040291/300417024",
+      "R_A_minus_R_B": "-1/4718592",
+      "winner_branch": "Branch A",
+      "third_branch_intrusion": false,
+      "num_ties": 1,
+      "all_argmin_k": [
+        [
+          21,
+          22,
+          21
+        ]
+      ],
+      "qh": [
+        [
+          "-1/3",
+          "2/3",
+          "-1/3"
+        ]
+      ],
+      "active_players": [
+        0
+      ]
+    },
+    {
+      "b": 8,
+      "q": 256,
+      "k": -1,
+      "t_param": "1535/1534",
+      "boundary_ne": 0,
+      "R_glob": {
+        "frac": "200931415/231626244096",
+        "float": 0.0008674812
+      },
+      "R_A": "11162899/12868124672",
+      "R_B": "200931415/231626244096",
+      "R_A_minus_R_B": "1/301989888",
+      "winner_branch": "Branch B",
+      "third_branch_intrusion": false,
+      "num_ties": 1,
+      "all_argmin_k": [
+        [
+          85,
+          87,
+          85
+        ]
+      ],
+      "qh": [
+        [
+          "-1/3",
+          "5/3",
+          "-1/3"
+        ]
+      ],
+      "active_players": [
+        0
+      ]
+    },
+    {
+      "b": 8,
+      "q": 256,
+      "k": 0,
+      "t_param": "768/767",
+      "boundary_ne": 0,
+      "R_glob": {
+        "frac": "43605/50266112",
+        "float": 0.000867483
+      },
+      "R_A": "43605/50266112",
+      "R_B": "43605/50266112",
+      "R_A_minus_R_B": "0/1",
+      "winner_branch": "Tie A/B",
+      "third_branch_intrusion": false,
+      "num_ties": 2,
+      "all_argmin_k": [
+        [
+          85,
+          86,
+          85
+        ],
+        [
+          85,
+          87,
+          85
+        ]
+      ],
+      "qh": [
+        [
+          "-1/3",
+          "2/3",
+          "-1/3"
+        ],
+        [
+          "-1/3",
+          "5/3",
+          "-1/3"
+        ]
+      ],
+      "active_players": [
+        0
+      ]
+    },
+    {
+      "b": 8,
+      "q": 256,
+      "k": 1,
+      "t_param": "1537/1534",
+      "boundary_ne": 0,
+      "R_glob": {
+        "frac": "11162861/12868124672",
+        "float": 0.0008674816
+      },
+      "R_A": "11162861/12868124672",
+      "R_B": "200932265/231626244096",
+      "R_A_minus_R_B": "-1/301989888",
+      "winner_branch": "Branch A",
+      "third_branch_intrusion": false,
+      "num_ties": 1,
+      "all_argmin_k": [
+        [
+          85,
+          86,
+          85
+        ]
+      ],
+      "qh": [
+        [
+          "-1/3",
+          "2/3",
+          "-1/3"
+        ]
+      ],
+      "active_players": [
+        0
+      ]
+    },
+    {
+      "b": 10,
+      "q": 1024,
+      "k": -1,
+      "t_param": "6143/6142",
+      "boundary_ne": 0,
+      "R_glob": {
+        "frac": "12878602583/59354300547072",
+        "float": 0.0002169784
+      },
+      "R_A": "6439302827/29677150273536",
+      "R_B": "12878602583/59354300547072",
+      "R_A_minus_R_B": "1/19327352832",
+      "winner_branch": "Branch B",
+      "third_branch_intrusion": false,
+      "num_ties": 1,
+      "all_argmin_k": [
+        [
+          341,
+          343,
+          341
+        ]
+      ],
+      "qh": [
+        [
+          "-1/3",
+          "5/3",
+          "-1/3"
+        ]
+      ],
+      "active_players": [
+        0
+      ]
+    },
+    {
+      "b": 10,
+      "q": 1024,
+      "k": 0,
+      "t_param": "3072/3071",
+      "boundary_ne": 0,
+      "R_glob": {
+        "frac": "698709/3220176896",
+        "float": 0.0002169785
+      },
+      "R_A": "698709/3220176896",
+      "R_B": "698709/3220176896",
+      "R_A_minus_R_B": "0/1",
+      "winner_branch": "Tie A/B",
+      "third_branch_intrusion": false,
+      "num_ties": 2,
+      "all_argmin_k": [
+        [
+          341,
+          342,
+          341
+        ],
+        [
+          341,
+          343,
+          341
+        ]
+      ],
+      "qh": [
+        [
+          "-1/3",
+          "2/3",
+          "-1/3"
+        ],
+        [
+          "-1/3",
+          "5/3",
+          "-1/3"
+        ]
+      ],
+      "active_players": [
+        0
+      ]
+    },
+    {
+      "b": 10,
+      "q": 1024,
+      "k": 1,
+      "t_param": "6145/6142",
+      "boundary_ne": 0,
+      "R_glob": {
+        "frac": "6439301461/29677150273536",
+        "float": 0.0002169784
+      },
+      "R_A": "6439301461/29677150273536",
+      "R_B": "12878605993/59354300547072",
+      "R_A_minus_R_B": "-1/19327352832",
+      "winner_branch": "Branch A",
+      "third_branch_intrusion": false,
+      "num_ties": 1,
+      "all_argmin_k": [
+        [
+          341,
+          342,
+          341
+        ]
+      ],
+      "qh": [
+        [
+          "-1/3",
+          "2/3",
+          "-1/3"
+        ]
+      ],
+      "active_players": [
+        0
+      ]
+    }
+  ],
+  "exp3c": {
+    "boundary_audit_4p": {
+      "pure_ne": 0,
+      "all_8_facets_strictly_positive": true,
+      "boundary_min_regret_lower_bound": "1/108",
+      "boundary_splits": 74,
+      "total_boundary_ne": 0
+    },
+    "even_b": [
+      {
+        "b": 2,
+        "q": 4,
+        "R_glob": {
+          "frac": "1/40",
+          "float": 0.025
+        },
+        "R_pred": "121/6912",
+        "diff": "259/34560",
+        "exact_zero": false,
+        "num_ties": 1,
+        "all_argmin_k": [
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "qh": [
+          [
+            "-1/3",
+            "-1/3",
+            "-1/3",
+            "-1/3"
+          ]
+        ],
+        "active_players": [
+          3
+        ]
+      },
+      {
+        "b": 4,
+        "q": 16,
+        "R_glob": {
+          "frac": "11045/1769472",
+          "float": 0.006241975007
+        },
+        "R_pred": "11045/1769472",
+        "diff": "0/1",
+        "exact_zero": true,
+        "num_ties": 1,
+        "all_argmin_k": [
+          [
+            5,
+            5,
+            5,
+            5
+          ]
+        ],
+        "qh": [
+          [
+            "-1/3",
+            "-1/3",
+            "-1/3",
+            "-1/3"
+          ]
+        ],
+        "active_players": [
+          0
+        ]
+      },
+      {
+        "b": 6,
+        "q": 64,
+        "R_glob": {
+          "frac": "255367/150994944",
+          "float": 0.001691228814
+        },
+        "R_pred": "255367/150994944",
+        "diff": "0/1",
+        "exact_zero": true,
+        "num_ties": 1,
+        "all_argmin_k": [
+          [
+            21,
+            21,
+            21,
+            21
+          ]
+        ],
+        "qh": [
+          [
+            "-1/3",
+            "-1/3",
+            "-1/3",
+            "-1/3"
+          ]
+        ],
+        "active_players": [
+          0
+        ]
+      },
+      {
+        "b": 8,
+        "q": 256,
+        "R_glob": {
+          "frac": "50004565/115964116992",
+          "float": 0.000431207224
+        },
+        "R_pred": "50004565/115964116992",
+        "diff": "0/1",
+        "exact_zero": true,
+        "num_ties": 1,
+        "all_argmin_k": [
+          [
+            85,
+            85,
+            85,
+            85
+          ]
+        ],
+        "qh": [
+          [
+            "-1/3",
+            "-1/3",
+            "-1/3",
+            "-1/3"
+          ]
+        ],
+        "active_players": [
+          0
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "cycle": "Cycle 3 (PURE DISCOVERY)",
+  "execution_order": [
+    "3D",
+    "3A",
+    "3B",
+    "3C"
+  ],
+  "predictions": {
+    "P31": "Exp 3A: Uncapped free-budget B=3m (m=4,6,8) for Exp 2B yields R_{3m}^* = u/9 - 4u^2/27 + u^3/27 (u=2^-m) with exact 0/1 residual (3rd-order 1/27 survives); d=2 control (p3=1/2, B=2m+1) locks b3=1 and drops 3rd-order coeff to 0/1.",
+    "P32": "Exp 3B: Near critical point t_c(q)=3q/(3q-1) with t_k = t_c(q) + k/(2(3q-1)) at b=4,6,8,10, k=-1 gives unique Branch B, k=0 gives exact A/B tie, k=+1 gives unique Branch A.",
+    "P33": "Exp 3C: 4-player game F=(h2(1+h3)(1+h4), 3/4 h3, 3/4 h4, -2/5 h1) at p=(1/3)^4 matches R_b = u/9 - 5u^2/27 + 7u^3/81 - u^4/81 (4th-order -1/81) with exact 0/1 residual for even b >= 4.",
+    "P34": "Exp 3D: Exact Fraction interval B&B + finite candidate localization + difference-polynomial root isolation certifies unique optimal branch for all infinitely many even b >= b0 on Exp 2B and Exp 2C (t=0,1,2)."
+  }
+}
