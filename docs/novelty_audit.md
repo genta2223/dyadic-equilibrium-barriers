@@ -14,10 +14,10 @@
 ---
 
 ## 2. Limited Randomness in Games
-- **Primary References**: Fortnow–Whang (2011, *Repeated Matching Pennies with Limited Randomness*).
-- **What Prior Work Establishes**: Bit-complexity existence bounds for approximating equilibria with limited coin flips ($2^{-b}$-multiples).
+- **Primary References**: Budinich and Fortnow (2011, *Repeated Matching Pennies with Limited Randomness*, arXiv:1102.1096).
+- **What Prior Work Establishes**: Characterizes the amount of randomness required to play repeated games (specifically Repeated Matching Pennies).
 - **Why `C1`, `C3`, `C4`, `C4b` Are NOT Direct Corollaries**:
-  - Yields coarse $O(2^{-b})$ existence bounds without exact multilinear higher-order expansions, joint bit-budget allocation $\sum b_i = B$, or multi-equilibrium selection.
+  - Studies randomness requirements in repeated games rather than exact one-shot multi-player dyadic lattice regret, multilinear higher-order expansions, joint bit-budget allocation $\sum b_i = B$, or multi-equilibrium selection.
 
 ---
 

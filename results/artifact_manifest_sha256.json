@@ -61,7 +61,7 @@
   "sha256": {
     "README.md": "a7425b32737bfe2079677370b18983a0cdbd4c7962f9d6a40b86f44cebe044d4",
     "docs/claim_registry.md": "2c62efb302c64c9b97e7b71ec36764cb6895a70cb74b22595e235528a286cd00",
-    "docs/novelty_audit.md": "1ff14fc56954c198b06b42b092d32e3559238fdd75407b57720caf85acb7ce94",
+    "docs/novelty_audit.md": "a922a5a7d9dc7107d492c761ce948173778a78fce020caec0e0d1bc050997608",
     "docs/theorem1_proof_skeleton.md": "098bcd85c8a08db77445bd333fabce367c9ebdf06e8bbb9d829b26a7e7032e45",
     "docs/theorem2_proof_skeleton.md": "5f2a3b3340125bf1c7f171cd2cf33dbe34f517f2e9a34844be0b928d5501641d",
     "results/certificates/cert_4B_part1.json": "710f2171da262a9f4d6bb210a3c81f8b2a34f781d36cf427d04fdefbe936bf6c",
