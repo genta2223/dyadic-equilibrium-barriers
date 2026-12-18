@@ -1,0 +1,92 @@
+{
+  "gate": "Pre-Paper Final Gate (Gate A/B/C)",
+  "total_unique_files": 29,
+  "claims_to_files": {
+    "C1": [
+      "docs/theorem1_proof_skeleton.md",
+      "src/exact_convex_solver.py",
+      "src/budget_certifier.py",
+      "results/certificates/cert_4B_part1.json",
+      "results/certificates/cert_4B_part2.json",
+      "results/cycle2_results.json",
+      "results/cycle3_results.json"
+    ],
+    "C2": [
+      "docs/theorem1_proof_skeleton.md",
+      "src/tightness_family.py",
+      "src/exact_convex_solver_4p.py",
+      "results/cycle4_results.json"
+    ],
+    "C3": [
+      "docs/theorem2_proof_skeleton.md",
+      "src/multi_eq_solver.py",
+      "src/theorem2_certifier.py",
+      "results/certificates/cert_6B_5A.json",
+      "results/certificates/cert_6B_5B_alpha1.json",
+      "results/cycle5_results.json",
+      "results/cycle6_results.json"
+    ],
+    "C4": [
+      "docs/theorem2_proof_skeleton.md",
+      "src/theorem2_certifier.py",
+      "results/certificates/cert_6B_6A_alpha8.json",
+      "results/cycle6_results.json"
+    ],
+    "C4b": [
+      "docs/theorem2_proof_skeleton.md",
+      "docs/claim_registry.md",
+      "results/certificates/cert_6B_6A_alpha8.json"
+    ],
+    "C5": [
+      "src/exact_certifier.py",
+      "src/budget_certifier.py",
+      "src/uniform_critical_certifier.py",
+      "src/theorem2_certifier.py",
+      "src/independent_verifier.py",
+      "results/certificates/cert_4C_uniform_t.json",
+      "verify_all_artifacts.py"
+    ],
+    "C6": [
+      "src/simplex_solver.py",
+      "results/cycle5_results.json",
+      "results/cycle5_report.md"
+    ],
+    "GATE_DOCS": [
+      "docs/claim_registry.md",
+      "docs/novelty_audit.md",
+      "results/paper_tables.md",
+      "README.md"
+    ]
+  },
+  "sha256": {
+    "README.md": "33aaa04c3d05e9e3251d6efa953812e68a61818d12df5488fb45343b7a256df8",
+    "docs/claim_registry.md": "2c62efb302c64c9b97e7b71ec36764cb6895a70cb74b22595e235528a286cd00",
+    "docs/novelty_audit.md": "8624f0add68dc18bbf07f4f28341cab6e4d741bbc5c587a63acbb6122729c728",
+    "docs/theorem1_proof_skeleton.md": "e4a582271fa60aceae3e7245eb78c78c887eb39fdd4d7889e093349c631975e5",
+    "docs/theorem2_proof_skeleton.md": "ba238d62ed17230d1b5ff0086fd4b0cbffe5683004455d170fe2fb9a96d6c281",
+    "results/certificates/cert_4B_part1.json": "710f2171da262a9f4d6bb210a3c81f8b2a34f781d36cf427d04fdefbe936bf6c",
+    "results/certificates/cert_4B_part2.json": "e1ba71d8f08e7fee713f6c023df67005e6291aca639af82430818dd3c4faecfa",
+    "results/certificates/cert_4C_uniform_t.json": "1911ca1718fc8eca517ab480f9a1f70e5fcc9c51ebb030414fa7ff880386e6fd",
+    "results/certificates/cert_6B_5A.json": "ef177ffb15e53e1b981df20c7951602c9474357a50a657b220f99004fd36cb1f",
+    "results/certificates/cert_6B_5B_alpha1.json": "b0c6eb8eec2a1b5255d5a8bf9b6fbbd1c3f741360c4eb1f3717dba05956d51e2",
+    "results/certificates/cert_6B_6A_alpha8.json": "be472676bd8a7a075b40f445d39c91c6aa1978f4a20964d8801b2d428d16ad6a",
+    "results/cycle2_results.json": "41a2d0f55c56cbef18f13781d4616c9bfad001caad99796fa09f4a7d5f84a0a8",
+    "results/cycle3_results.json": "f4bbfef0016fd777bc586c3b41fae498eba61c608bc4f0bc86105fff12f2494a",
+    "results/cycle4_results.json": "d3b43416396bb5da5d6a2b3cd803ef2cbb7676357c61b4ae433dd16bc0940a90",
+    "results/cycle5_report.md": "a668cd008659ba8d87b1cdfc80a98109e1e9872816db583a2c063351c3dbc3ce",
+    "results/cycle5_results.json": "3448746c0d4f04112f12a779dfe0c9e3997ab132b974d9e4a451593069c6581d",
+    "results/cycle6_results.json": "2636c32e33dae1b5ecee87da60919004a54f1a65691f80deab2b7c551100c5a8",
+    "results/paper_tables.md": "0efb8ad9982321e5336a320c41d6bcb5df28689a7b67a490023b76bf0dd85ea5",
+    "src/budget_certifier.py": "4cdc7235aed25a6a99bf00d3812dd31f227edaacbf45b931183a4b02d325cdbe",
+    "src/exact_certifier.py": "c029c8d2414f0e591d7e94c9741f6303c1ab8d90dea282f82d77e7f2463a7a0e",
+    "src/exact_convex_solver.py": "396c88bf211cc944acfce929b4979518efa8695a33711083574d65713955654d",
+    "src/exact_convex_solver_4p.py": "f91f4c21aa0e1623712d6550f6c976669bcb2f7a92107bfd0647e93b0f117092",
+    "src/independent_verifier.py": "30144e80c4ade97d8c7b9a26358945a2525de981d68542916bf4a61b1b7e760e",
+    "src/multi_eq_solver.py": "ed1e91d5cb8a012335919d118c575b56d93a973649a8abda2588a879e48a185f",
+    "src/simplex_solver.py": "57eaa4c7f59ed2e0e38a49eb3d465cd90e6e8249b7d72113cb4caa702259040f",
+    "src/theorem2_certifier.py": "3d013da72ac27e69b14614bf5b27985ed1bd37c99ded12543a87acadf5ad1151",
+    "src/tightness_family.py": "90d23017c92df0a4a6b385d1729f993a3b4198136c3e9fc3b8faf3de2c7e7dda",
+    "src/uniform_critical_certifier.py": "eb3bdc863d61598cfe68588e7d6732030e8d1d01408c22e704c403cda903ef2c",
+    "verify_all_artifacts.py": "e072fc7f7aa2f137ea9aab1b30d9cf169ab244390afc9ba82c6a69426f971ff8"
+  }
+}
