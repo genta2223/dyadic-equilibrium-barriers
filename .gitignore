@@ -1,2 +1,8 @@
 __pycache__/
 *.py[cod]
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+
